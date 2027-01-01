@@ -1,6 +1,6 @@
 # 부록: CaseStrata 실험의 세부 기록
 
-[4장](../Blood공부/04_내_프로젝트로_해_본_결과.md)에 적은 결과의 근거다. 처음 읽는 사람은 4장만 봐도 된다.
+[4장](../Blood공부/04_내_프로젝트로_해_본_결과.md)에 적은 결과의 근거다.
 
 | 경로 | 내용 |
 |---|---|
@@ -14,5 +14,3 @@
 cd python && pip install pytest hypothesis pyright && pyright && python -m pytest
 cd ../blood/guard && blood check && blood test && blood build -o guard
 ```
-
-계획과 시험을 구현보다 먼저 커밋했다는 것은 커밋 기록에서 볼 수 있다. 그때는 이 파일들이 저장소 맨 위에 있었다.
