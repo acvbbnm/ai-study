@@ -9,14 +9,18 @@ AI의 기초와 개발 도구, 새 언어, 팀 협업 방식을 공부하고 실
 | [회귀와 경사 하강](https://acvbbnm.github.io/ai-study/ai-basics/gradient/) | [신경망과 역전파](https://acvbbnm.github.io/ai-study/ai-basics/neural/) |
 |---|---|
 | [![점에 직선을 맞추는 경사 하강](images/gradient.gif)](https://acvbbnm.github.io/ai-study/ai-basics/gradient/) | [![숫자를 읽는 신경망](images/neural.gif)](https://acvbbnm.github.io/ai-study/ai-basics/neural/) |
+| [K-means와 PCA](https://acvbbnm.github.io/ai-study/ai-basics/clusters/) | [트랜스포머와 LLM](https://acvbbnm.github.io/ai-study/ai-basics/transformer/) |
+| [![점이 묶음으로 나뉘는 K-means](images/clusters.gif)](https://acvbbnm.github.io/ai-study/ai-basics/clusters/) | [![다음 단어를 고르며 글을 쓰는 트랜스포머](images/transformer.gif)](https://acvbbnm.github.io/ai-study/ai-basics/transformer/) |
 
 AI가 데이터에서 배우는 과정을 계산이 보이는 화면으로 정리했다.
 
 - 점을 놓고 학습률을 바꾸며 직선이 맞아 가는 과정 확인
 - 숫자를 그리면 신호가 신경망의 층을 지나 답이 나오는 과정 확인
 - 시험 숫자 10,000장에서 정확도 96.84%
+- K-means로 점을 묶고, PCA로 784개 값을 2개로 줄여 숫자 400장을 지도에 배치
+- 매개변수 123,968개짜리 트랜스포머를 학습시켜 토큰, 어텐션, 다음 단어의 확률 확인
 
-[회귀와 경사 하강](ai-basics/README.md#회귀와-경사-하강) · [신경망과 역전파](ai-basics/README.md#신경망과-역전파) · [학습 코드](ai-basics/neural/train.py)
+[회귀와 경사 하강](ai-basics/README.md#회귀와-경사-하강) · [신경망과 역전파](ai-basics/README.md#신경망과-역전파) · [K-means와 PCA](ai-basics/README.md#k-means와-pca) · [트랜스포머와 LLM](ai-basics/README.md#트랜스포머와-llm) · 학습 코드: [신경망](ai-basics/neural/train.py), [트랜스포머](ai-basics/transformer/train.py)
 
 ## AI 오케스트레이션
 
