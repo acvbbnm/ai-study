@@ -1,4 +1,0 @@
-1. 넘긴 사람이 null  -> {'action': 'acquired', 'target': None, 'at': '2026-12-04T00:00:00Z', 'handed_by': None, 'received_by': None}
-2. 해가 1년보다 앞   -> OverflowError: date value out of range
-3. 항목 목록이 null  -> 폴더 1개(Inbox) · 항목 0개
-4. 다른 호스트의 검사를 근거로 쓴 '흔적 없음' -> 저장됨(판 1), 봉인 전 점검 목록 []
