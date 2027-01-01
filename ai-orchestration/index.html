@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 오케스트레이션 실행 기록</title>
+<meta name="claude:search" content="Codex가 계획하고 Claude가 구현하고 Antigravity가 검수한 14분 25초 실행을 기록대로 다시 재생하는 화면. 실패 16개의 원인 지도와 개선 구조 비교가 함께 있다.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#12141c;--o:#f58a4b;--g:#c9ccd6;--b:#3c64d8;--h:#157a5c;--r:#d92b3a;--y:#ffd43b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}html,body{height:100%}
+body{background:var(--k);color:#fff;font:500 16px/1.4 "IBM Plex Sans KR",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","WenQuanYi Zen Hei",sans-serif;word-break:keep-all;display:flex;flex-direction:column}
+.m{font-family:"JetBrains Mono","IBM Plex Sans KR",Pretendard,monospace}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+header{display:flex;align-items:center;gap:0 22px;padding:4px 24px;flex-wrap:wrap}h1{font-size:21px;font-weight:700;margin-right:auto;line-height:52px}nav{display:flex}nav button{min-height:52px;padding:0 16px;border-bottom:3px solid transparent;color:#c6c9d4}nav [aria-selected=true]{color:#fff;border-color:var(--y);font-weight:700}header a{color:#c6c9d4;font-size:15px;line-height:44px}
+main{flex:1;min-height:0;display:flex}section{flex:1;display:none;min-height:0}section.on{display:flex}
+/* 실행 재생 */
+#s1{flex-direction:column}#ring{flex:1;min-height:440px;position:relative;display:grid;grid-template:1fr 1fr/1fr 1fr;overflow:hidden}
+.q{padding:24px 30px;display:flex;flex-direction:column;gap:2px;transition:filter .3s;filter:brightness(.58)}.q.on{filter:none}.q b{font-size:30px;line-height:1.1}.q span{font-size:16px}.q em{font-style:normal;font-size:19px;font-weight:700;margin-top:10px;max-width:270px;min-height:54px}
+.q:nth-child(2),.q:nth-child(3){align-items:flex-end;text-align:right}.q:nth-child(3),.q:nth-child(4){justify-content:flex-end}.q:nth-child(3) em,.q:nth-child(4) em{order:-1;display:flex;align-items:flex-end;margin:0 0 10px}
+.q:nth-child(3){order:2}.q:nth-child(4){order:1}
+.qo{background:var(--o);color:#22100a}.qg{background:var(--g);color:#15171f}.qb{background:var(--b)}.qh{background:var(--h)}
+#road{position:absolute;inset:17% 20%;border:22px solid #0005;border-radius:90px}
+#hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--k);border-radius:22px;padding:16px 22px;width:min(330px,56%)}
+#clock{font-size:42px;font-weight:700;line-height:1;text-align:center}#laps{display:grid;grid-template-columns:auto repeat(3,1fr);gap:5px 6px;margin-top:12px;font-size:14px;text-align:center}#laps i{font-style:normal;padding:3px 2px;border-radius:5px;background:#272b38;min-height:26px;white-space:nowrap}#laps .ok{background:#1c8a68}#laps .no{background:var(--r)}#laps s{text-decoration:none;color:#aeb3c2;padding:3px 0}
+#road,#bin,#hub,#pk{z-index:1}#pk{position:absolute;width:62px;height:62px;margin:-31px;background:#fff;color:#12141c;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:15px;box-shadow:0 5px 0 #0006}#pk.bad{background:var(--r);color:#fff}#pk.doc{border-radius:3px;background:var(--y)}#pk.hid{opacity:0}
+#bin{position:absolute;left:20%;top:50%;transform:translate(-50%,-50%);display:flex;gap:6px}#bin i{width:34px;height:34px;background:var(--r);clip-path:polygon(50% 0,64% 30%,98% 20%,76% 50%,100% 84%,62% 72%,44% 100%,34% 70%,0 78%,22% 48%,4% 16%,38% 28%)}
+.bar{padding:12px 24px 16px;display:flex;gap:16px;align-items:center}#play,.chips button{border:2px solid #fff8;border-radius:24px;min-height:44px;padding:0 18px;font-weight:700;white-space:nowrap}#play{background:var(--y);border-color:var(--y);color:#1b1503;min-width:92px}
+#tl{flex:1;position:relative;height:44px;display:flex;gap:1px;cursor:pointer;touch-action:none}#tl i{height:100%;display:block}#tl u{position:absolute;top:-5px;bottom:-5px;width:4px;background:#fff;box-shadow:0 0 0 2px var(--k);pointer-events:none}#tl i.x{background:var(--r)!important}
+/* 실패 원인 */
+#s2{background:#1a2a6c}#tg{flex:1.25;display:block;height:100%;width:100%}#tg text{font-weight:700;text-anchor:middle;pointer-events:none}#tg g.d{cursor:pointer}#tg g.d circle{stroke:#12141c;stroke-width:3;transition:r .15s}#tg g.d.on circle{fill:var(--y)}#tg g.d:focus-visible{outline:none}#tg g.d:focus-visible circle{stroke:#fff;stroke-width:5}
+#fx{flex:1;background:var(--k);padding:34px;display:flex;flex-direction:column;gap:16px;overflow:auto;justify-content:center}#fx h2{font-size:32px;line-height:1.15;font-weight:700}#fx .lb{font-weight:700;color:var(--y)}
+.st{display:grid;gap:26px}.st div{padding:15px 18px;border-radius:8px;background:#2a2f40;font-size:18px;position:relative}.st div+div::before{content:"";position:absolute;left:28px;top:-23px;border:11px solid transparent;border-top:15px solid #747c93}.st b{display:block;font-size:14px;color:#bcc2d4}.st div:nth-child(1){background:#8f1c28}.st div:nth-child(1) b{color:#ffd0d3}.st div:nth-child(2){background:var(--h)}.st div:nth-child(2) b{color:#c5f2e2}
+/* 구조 비교 */
+#s3{flex-direction:column}.ln{flex:1;min-height:250px;padding:22px 30px;display:grid;grid-template-columns:170px 1fr 190px 1fr 210px;align-items:center;position:relative;overflow:hidden}.ln h2{position:absolute;left:30px;top:18px;font-size:26px}.ln h2 small{font-size:15px;font-weight:500;margin-left:10px}
+.a1{background:#8f1c28}.a2{background:var(--h)}.nd{background:#0006;border-radius:14px;padding:18px 12px;text-align:center;font-size:20px;font-weight:700;min-height:112px;display:grid;place-content:center}.nd small{font-weight:500;font-size:16px}.nd.end{background:#fff;color:#12141c}.a1 .nd.end{background:var(--y)}
+.pp{height:26px;background:#0004;position:relative}.pp i{position:absolute;top:50%;left:0;width:26px;height:32px;margin:-16px 0;background:#fff;border-radius:3px;border-top:8px solid var(--y)}.pp i.bad{background:#ff8d96;border-top-color:#12141c}
+.chips{display:flex;gap:8px;padding:12px 24px 16px;flex-wrap:wrap}.chips button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#1b1503}
+@media(max-width:800px){body{height:auto;min-height:100%}header{padding:0 14px}h1{line-height:44px;font-size:19px;flex:1 0 100%}nav button{padding:0 11px;min-height:44px}header a{margin-left:auto}
+#ring{min-height:590px}.q{padding:16px 14px}.q b{font-size:24px}.q span{font-size:14px}.q em{font-size:16px}#road{inset:24% 12%;border-width:16px;border-radius:60px}#hub{width:236px;padding:12px}#clock{font-size:32px}#laps{font-size:13px}#pk{width:50px;height:50px;margin:-25px;font-size:13px}.bar{padding:12px 14px 16px}#bin{top:39%}
+section.on#s2{display:block}#tg{height:390px}#fx{padding:22px 16px 30px;min-height:470px;justify-content:flex-start}#fx h2{font-size:26px}
+.ln{grid-template-columns:1fr;padding:60px 16px 18px;min-height:0}.ln h2{left:16px}.pp{width:20px;height:44px;justify-self:center}.pp i{left:50%;margin:-16px -13px;top:0}.nd{min-height:0;padding:12px}.chips{padding:12px 14px}}
+</style></head><body>
+<header><h1>AI 오케스트레이션</h1><nav role="tablist"><button role="tab" id="t1">실행 재생</button><button role="tab" id="t2">실패 원인</button><button role="tab" id="t3">구조 비교</button></nav><a href="https://github.com/acvbbnm/ai-study/tree/main/ai-orchestration">기록과 코드</a></header>
+<main>
+<section id="s1"><div id="ring"><div class="q qo"><b>구현</b><span id="who">Claude</span><em></em></div><div class="q qg"><b>테스트</b><span>pytest</span><em></em></div><div class="q qb"><b>검수</b><span>Antigravity</span><em></em></div><div class="q qh"><b>판단</b><span>Codex</span><em></em></div><div id="road"></div><div id="bin"></div><div id="hub"><div id="clock" class="m"></div><div id="laps"></div></div><div id="pk"></div></div>
+<div class="bar"><button id="play">멈추기</button><div id="tl" role="slider" tabindex="0" aria-label="실행 시간" aria-valuemin="0" aria-valuemax="865"></div></div></section>
+<section id="s2"><svg id="tg" viewBox="-330 -330 660 660" role="group" aria-label="실패 16개의 원인"></svg><div id="fx" aria-live="polite"></div></section>
+<section id="s3"><div class="ln a1" id="l1"></div><div class="ln a2" id="l2"></div><div class="chips" id="cs"></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,narrow=()=>innerWidth<=800;
+// 실행 재생: [시작, 끝(초), 자리, 화면에서 걸리는 시간, 바퀴, 깨진 시각]. 자리 0 구현, 1 테스트, 2 검수, 3 판단
+const P=[[0,4,3,1.6,0],[4,23,1,1.8,0],[23,442,0,7,1,146],[442,460,1,1.6,1],[460,493,2,1.6,1],[493,514,3,1.8,1],[514,605,0,2.8,2],[605,622,1,1.4,2],[622,650,2,1.4,2],[650,666,3,1.5,2],[666,735,0,3.4,3,698],[735,752,1,1.4,3],[752,777,2,1.4,3],[777,792,3,1.5,3],[792,807,0,1.9,4],[807,826,1,1.4,4],[826,855,2,1.4,4],[855,865,3,1.8,4]];
+const col=['--o','--g','--b','--h'],q=[...document.querySelectorAll('.q')],END=865;
+$('tl').innerHTML=P.map(p=>p[5]?`<i style="flex:${p[5]-p[0]-3};background:var(--o)"></i><i class="x" style="flex:5"></i><i style="flex:${p[1]-p[5]-2};background:var(--o)"></i>`:`<i style="flex:${p[1]-p[0]};background:var(${col[p[2]]})"></i>`).join('')+'<u></u>';
+const at=()=>narrow()?[[14,26],[86,26],[86,74],[14,74]]:[[24,18],[76,18],[76,82],[24,82]];
+let t=0,playing=!calm,last=0;
+function draw(){const i=Math.max(0,P.findIndex(p=>t<p[1])),n=t>=END?P.length-1:i,[a,b,s,,lap,br]=P[n],f=Math.min(1,(t-a)/(b-a)),done=t>=END;
+  q.forEach((e,j)=>e.classList.toggle('on',j===s));const em=q.map(e=>e.lastElementChild);em.forEach(e=>e.textContent='');$('who').textContent=lap===4?'Codex (대행)':'Claude';
+  const pk=$('pk');pk.className='';pk.textContent='코드';let bad=0;
+  if(n===0){em[3].textContent='지시서 작성';pk.className='doc';pk.textContent='지시'}
+  else if(n===1){em[1].textContent='작업 전부터 실패 1건';pk.className='hid'}
+  else if(s===0){const broke=br&&t>=br&&t<br+(b-a)*.16;
+    em[0].textContent=broke?'JSON이 깨져 결과를 버림':lap===4?'바꿀 것 없음':br&&t>br?'처음부터 다시 작성':lap===1?'파일 13개, 10만 자를 받고 작성':'수정';
+    if(lap===1&&t<br){pk.className=f<.14?'doc':'';if(f<.14)pk.textContent='지시'}if(broke){bad=1;pk.className='bad';pk.textContent='폐기'}}
+  else if(f<.4);else if(s===1)em[1].textContent='통과 123, 실패 1';
+  else if(s===2)em[2].textContent='통과';
+  else em[3].textContent=done?'최종 FAIL':'FAIL. 다시 구현으로';
+  const A=at(),to=A[s],fr=n<2?to:n===2?A[3]:A[P[n-1][2]],mv=br?.1:.4,e=Math.min(1,f/mv),u=e*e*(3-2*e);pk.style.left=fr[0]+(to[0]-fr[0])*u+'%';pk.style.top=fr[1]+(to[1]-fr[1])*u+'%';
+  $('bin').innerHTML=(t>=146?'<i></i>':'')+(t>=698?'<i></i>':'');
+  $('clock').textContent=`${String(t/60|0).padStart(2,'0')}:${String(t%60|0).padStart(2,'0')}`;
+  let h='<s></s><s>테스트</s><s>검수</s><s>판단</s>';for(let l=1;l<5;l++){const g=P.filter(p=>p[4]===l),v=k=>{const p=g.find(p=>p[2]===k);return t>=p[0]+(p[1]-p[0])*.5};h+=`<s>${l}회</s><i class="${v(1)?'no':''}">${v(1)?'1건 실패':''}</i><i class="${v(2)?'ok':''}">${v(2)?'통과':''}</i><i class="${v(3)?'no':''}">${v(3)?'FAIL':''}</i>`}
+  $('laps').innerHTML=h;$('tl').lastElementChild.style.left=`calc(${t/END*100}% - 2px)`;$('tl').setAttribute('aria-valuenow',Math.round(t));$('tl').setAttribute('aria-valuetext',$('clock').textContent);$('play').textContent=playing?'멈추기':t>=END?'다시 보기':'재생'}
+function tick(n){const d=Math.min(.1,(n-last)/1e3);last=n;if(playing&&$('s1').classList.contains('on')){const p=P.find(p=>t<p[1]);if(p){t=Math.min(p[1],t+d*(p[1]-p[0])/p[3]);if(t>=END)playing=false;draw()}}requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(t>=END)t=0;playing=!playing;draw()};
+const seek=e=>{const r=$('tl').getBoundingClientRect();t=Math.max(0,Math.min(END,(e.clientX-r.left)/r.width*END));draw()};
+$('tl').onpointerdown=e=>{playing=false;$('tl').setPointerCapture(e.pointerId);seek(e)};$('tl').onpointermove=e=>{if(e.buttons)seek(e)};
+$('tl').onkeydown=e=>{const d={ArrowRight:10,ArrowLeft:-10,Home:-END,End:END}[e.key];if(d){e.preventDefault();playing=false;t=Math.max(0,Math.min(END,t+d));draw()}};
+// 실패 원인: 바깥 고리부터. [이름, 일어난 일, 원인, 고치는 방법]
+const R=[['내 환경 실수','#5a6178',[['E1','테스트 0개 실행','테스트 하나가 쓰는 requests를 설치하지 않음','필요한 것을 모두 설치하고 시작 전에 점검'],['E2','Codex가 켜지지 않음','설정 파일의 한글 경로가 깨짐','BOM 없이 저장']]],
+['구조','#157a5c',[['C2','매번 10만 자를 다시 전달','AI가 앞의 작업을 기억하지 못함','세션을 유지하고 바뀐 부분만 전달'],['G1','단계마다 처음부터 시작','모든 역할을 한 번만 부르고 끝냄','세션 유지, 프로젝트 기억 파일'],['G2','진행하겠다고 답한 뒤 오류','AI의 답과 실제 실행 상태가 따로임','사람이 확인해야 완료'],['G3','실패 이유가 보이지 않음','기록과 결과 코드가 숨은 폴더에 남음','사람이 읽는 보고서와 실시간 화면']]],
+['출력, 실행 환경, 한도','#2f78b8',[['H1','2분 넘게 쓴 코드를 버림','여러 파일을 JSON 하나에 담다가 깨짐','AI가 파일을 직접 수정'],['H3','Claude가 4초 만에 종료','구독 사용 한도를 다 쓴 것으로 추정','멈추고 사람에게 보고'],['H4','지정한 모델이 쓰이지 않음','호출할 때 모델 이름을 넘기지 않음','역할마다 모델을 지정'],['L3','대신 맡은 Codex가 180초 무응답','앞 AI의 작업 내용을 받지 못함','대행을 줄이고 사람에게 보고']]],
+['판정 규칙','#7442a8',[['P1','관계없는 테스트가 섞임','finding으로 찾아 findings까지 선택됨','파일 경로로 지정'],['L1','원래 있던 실패 때문에 FAIL','이어서 작업하면 예외 처리가 꺼짐','알려진 실패를 목록으로 관리'],['L2','513줄이라 제한 500줄 초과','작업 크기에 맞지 않는 제한','작업 종류마다 제한을 정함'],['L4','0개를 돌리고 통과로 처리','수집 오류도 변화 없음으로 봄','실행한 테스트가 1개 이상이어야 통과']]],
+['빠진 정보','#c0531b',[['C1','본 적 없는 예외 이름을 추측','테스트할 파일을 전달하지 않음','대상 파일을 반드시 포함']]],
+['AI 코드','#c3202f',[['H2','없는 명령 옵션을 지어냄','그럴듯한 --tools 옵션을 만듦','다른 AI가 검수. 이번에도 검수에서 발견']]]];
+const rad=[322,268,214,160,106,56];
+$('tg').innerHTML=R.map((r,i)=>`<circle r="${rad[i]}" fill="${r[1]}" stroke="#12141c" stroke-width="3"/>`).join('')+R.map((r,i)=>{const y=i===5?-22:-(rad[i]+rad[i+1])/2+6;return `<text y="${y}" font-size="21" fill="#fff">${r[0]}</text>`+r[2].map((d,j)=>{const m=i===5?0:(rad[i]+rad[i+1])/2,n=r[2].length,a=Math.PI/2+(n===1?0:(j-(n-1)/2)*(i?1.15:1.5)),x=i===5?0:Math.cos(a)*m,Y=i===5?14:Math.sin(a)*m;return `<g class="d" id="d${d[0]}" role="button" tabindex="0" aria-label="${d[1]}" transform="translate(${x},${Y})"><circle r="23" fill="#fff"/><text y="6" font-size="17" fill="#12141c">${d[0]}</text></g>`}).join('')}).join('');
+function fail(r,d){document.querySelectorAll('.d').forEach(e=>e.classList.toggle('on',e.id==='d'+d[0]));$('fx').innerHTML=`<div class="lb">${r[0]} ${r[2].length}개 / 전체 16개</div><h2>${d[1]}</h2><div class="st"><div><b>원인</b>${d[2]}</div><div><b>해결 방법</b>${d[3]}</div></div>`;
+  if(!calm)[...$('fx').querySelectorAll('.st div')].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'none'}],{duration:240,delay:i*200,fill:'both'}))}
+R.forEach(r=>r[2].forEach(d=>{const e=$('d'+d[0]);e.onclick=()=>fail(r,d);e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();fail(r,d)}}}));
+// 구조 비교: [이름, 지금, 개선안] 각 줄 = [시작, 설명, 들어가는 수, 가운데, 설명, 나가는 수, 깨짐, 끝, 설명]
+const C=[['기억',['파일 13개','10만 자를 매번 전달',13,'구현 AI','호출할 때마다 새로 시작',1,0,'다음 단계','앞의 작업을 모름'],['PROJECT.md','목표와 결정',1,'구현 AI','한 세션으로 계속 작업',1,0,'다음 단계','앞의 작업을 기억']],
+['결과 전달',['지시서','',1,'구현 AI','파일 전체를 JSON 하나로',3,1,'두 번 폐기','글자 하나로 전체가 깨짐'],['지시서','',1,'구현 AI','파일을 직접 수정',3,0,'git diff','바뀐 부분만 확인']],
+['테스트 범위',['이름으로 선택','finding',4,'테스트','findings도 선택됨',4,2,'FAIL','관계없는 실패 1건'],['파일 경로로 선택','',4,'테스트','알려진 실패는 제외',4,0,'이번 작업만 판정','']],
+['사용 한도',['한도 소진','추정',1,'Codex가 대행','앞 작업을 모르고 시작',1,1,'시간 초과','180초 무응답'],['한도 소진','',1,'멈춤','사람에게 보고',1,0,'같은 세션 재개','한도가 돌아온 뒤']],
+['완료 확인',['결과 코드','숨은 폴더',2,'자동 판정','사람은 시작할 때만 참여',1,1,'FAIL 표시만',''],['결과 코드','git diff와 보고서',2,'사람','확인하고 승인',1,0,'합치기','']]];
+let cn=0;function cmp(i){cn=i;$('cs').innerHTML=C.map((c,j)=>`<button aria-pressed="${i===j}" data-j="${j}">${c[0]}</button>`).join('');
+  [['l1','실험한 구조','',C[i][1]],['l2','개선안','<small>설계</small>',C[i][2]]].forEach(([id,h,s,d])=>{const nd=(a,b,k='')=>`<div class="nd ${k}">${a}${b?`<small>${b}</small>`:''}</div>`,pp=(n,b)=>`<div class="pp">${Array.from({length:n},(_,j)=>`<i class="${b===1||(b===2&&j===1)?'bad':''}"></i>`).join('')}</div>`;
+    $(id).innerHTML=`<h2>${h}${s}</h2>`+nd(d[0],d[1])+pp(d[2],0)+nd(d[3],d[4])+pp(d[5],d[6])+nd(d[7],d[8],'end');
+    $(id).querySelectorAll('.pp').forEach((p,w)=>[...p.children].forEach((e,j,all)=>{const v=narrow(),k=v?'top':'left',far=v?'100%':'calc(100% - 26px)';if(calm){e.style[k]=`${(j+1)/(all.length+1)*100}%`;return}e.animate([{[k]:0,opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.9},{[k]:far,opacity:0}],{duration:2200,delay:w*900+j*Math.min(260,1900/all.length)-(w?0:0),iterations:Infinity,fill:'backwards'})}))})}
+$('cs').onclick=e=>{const b=e.target.closest('button');if(b)cmp(+b.dataset.j)};
+const H=['run','failures','structure'];function tab(n,push){[1,2,3].forEach(i=>{$('s'+i).classList.toggle('on',i===n);$('t'+i).setAttribute('aria-selected',i===n)});if(push)history.replaceState(null,'','#'+H[n-1]);if(n===3)cmp(cn)}
+[1,2,3].forEach(i=>$('t'+i).onclick=()=>tab(i,1));const go=()=>tab(Math.max(0,H.indexOf(location.hash.slice(1)))+1);addEventListener('hashchange',go);
+fail(R[2],R[2][2][0]);if(calm)t=END;draw();go();requestAnimationFrame(n=>{last=n;tick(n)});
+}</script></body></html>

@@ -2,6 +2,10 @@
 
 [← 목차](../README.md)
 
+| [일이 쌓이는 곳, 도구 구조, 시제품](https://acvbbnm.github.io/ai-study/ai-collaboration/) | [백신 회사 설계도](https://acvbbnm.github.io/ai-study/ai-collaboration/company/) |
+|---|---|
+| [![코드가 검토와 승인 앞에 쌓이는 모형](../images/collaboration.gif)](https://acvbbnm.github.io/ai-study/ai-collaboration/) | [![가상 백신 회사 지도](../images/company.gif)](https://acvbbnm.github.io/ai-study/ai-collaboration/company/) |
+
 ![AI 도입 뒤 커밋 240%, 출시 30%, 합치기까지 걸린 시간 56.1% 증가](images/team-speed.png)
 
 AI로 개인의 코드 작성은 빨라졌지만 팀의 출시는 그만큼 늘지 않았다. 원인을 조사하고, 이를 줄이는 협업 도구를 설계해 시제품 여덟 개를 만들었다.
@@ -42,6 +46,12 @@ flowchart LR
 | GitHub를 대체 | GitHub 위에서 동작 | 코드 관리는 기존 도구로 충분 |
 | AI가 회사 업무 전체를 조율 | 정해진 목표의 실행만 지원 | AI가 맡는 범위가 너무 넓음 |
 | 결정 기록 도구 | 설계와 다른 변경 감지 추가 | [Chopin](https://githubnext.com/projects/chopin/), [DecisionOps](https://aidecisionops.com/)가 이미 있음 |
+
+## 가상 회사 설계
+
+직원 150명의 가상 회사 단비보안을 팀, 프로젝트, 개인까지 확대해 볼 수 있다. 회사의 목표가 팀 AI, 프로젝트 AI, 개인의 AI를 거쳐 각자의 작업이 되는 과정을 담았다.
+
+[백신 회사 설계도](https://acvbbnm.github.io/ai-study/ai-collaboration/company/)
 
 ## 시제품
 

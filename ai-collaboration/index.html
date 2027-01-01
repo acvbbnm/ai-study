@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 팀 협업</title>
+<meta name="claude:search" content="AI로 코드 작성이 빨라졌을 때 검토, 설계 확인, 승인, 고객 확인 중 어디에 일이 쌓이는지 움직여 보는 모형. 설계와 다른 변경을 처리하는 도구 구조와 시제품 8개의 비교가 함께 있다.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0c2430;--y:#ffd43b;--t:#12a594;--o:#f0643c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}html,body{height:100%}
+body{background:var(--k);color:#fff;font:500 16px/1.4 "IBM Plex Sans KR",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","WenQuanYi Zen Hei",sans-serif;word-break:keep-all;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+header{display:flex;align-items:center;gap:0 22px;padding:4px 24px;flex-wrap:wrap}h1{font-size:21px;font-weight:700;margin-right:auto;line-height:52px}nav{display:flex}nav button{min-height:52px;padding:0 16px;border-bottom:3px solid transparent;color:#bcd0d8}nav [aria-selected=true]{color:#fff;border-color:var(--y);font-weight:700}header a{color:#bcd0d8;font-size:15px;line-height:44px}
+main{flex:1;min-height:0;display:flex}section{flex:1;display:none;flex-direction:column;min-height:0}section.on{display:flex}
+.bar{display:flex;gap:8px 12px;padding:12px 24px 16px;flex-wrap:wrap;align-items:center}.bar button{border:2px solid #fff8;border-radius:24px;min-height:44px;padding:0 18px;font-weight:700}.bar [aria-pressed=true]{background:var(--y);border-color:var(--y);color:#1b1503}.bar p{margin-left:auto;font-size:15px;color:#bcd0d8}.bar p a{color:inherit}
+/* 일이 쌓이는 곳 */
+#fl{flex:1;min-height:480px;display:grid;grid-template-columns:repeat(6,1fr);position:relative;overflow:hidden}
+.z{padding:22px 14px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--c)}.z h2{font-size:23px;line-height:1.15}.z>span{font-size:15px;min-height:22px}.z .n{font-size:38px;font-weight:700;line-height:1.2}.z .pen{flex:1;width:100%;min-height:60px}.z svg{width:96px;height:72px;flex:none}.z svg .ai{display:none}.z.up svg .ai{display:inline}
+.z button{margin-top:10px;min-height:48px;width:100%;padding:4px 8px;border:2px solid #fff;border-radius:10px;font-weight:700;line-height:1.2}.z button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#1b1503}.z .sp{min-height:58px}
+.jam .n{color:var(--y)}.jam{box-shadow:inset 0 0 0 6px var(--y)}
+.pc{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:4px;background:#fff;box-shadow:0 2px 0 #0005;transition:transform .55s cubic-bezier(.4,0,.5,1),opacity .3s;pointer-events:none}
+/* 도구 구조 */
+#bd{flex:1;min-height:0;display:block;width:100%;background:#123f8c}#bd text{fill:#fff;font-weight:700;text-anchor:middle}#bd .rd{stroke:#0005;stroke-width:26;fill:none;stroke-linecap:round;stroke-linejoin:round}#bd .lit{stroke:var(--y);stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round}#bd .nn.hit>:first-child{stroke:var(--y);stroke-width:8}
+#sy{padding:14px 24px 0;font-size:19px;font-weight:700;min-height:42px}
+/* 시제품 */
+#gt{flex:1;min-height:440px;display:grid;grid-template-columns:repeat(8,1fr)}
+.g{background:var(--c);padding:22px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;transition:background .3s}.g h2{font-size:19px;line-height:1.2;min-height:46px}.g .w{flex:1;width:100%;display:grid;place-items:center;position:relative;min-height:90px}
+.g .w::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 11px);height:22px;background:#0004}
+.g .w u{position:absolute;width:30px;top:8%;bottom:8%;background:#fff;border-radius:5px}.g .w i{position:absolute;width:24px;height:24px;border-radius:5px;background:var(--y);left:0;top:calc(50% - 12px);z-index:1}
+.g[data-v="0"]{--c:#2c3b46}.g[data-v="0"] u{background:none;border:2px dashed #93a7b2}.g[data-v="1"]{--c:#a8481f}.g[data-v="1"] u{bottom:54%}.g[data-v="2"]{--c:#0e7466}.g[data-v="3"]{--c:#0e7466}.g[data-v="3"] u{top:8%;bottom:72%}
+.g b{font-size:18px}.g small{font-size:15px;min-height:64px}
+@media(max-width:800px){body{height:auto;min-height:100%}header{padding:0 14px}h1{line-height:44px;font-size:19px;flex:1 0 100%}nav button{padding:0 10px;min-height:44px}header{gap:0 8px}.bar{padding:12px 14px 16px}.bar p{margin:0}
+#fl{grid-template-columns:1fr;grid-auto-rows:minmax(104px,auto)}.z{display:grid;grid-template-columns:96px 1fr 104px;grid-template-rows:auto auto auto;padding:10px 12px;text-align:left;align-items:center;column-gap:10px}.z h2{font-size:18px}.z>span{font-size:13px;grid-column:1;grid-row:2}.z .n{font-size:24px;grid-column:1;grid-row:3}.z .pen{grid-column:2;grid-row:1/4;height:84px}.z svg{display:none}.z button,.z .sp{grid-column:3;grid-row:1/4;margin:0;font-size:14px}
+#bd{height:560px;flex:none}#sy{padding:14px 14px 0;min-height:68px}
+#gt{grid-template-columns:1fr}.g{display:grid;grid-template-columns:96px 84px 1fr;text-align:left;padding:8px 12px;min-height:80px}.g h2{font-size:16px;min-height:0}.g .w{min-height:58px;height:100%}.g .w u{width:16px}.g .w i{width:16px;height:16px;top:calc(50% - 8px)}.g .x br{display:none}.g .x{display:flex;flex-direction:column}.g small{font-size:14px;min-height:0}.g b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.pc{transition:none}}
+</style></head><body>
+<header><h1>AI 팀 협업</h1><nav role="tablist"><button role="tab" id="t1">일이 쌓이는 곳</button><button role="tab" id="t2">도구 구조</button><button role="tab" id="t3">시제품</button></nav><a href="company/">백신 회사 설계도</a><a href="https://github.com/acvbbnm/ai-study/tree/main/ai-collaboration">조사와 글</a></header>
+<main>
+<section id="s1"><div id="fl"></div><div class="bar"><button id="all">모두 켜기</button><button id="re">처음부터</button><p>속도는 임의로 정한 모형. 조사 수치는 커밋 240%, 출시 30% 증가 (<a href="https://github.com/acvbbnm/ai-study/tree/main/ai-collaboration#참고-자료">출처</a>)</p></div></section>
+<section id="s2"><svg id="bd"></svg><div id="sy" aria-live="polite"></div><div class="bar" id="cs"></div></section>
+<section id="s3"><div id="gt"></div><div class="bar" id="ss"></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,narrow=()=>innerWidth<=800;
+const man='<ellipse cy="9" rx="17" ry="11" fill="#0003"/><ellipse cy="6" rx="17" ry="11" fill="#f0643c" stroke="#fff" stroke-width="1.5"/><circle cy="-2" r="9.5" fill="#ffd9b8"/><path d="M-9.5-3a9.5 9.5 0 0 1 19 0q-9-5-19 0" fill="#3a2418"/>';
+const pill='<g transform="rotate(-35)"><rect x="-15" y="-8" width="30" height="15" rx="7.5" fill="#fff"/><path d="M0-8h7.5a7.5 7.5 0 0 1 0 15H0z" fill="#12a594"/><rect x="-15" y="-8" width="30" height="15" rx="7.5" fill="none" stroke="#0b5d50" stroke-width="1.5"/></g>';
+// 일이 쌓이는 곳: [이름, 막히는 원인, 버튼, 한 번에 처리하는 양, 켰을 때, 색]
+const Z=[['작성','개발자 4명','AI로 작성',.5,1.7,'#1c6f8c'],['검토','일손 부족','AI 검토',.55,2.2,'#2f55b0'],['설계 확인','이유를 모름','결정 기록',.66,2.2,'#6a3fa6'],['승인','권한이 적음','승인 규칙 변경',.8,2.2,'#a3285f'],['고객 확인','써 봐야 앎','작게 나눠 출시',.95,2.2,'#b3471b'],['출시','',null,0,0,'#0e7466']];
+$('fl').innerHTML=Z.map((z,i)=>`<div class="z" id="z${i}" style="--c:${z[5]}"><h2>${z[0]}</h2><span>${z[1]}</span><div class="n">0</div><div class="pen"></div>${i<5?`<svg viewBox="-48 -28 96 56" aria-hidden="true"><g transform="translate(-16,0) scale(1.3)">${man}</g><g class="ai" transform="translate(26,2) scale(1.2)">${pill}</g></svg><button data-i="${i}" aria-pressed="false">${z[2]}</button>`:'<div class="sp"></div>'}</div>`).join('');
+let up,Q,acc,made,out,ticks;const CAP=40;
+function reset(keep){document.querySelectorAll('.pc').forEach(e=>e.remove());if(!keep)up=[0,0,0,0,0];Q=[[],[],[],[],[],[]];acc=[0,0,0,0,0];made=out=ticks=0;sync()}
+function sync(){up.forEach((u,i)=>{$('z'+i).classList.toggle('up',!!u);$('z'+i).querySelector('button').setAttribute('aria-pressed',!!u)});$('all').textContent=up.every(Boolean)?'모두 끄기':'모두 켜기'}
+function place(){const f=$('fl').getBoundingClientRect();Q.forEach((a,i)=>{const r=$('z'+i).querySelector('.pen').getBoundingClientRect(),c=Math.max(1,Math.min(7,Math.floor(r.width/23))),w=Math.min(a.length,c)*23,rows=Math.max(1,Math.floor(r.height/23)),show=i===5?a.slice(-c*rows):a.slice(0,c*rows);a.forEach(e=>e.style.opacity=0);
+  show.forEach((e,j)=>{e.style.opacity=1;const x=r.left-f.left+(r.width-c*23)/2+(j%c)*23+2,y=narrow()?r.top-f.top+Math.floor(j/c)*23+2:r.bottom-f.top-23-Math.floor(j/c)*23;e.style.transform=`translate(${x}px,${y}px)`})});
+  Z.forEach((z,i)=>$('z'+i).querySelector('.n').textContent=i===0?made:i===5?out:Q[i].length);let m=Math.max(...[1,2,3,4].map(i=>Q[i].length));[1,2,3,4].forEach(i=>$('z'+i).classList.toggle('jam',m>7&&Q[i].length===m))}
+function step(){ticks++;for(let i=4;i>=1;i--){acc[i]=Math.min(acc[i]+Z[i][up[i]?4:3],3);while(acc[i]>=1&&Q[i].length){acc[i]--;Q[i+1].push(Q[i].shift());if(i===4)out++}}
+  while(Q[5].length>CAP)Q[5].shift().remove();Q[1].push(...Q[0].splice(0));acc[0]+=Z[0][up[0]?4:3];while(acc[0]>=1){acc[0]--;made++;const e=document.createElement('i');e.className='pc';const f=$('fl').getBoundingClientRect(),r=$('z0').querySelector('.pen').getBoundingClientRect();e.style.transform=`translate(${r.left-f.left+r.width/2}px,${r.bottom-f.top-23}px)`;$('fl').append(e);Q[0].push(e)}
+  if(Q.slice(1,5).some(a=>a.length>70)){for(const a of Q)while(a.length>70)a.pop().remove()}place()}
+$('fl').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;up[i]^=1;sync()}};$('all').onclick=()=>{up=up.every(Boolean)?[0,0,0,0,0]:[1,1,1,1,1];sync()};$('re').onclick=()=>{up=[1,0,0,0,0];reset(1)};
+$('re').onclick();setInterval(()=>{if($('s1').classList.contains('on')&&!document.hidden)step()},calm?1500:650);
+// 도구 구조
+const L={vb:'0 0 1200 560',n:{goal:[600,90],work:[170,300],cmp:[600,300],merge:[1040,300],fix:[930,90],man:[600,480]}},V={vb:'0 0 400 640',n:{goal:[120,80],work:[90,300],cmp:[220,300],merge:[220,560],fix:[320,80],man:[335,430]}};
+const NM={goal:'목표와 결정',work:'AI 작업',cmp:'설계와 비교',merge:'합치기',fix:'설계 수정',man:'사람이 결정'};
+const K=[['일치','기록을 30일 보관','설계와 같아서 합친다',['goal','work','cmp','merge']],['더 나은 변경','파일 대신 데이터베이스 사용','설계를 고치고 다른 AI에게도 전달한다',['goal','work','cmp','fix','goal','work']],['더 나쁜 변경','비밀번호를 기록에 남김','설계를 다시 전달하고 고치게 한다',['goal','work','cmp','work','cmp','merge']],['판단 어려움','기록을 1년 보관','비용과 개인정보 사이의 선택이라 사람이 정한다',['goal','work','cmp','man','merge']]];
+let kn=0,timers=[];
+function board(i){kn=i;timers.forEach(clearTimeout);timers=[];const v=narrow(),G=v?V:L,n=G.n,sv=$('bd');sv.setAttribute('viewBox',G.vb);const [nm,ex,res,path]=K[i],pt=k=>n[k].join(' '),w=v?118:210,h=v?84:112,fs=v?17:25;
+  const E=[['goal','work'],['work','cmp'],['cmp','merge'],['cmp','fix'],['fix','goal'],['cmp','man'],['man','merge']];
+  const body=k=>{const c={goal:'#f5b82e',work:'#0e7466',cmp:'#0c2430',merge:'#0e7466',fix:'#f5b82e',man:'#b3471b'}[k],dk=k==='goal'||k==='fix';return `<g class="nn" data-k="${k}" transform="translate(${pt(k)})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="18" fill="${c}"/>${k==='work'||k==='man'||k==='cmp'?`<g transform="translate(0,${v?-16:-20}) scale(${v?1:1.35})">${k==='man'?man:pill}</g><text y="${v?28:38}" font-size="${fs}">${NM[k]}</text>`:`<text y="${fs*.35}" font-size="${fs}" ${dk?'style="fill:#1b1503"':''}>${NM[k]}</text>`}</g>`};
+  const d=path.map((k,j)=>(j?'L':'M')+pt(k)).join('');
+  sv.innerHTML=E.map(([a,b])=>`<path class="rd" d="M${pt(a)}L${pt(b)}"/>`).join('')+`<path class="lit" id="lit" d="${d}"/>`+Object.keys(n).map(body).join('')+`<g id="tk"><rect x="-17" y="-17" width="34" height="34" rx="7" fill="#fff" stroke="#0c2430" stroke-width="4"/></g>`;
+  $('sy').textContent=`예: ${ex}`;$('cs').innerHTML=K.map((k,j)=>`<button data-j="${j}" aria-pressed="${i===j}">${k[0]}</button>`).join('');
+  const hit=k=>sv.querySelectorAll('.nn').forEach(e=>e.classList.toggle('hit',e.dataset.k===k)),tk=$('tk'),lit=$('lit'),lens=path.slice(1).map((k,j)=>Math.hypot(n[k][0]-n[path[j]][0],n[k][1]-n[path[j]][1])),tot=lens.reduce((a,b)=>a+b,0);
+  const end=()=>{hit(path.at(-1));$('sy').textContent=`예: ${ex}. ${res}`};if(calm){tk.setAttribute('transform',`translate(${pt(path.at(-1))}) translate(0,${-h/2})`);return end()}
+  lit.style.strokeDasharray=`0 ${tot+9}`;let run=0;const S=850;path.forEach((k,j)=>{timers.push(setTimeout(()=>{hit(k);if(j===path.length-1)end()},j*S));if(j)run+=lens[j-1]});
+  const t0=performance.now();const mv=t=>{if(sv.querySelector('#tk')!==tk)return;const u=Math.max(0,(t-t0)/S),j=Math.min(path.length-2,Math.floor(u)),f=Math.min(1,Math.max(0,(u-j)*1.35)),a=n[path[j]],b=n[path[j+1]],e=f*f*(3-2*f);tk.setAttribute('transform',`translate(${a[0]+(b[0]-a[0])*e},${a[1]+(b[1]-a[1])*e-h/2})`);const g=lens.slice(0,j).reduce((x,y)=>x+y,0)+lens[j]*e;lit.style.strokeDasharray=`${g} ${tot+9}`;if(u<path.length-1)requestAnimationFrame(mv)};requestAnimationFrame(mv)}
+$('cs').onclick=e=>{const b=e.target.closest('button');if(b)board(+b.dataset.j)};
+// 시제품: 이름, 다섯 상황의 결과(2 처리, 1 일부, 0 다루지 않음), 한계
+const A=[['Git 연결','22222','AI 판단을 미리 정한 답으로 대체'],['폴더 규칙','21112','AI가 잘못 보고하면 통과'],['중앙 저장소','22222','AI 판단을 미리 정한 답으로 대체'],['PR 분류','00112','위험한 변경 일부가 통과'],['작업 전 안내','22012','필요한 14줄 중 2줄 누락'],['변경 비교','00222','판단이 맞는지 검증하지 못함'],['약속 관리','10112','기록하지 않은 약속은 놓침'],['상위 결정 연결','21012','연결하지 않은 작업 누락']];
+const SI=['작업 전 방향 전달','겹친 작업','더 나은 변경','더 나쁜 변경','작은 변경'];
+function proto(i){$('ss').innerHTML=SI.map((s,j)=>`<button data-j="${j}" aria-pressed="${i===j}">${s}</button>`).join('');$('gt').innerHTML=A.map(a=>{const v=i===4?3:+a[1][i];return `<div class="g" data-v="${v}"><h2>${a[0]}</h2><div class="w"><u></u><i></i></div><div class="x"><b>${['다루지 않음','일부 처리','처리','알림 없이 통과'][v]}</b><br><small>${a[2]}</small></div></div>`}).join('');
+  document.querySelectorAll('.g .w i').forEach((e,j)=>{const v=+e.closest('.g').dataset.v,stop='calc(50% - 40px)',far='calc(100% - 24px)';if(narrow()&&v%3||v===2){}const to=v===2?(narrow()?'calc(50% - 26px)':stop):far;if(calm){e.style.left=to;return}e.animate([{left:0},{left:to}],{duration:v===2?600:1000,delay:j*90,fill:'both',easing:'ease-in'})})}
+$('ss').onclick=e=>{const b=e.target.closest('button');if(b)proto(+b.dataset.j)};
+const H=['flow','tool','prototypes'];function tab(n,push){[1,2,3].forEach(i=>{$('s'+i).classList.toggle('on',i===n);$('t'+i).setAttribute('aria-selected',i===n)});if(push)history.replaceState(null,'','#'+H[n-1]);if(n===2)board(kn);if(n===3)proto(3)}
+[1,2,3].forEach(i=>$('t'+i).onclick=()=>tab(i,1));const go=()=>tab(Math.max(0,H.indexOf(location.hash.slice(1)))+1);addEventListener('hashchange',go);let nw=narrow();addEventListener('resize',()=>{if($('s1').classList.contains('on'))place();if(nw!==narrow()){nw=narrow();if($('s2').classList.contains('on'))board(kn)}});go();for(let i=0;i<14;i++)step();
+}</script></body></html>

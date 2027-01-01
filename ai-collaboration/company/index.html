@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>백신 회사 설계도</title>
+<meta name="claude:search" content="가상의 백신 회사를 위에서 내려다본 확대형 지도. 팀을 누르면 프로젝트로, 다시 사람의 작업으로 그림이 확대된다. 사람은 주황색, AI는 알약 모양이며 제품, 정보, 돈이 방 사이를 움직인다. 회사의 목표가 팀, 프로젝트, 개인의 AI를 거쳐 오늘 할 일이 되는 길을 따라가 볼 수 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#0d3d36;color:#fff;color-scheme:dark;font:500 15px/1.45 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+header{display:flex;align-items:center;gap:6px 18px;padding:10px 18px 4px;flex-wrap:wrap}h1{font-size:20px;margin:0}#fic{font-size:14px;color:#d8f26a}.bk{color:#bcd3cc;font-size:14px;line-height:44px}
+#key{display:flex;gap:4px 14px;margin-left:auto;flex-wrap:wrap;font-size:14px}#key span{display:flex;align-items:center;gap:5px}#key svg{width:24px;height:24px}
+main{flex:1;min-height:0;display:flex}
+#lad{width:214px;flex:none;padding:14px 8px 14px 18px;display:flex;flex-direction:column}#lad button{text-align:left;padding:0;display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;min-height:56px}#lad svg{width:44px;height:44px;border-radius:50%;background:#0b2e28;border:2px solid #47766c}
+#lad b{display:block;font-size:14px;color:#9fc0b6}#lad em{font-style:normal;font-size:14px;line-height:1.3;display:block}#lad s{text-decoration:none}#lad .off{opacity:.4}#lad .now svg{border-color:#d8f26a;background:#fff}#lad .now b{color:#d8f26a}
+#lad i{flex:1;max-height:84px;min-height:22px;margin-left:13px;width:18px;border:solid #12a594;border-width:0 0 0 4px;border-right:4px solid #f0643c;position:relative}#lad i.off{border-color:#47766c}#lad i:not(.off)::before,#lad i:not(.off)::after{content:"";position:absolute;width:12px;height:12px;border-radius:9px;background:#5fe0cf;left:-8px;animation:dn 1.6s linear infinite}#lad i:not(.off)::after{background:#ffb199;left:auto;right:-8px;animation-direction:reverse}@keyframes dn{from{top:0}to{top:calc(100% - 12px)}}
+.trip{border:2px solid #5fe0cf;border-radius:99px;padding:0 14px;min-height:44px}.trip:hover{background:#12a594}
+.ai{transition:opacity .4s}.off .ai{display:none}.l1 .wire,.l2 .wire,.l3 .wire{opacity:0}.l1 .wire.cur,.l2 .wire.cur,.l3 .wire.cur{opacity:1}
+.halo{opacity:0;transition:opacity .3s}.hi .halo{opacity:1}
+@media(prefers-reduced-motion:reduce){#lad i::before,#lad i::after{display:none}}
+#map{flex:1;min-height:0;height:100%;display:block;touch-action:manipulation}
+footer{background:#082b26;padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px))}
+#say{min-height:50px;display:flex;gap:4px 26px;align-items:center;flex-wrap:wrap;max-width:1200px}#say div{display:flex;align-items:center;gap:7px}#say svg{width:26px;height:26px;flex:none}#say b{font-size:17px;color:#d8f26a}
+.bar{display:flex;gap:10px;align-items:center}.bar>button{border-radius:99px;padding:0 18px;font-weight:700;flex:none;border:2px solid #fff}#play{background:#d8f26a;color:#0b2e28;border-color:#d8f26a}#plat[aria-pressed=true]{background:#fff;color:#0b2e28}
+#rail{display:flex;flex:1}#rail button{flex:1;padding:0;font-size:14px;color:#bcd3cc;border-top:5px solid #2f5f55}#rail .on{color:#fff;font-weight:700}#rail .past,#rail .on{border-color:#d8f26a}
+text{font-family:inherit;fill:#12332d;text-anchor:middle;font-weight:700}
+.room,.tb,.pp,.chip{cursor:pointer}.room{transition:opacity .4s}.lab{transition:opacity .3s}
+.l1 .room,.l2 .room,.l3 .room{opacity:.18}.room.cur{opacity:1!important}
+.l1 .flow,.l2 .flow,.l3 .flow{opacity:.12}.flow{transition:opacity .4s}
+.tname,.rname,.chip,.desk{opacity:0;pointer-events:none}.l1 .cur .tname{opacity:1}.l2 .cur .tb.cur .rname,.l2 .cur .tb.cur .chip{opacity:1;pointer-events:auto}
+.l2 .cur .tb:not(.cur),.l3 .cur .tb:not(.cur){opacity:.15}.tb{transition:opacity .4s}
+.l2 .title,.l3 .title{opacity:0}.l3 .desk{opacity:1}
+.room.on>.floor{stroke:#d8f26a;stroke-width:9}.room:hover>.floor{stroke:#fff;stroke-width:5}
+#info{position:fixed;inset:0;margin:auto;max-width:640px;width:calc(100% - 32px);max-height:84vh;overflow:auto;background:#fff;color:#12332d;color-scheme:light;border:0;border-radius:14px;padding:22px 26px}#info::backdrop{background:#041b17cc}#info h2{font-size:20px;margin:16px 0 6px}#info p{margin:6px 0}#info a{color:#0b5d50}#info li{margin:5px 0}#info button{background:#0d3d36;color:#fff;border-radius:99px;padding:0 20px}
+@media(max-width:700px){main{flex-direction:column}#lad s{display:none}#lad{min-height:112px;width:100%;flex-direction:row;padding:4px 8px 6px;align-items:flex-start}#lad button{display:block;padding:0 4px;text-align:center;flex:1 1 0;min-height:88px;font-size:13px}#lad svg{width:32px;height:32px}#lad b,#lad em{font-size:13px;line-height:1.25}#lad i{flex:0 0 18px;height:12px;min-height:0;margin:12px -14px 0;border-width:3px 0;border-color:#12a594 transparent #f0643c}#lad i::before,#lad i::after{display:none}.trip{padding:0 10px;font-size:13px}header{padding:8px 12px 0}h1{display:none}#key{margin-left:0;gap:2px 10px;font-size:13px}#key svg{width:19px;height:19px}footer{padding:8px 12px 10px}.bar{flex-wrap:wrap;gap:8px}#rail{order:-1;flex:1 0 100%}#rail button{font-size:13px}.bar>button{padding:0 14px;font-size:14px}#say{min-height:84px}}
+</style></head><body>
+<header><h1>백신 회사 설계도</h1><span id="fic">가상 회사 단비보안, 직원 150명</span><a class="bk" href="../">AI 팀 협업</a><div id="key"></div></header>
+<main><nav id="lad" aria-label="회사에서 개인까지"></nav><svg id="map" role="group" aria-label="위에서 내려다본 백신 회사 지도"></svg></main>
+<footer><div id="say" aria-live="polite"></div><div class="bar"><button id="play">제품 따라가기</button><div id="rail"></div><button id="plat" aria-pressed="true">AI 연결 끄기</button><button id="why">설명</button></div></footer>
+<dialog id="info"><button id="shut">닫기</button>
+<h2>가상 회사</h2><p>단비보안은 실제로 없는 회사입니다. 직원 150명의 배치, 프로젝트, 직무, 사람과 AI의 역할은 모두 설계한 내용입니다. 주황색 사람 하나가 직원 한 명이고, 사람마다 AI가 하나씩 있습니다.</p>
+<h2>참고 자료</h2><p>팀 구성과 백신 회사가 돈을 버는 방식은 공개된 회사 소개서를 참고했습니다.</p><ul><li><a href="https://cdn1.estsecurity.com/statichomepage/download/ESTsecurity_Company_Profile_2025.pdf">이스트시큐리티 회사 소개서 2025</a></li></ul></dialog>
+<script>{
+const $=i=>document.getElementById(i),svg=$('map'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 그림 부품: 중심이 0,0
+const man=(c='#f0643c')=>`<ellipse cy="9" rx="17" ry="11" fill="#0003"/><ellipse cy="6" rx="17" ry="11" fill="${c}"/><circle cy="-2" r="9.5" fill="#ffd9b8"/><path d="M-9.5-3a9.5 9.5 0 0 1 19 0q-9-5-19 0" fill="#3a2418"/>`;
+const pill=`<g transform="rotate(-35)"><rect x="-15" y="-5" width="30" height="15" rx="7.5" fill="#0003"/><rect x="-15" y="-8" width="30" height="15" rx="7.5" fill="#fff"/><path d="M0-8h7.5a7.5 7.5 0 0 1 0 15H0z" fill="#12a594"/><rect x="-15" y="-8" width="30" height="15" rx="7.5" fill="none" stroke="#0b5d50" stroke-width="1.5"/></g>`;
+const st='fill="none" stroke="#12332d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+const ic={doc:`<path d="M-11-15h15l8 8v22h-23zM-5-1h11M-5 7h11" ${st}/>`,code:`<path d="M-7-10l-10 10 10 10M7-10l10 10-10 10" ${st}/>`,shield:`<path d="M0-16l14 5v9q0 12-14 18-14-6-14-18v-9z" ${st}/>`,check:`<path d="M-13 1l9 10 18-21" ${st}/>`,box:`<path d="M-15-8l15-8 15 8v17l-15 8-15-8zM-15-8l15 8 15-8M0 0v17" ${st}/>`,deal:`<path d="M-15 12q8-26 12-8t10-4 8 10M-15 17h30" ${st}/>`,pc:`<path d="M-16-13h32v21h-32zM-8 15h16" ${st}/>`,coin:`<circle r="15" fill="#ffc83d" stroke="#12332d" stroke-width="3"/><text y="6" font-size="17">₩</text>`,chart:`<path d="M-14 14v-10M-4 14v-18M6 14v-13M15 14v-27" ${st}/>`,team:`<path d="M-16 14q8-14 16 0 8-14 16 0M-8-2v-.1M8-2v-.1" ${st}/>`};
+const ico=b=>`<svg viewBox="-20 -20 40 40" aria-hidden="true">${b}</svg>`;
+// 팀: 이름, 인원, 바닥색, 프로젝트[이름, 그림, 이어진 팀], 직무[이름, 작업, 스스로 만든 자동화]
+const A='#dcf0cf',B='#ffdcb8',D='#cbe5f6',E='#e8d8f4';
+const T={
+pm:['제품기획팀',8,A,[['다음 버전 기획','doc','app sal'],['무료 백신 개편','pc','mkt app']],[['제품 책임자','a 고객 요구 모으기,h 만들 것 고르기,a 기획안 쓰기,h 범위 확정','흩어진 고객 요구를 주제별로 묶는 일을 AI에게 맡겼습니다.'],['화면 디자이너','h 사용 장면 그리기,a 시안 여러 개,h 하나 고르기,a 화면 규칙 맞추기','고른 시안을 모든 화면 크기에 맞추는 일을 AI에게 맡겼습니다.']]],
+app:['백신개발팀',24,A,[['윈도우 백신','pc','eng qa'],['모바일 백신','code','pm qa'],['맥·리눅스 백신','code','eng sup']],[['백신 개발자','a 코드 작성,a 시험 작성,a 오류 고치기,h 구조 정하기','정한 구조를 읽고 코드와 시험을 함께 만드는 흐름을 짰습니다.'],['설치 개발자','a 설치 실패 찾기,h 고칠 방법 고르기,a 수정,h 배포 승인','PC마다 다른 설치 실패를 AI가 재현하게 했습니다.']]],
+eng:['엔진·플랫폼팀',18,A,[['탐지 엔진 개선','shield','ana qa'],['클라우드 검사','chart','app soc']],[['엔진 개발자','a 새 악성 파일 학습,h 탐지 기준 정하기,a 속도 비교,h 적용 결정','새 엔진을 옛 엔진과 밤새 비교하게 했습니다.'],['플랫폼 개발자','a 서버 상태 살피기,h 용량 계획,a 설정 변경안,h 적용 승인','사용량을 보고 서버를 늘릴 안을 미리 만들게 했습니다.']]],
+qa:['품질관리팀',12,A,[['출시 전 시험','check','app mkt'],['PC 환경 시험','pc','app sup']],[['시험 설계자','h 위험 고르기,a 시험 만들기,a 밤새 실행,h 출시 여부','기획안이 바뀌면 시험도 함께 바뀌게 했습니다.'],['환경 담당자','a PC 조합 고르기,a 설치 반복,h 이상 확인,a 결과 정리','고객이 많이 쓰는 PC 순서로 시험을 돌리게 했습니다.']]],
+mkt:['파트너·마케팅팀',9,B,[['새 버전 출시','box','pm sal'],['파트너 판매망','team','sal hr']],[['출시 담당자','h 메시지 정하기,a 소개 자료,h 공개 확정,a 반응 모으기','확정된 기능만 골라 소개 자료를 만들게 했습니다.'],['파트너 담당자','a 파트너 실적 정리,h 함께 팔 곳 고르기,a 판매 자료,h 조건 협의','제품이 바뀌면 파트너 자료도 함께 고쳐지게 했습니다.']]],
+sal:['기업영업팀',14,B,[['새 기업 고객','deal','pm sup'],['기업 재계약','coin','sup hr']],[['영업 담당자','a 고객사 조사,h 만나서 듣기,a 제안서 초안,h 가격과 약속','만나기 전에 고객사를 조사하는 일을 AI에게 맡겼습니다.'],['재계약 담당자','a 사용량 살피기,h 떠날 이유 듣기,a 재계약안,h 조건 확정','사용량이 줄어든 고객을 계약이 끝나기 전에 찾게 했습니다.']]],
+pub:['공공영업팀',10,B,[['입찰 준비','doc','pm hr'],['기관 재계약','coin','sup hr']],[['입찰 담당자','a 공고 찾기,h 참여 결정,a 요건 대조,h 제안 확정','공고의 요건과 우리 제품을 대조하게 했습니다.'],['기관 담당자','a 예산 일정 정리,h 기관과 협의,a 서류 준비,h 계약','기관마다 다른 서류의 초안을 만들게 했습니다.']]],
+sup:['도입·고객지원팀',15,D,[['새 고객 설치','pc','sal app'],['고객 교육','team','pm sal']],[['도입 담당자','a 고객 환경 확인,h 설치 계획 합의,a 설치 설정,h 완료 확인','고객 환경에 맞는 설치 설정을 AI가 준비하게 했습니다.'],['교육 담당자','a 안내서 만들기,h 담당자 교육,a 사용 현황,h 개선점 전달','제품이 바뀌면 안내서도 함께 고쳐지게 했습니다.']]],
+ana:['위협분석팀',14,D,[['새 위협 연구','shield','eng soc'],['위협 정보 상품','chart','sal mkt']],[['위협 연구원','a 새 파일 분류,h 공격 의도 해석,a 비슷한 공격 찾기,h 위험도 결정','비슷한 과거 공격을 찾아 나란히 놓게 했습니다.'],['정보 상품 담당자','a 동향 모으기,h 주제 고르기,a 보고서 초안,h 발행','고객 업종별로 보고서를 나누어 쓰게 했습니다.']]],
+soc:['관제서비스팀',16,D,[['관제 상품 운영','shield','ana sal'],['고객별 보호 기준','doc','sup ana']],[['서비스 운영자','a 이상 징후 모으기,h 대응 정하기,a 보고서 쓰기,h 고객 설명','고객별 월간 보고서를 AI가 먼저 쓰게 했습니다.'],['기준 설계자','h 지킬 것 합의,a 기준 초안,h 승인,a 적용','비슷한 업종의 기준에서 초안을 만들게 했습니다.']]],
+ceo:['경영전략팀',4,E,[['투자 순서','chart','pm hr'],['새 사업 검토','coin','pm mkt']],[['전략 담당자','a 사업별 수익 비교,h 늘릴 사업 고르기,a 예상 계산,h 멈출 조건','지난 투자가 예상대로 됐는지 매달 비교하게 했습니다.']]],
+hr:['인사·재무·법무팀',6,E,[['계약과 정산','coin','sal pub'],['채용과 역할','team','ceo app']],[['재무·계약 담당자','a 입금 맞추기,a 계약서 비교,h 예외 승인,h 예산 배정','표준과 다른 계약 문장만 골라 보여 주게 했습니다.'],['인사 담당자','a 공고 초안,h 필요한 역할 정하기,h 면접,h 채용 결정','역할이 정해지면 공고와 입사 준비를 만들게 했습니다.']]]};
+const CG='고객이 내년에도 계속 쓰게 하기';
+const TG={pm:'꼭 필요한 기능만 고르기',app:'느려지지 않는 백신 만들기',eng:'더 정확하게 막기',qa:'멈추지 않게 확인하기',mkt:'쉽게 알리고 함께 팔기',sal:'기업 고객 지키고 늘리기',pub:'기관에 맞게 팔기',sup:'첫날부터 잘 쓰게 돕기',ana:'새 위협 먼저 알아내기',soc:'고객사를 계속 지키기',ceo:'잘되는 사업에 투자하기',hr:'필요한 사람과 돈 맞추기'};
+const PG={pm:['다음 버전 범위 정하기','무료 화면 쉽게 바꾸기'],app:['새 윈도우에서 빠르게 돌기','배터리 덜 쓰기','맥과 리눅스도 지키기'],eng:['못 잡던 파일 잡기','PC 부담을 서버로 옮기기'],qa:['출시해도 되는지 답하기','여러 PC에서 확인하기'],mkt:['새 버전 알리기','파트너 늘리기'],sal:['새 기업과 계약하기','떠날 고객 먼저 찾기'],pub:['맞는 입찰 고르기','기관 계약 이어 가기'],sup:['첫 주에 설치 마치기','담당자가 혼자 쓰게 하기'],ana:['새 공격 방식 밝히기','읽히는 보고서 내기'],soc:['밤낮없이 지키기','고객마다 기준 맞추기'],ceo:['늘릴 사업 고르기','새로 팔 것 찾기'],hr:['약속대로 돈 맞추기','필요한 역할 채우기']};
+// 개인의 AI: 받는 것, 사람에게 묻는 말, 넘기는 곳과 내용 둘, AI가 하지 않는 것
+const X={pm:[['목표와 고객 요구','이 기능을 넣을까요?','app 정한 범위','sal 출시할 기능','기능 빼기'],['화면에 담을 기능','어느 시안이 좋나요?','app 고른 화면','mkt 화면 그림','최종 선택']],
+app:[['정한 범위와 구조','이 구조로 갈까요?','qa 코드와 시험','eng 연결 방법','혼자 출시'],['설치 실패 기록','이렇게 고칠까요?','qa 고친 설치','sup 새 설치법','전체 배포']],
+eng:[['새 위협 분석','이 기준으로 막을까요?','qa 새 엔진','ana 못 잡은 파일','기준 바꾸기'],['사용량 예상','서버를 늘릴까요?','app 접속 설정','hr 서버 비용','비용 쓰기']],
+qa:[['바뀐 코드와 기획','내보내도 될까요?','app 실패한 시험','mkt 출시 가능','출시 승인'],['고객의 PC 종류','이 현상이 문제인가요?','app 재현 기록','sup 지원 PC 목록','문제 숨기기']],
+mkt:[['확정된 기능','이 말로 알릴까요?','sal 소개 자료','sup 출시 안내','미확정 발표'],['파트너 실적','이곳과 함께할까요?','sal 파트너 고객','hr 계약 조건','조건 약속']],
+sal:[['고객 정보와 기능','얼마에 제안할까요?','sup 약속한 내용','pm 고객의 요구','가격 약속'],['사용량과 계약일','왜 떠나려 하나요?','hr 계약 조건','pm 떠나는 이유','할인 약속']],
+pub:[['공고와 제품 인증','이 입찰에 들어갈까요?','hr 계약 조건','pm 부족한 요건','입찰 제출'],['기관 예산 일정','이 일정이 맞나요?','hr 계약 서류','sup 설치 일정','계약 서명']],
+sup:[['영업이 한 약속','이 순서로 설치할까요?','app 막힌 단계','sal 설치 완료','고객 PC 변경'],['새 기능과 안내서','무엇을 어려워하나요?','pm 어려운 기능','sal 사용 현황','고객 평가']],
+ana:[['새로 모인 파일','얼마나 위험한가요?','eng 공격의 특징','soc 찾아볼 흔적','위험도 확정'],['이번 달 위협','어떤 주제로 쓸까요?','sal 고객용 보고서','mkt 알릴 내용','보고서 발행']],
+soc:[['고객별 보호 기준','지금 막을까요?','ana 새 공격 흔적','sal 월간 보고서','고객 서버 차단'],['고객과의 계약','무엇을 꼭 지킬까요?','sup 적용할 설정','ana 중요한 자산','기준 승인']],
+ceo:[['사업별 돈과 성과','어디를 늘릴까요?','pm 투자할 제품','hr 바뀐 예산','투자 결정']],
+hr:[['계약과 입금 기록','이 예외를 받을까요?','sal 가능한 조건','ceo 남은 예산','예외 승인'],['팀별 필요한 역할','어떤 사람이 필요한가요?','app 면접 일정','ceo 채용 계획','사람 평가']]};
+const ST=[['pm','기획','doc','무엇을 만들지 정합니다','고객 요구를 묶고 기획안을 씁니다'],['app','개발','code','구조를 정하고 합칩니다','코드와 시험을 만듭니다'],['eng','엔진','shield','탐지 기준을 정합니다','새 악성 파일을 학습합니다'],['qa','시험','check','내보낼지 정합니다','PC 환경마다 시험합니다'],['mkt','출시','box','공개할 날과 말을 정합니다','소개 자료를 만듭니다'],['sal','판매','deal','고객을 만나 가격을 정합니다','제안서 초안을 씁니다'],['cus','사용','pc','고객이 백신을 씁니다','PC를 검사하고 지킵니다'],['sup','재계약','coin','계속 쓸 이유를 확인합니다','사용 현황과 재계약안을 준비합니다']];
+const LAND={W:1600,H:912,fs:25,hub:[762,452,56],r:{pm:[60,50,270,225],app:[372,42,395,232],eng:[805,50,290,230],qa:[1150,50,270,220],mkt:[1310,345,265,205],cus:[1235,625,345,235],sal:[890,635,285,215],pub:[590,645,250,200],sup:[290,645,250,200],ana:[860,350,270,205],soc:[400,350,270,205],ceo:[30,345,225,170],hr:[30,580,215,185]},
+ f:{product:['pm','app','eng','qa',[1440,300],'mkt',[1200,590],'sal',[1205,800],'cus',[1180,596],[560,604],'sup',[275,560],[300,320],'pm'],money:['cus',[1180,876],[300,876],'hr','ceo',[120,300],'pm'],i1:['ana',[985,310],'eng'],i2:['soc',[762,580],'ana'],i3:['pub',[720,606],[345,560],[330,330],'pm'],i4:['cus',[1260,590],[1180,470],'ana']}};
+const PORT={W:900,H:1400,fs:31,hub:[450,552,42],r:{pm:[20,25,265,230],app:[315,25,270,230],eng:[615,25,265,230],ceo:[40,320,245,205],ana:[325,310,250,185],qa:[615,320,265,205],hr:[40,590,245,205],soc:[325,610,250,185],mkt:[615,590,265,205],sup:[40,860,245,205],pub:[325,860,250,205],sal:[615,860,265,205],cus:[40,1130,840,245]},
+ f:{product:['pm','app','eng','qa','mkt','sal',[750,1100],'cus',[300,1100],'sup',[300,830],[303,300],'pm'],money:['cus',[20,1120],[18,700],'hr','ceo','pm'],i1:['ana',[600,290],'eng'],i2:['soc',[590,552],'ana'],i3:['pub',[305,820],[300,300],'pm'],i4:['cus',[595,1100],[597,560],'ana']}};
+let G,tables={},lv=0,cur={},cam,len={},stage=-1,playing=0,raf=0,tr=0;
+const mid=k=>{const [x,y,w,h]=G.r[k];return [x+w/2,y+h/2]};
+const curve=ps=>{const p=ps.map(q=>typeof q==='string'?mid(q):q);let d=`M${p[0]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c,t=.16;d+=`C${b[0]+(c[0]-a[0])*t} ${b[1]+(c[1]-a[1])*t} ${c[0]-(e[0]-b[0])*t} ${c[1]-(e[1]-b[1])*t} ${c[0]} ${c[1]}`}return d};
+const run=(d,n,t,b)=>calm?'':Array.from({length:n},(_,i)=>`<g>${b}<animateMotion dur="${t}s" begin="${-t*i/n}s" repeatCount="indefinite" path="${d}"/></g>`).join('');
+const seat=(i,n)=>{const q=-Math.PI/2+i*2*Math.PI/n;return [Math.cos(q)*138,Math.sin(q)*118]};
+function table(k,pi){const t=T[k],n=t[3].length,N=Math.floor(t[1]/n)+(pi<t[1]%n?1:0),[nm,g,ln]=t[3][pi],R=t[4];
+ const wr=Array.from({length:N},(_,i)=>{const [x,y]=seat(i,N);return `M0-6L${x} ${y}`}).join('');let o=`<rect x="-92" y="-66" width="184" height="144" rx="40" fill="#0002"/><rect x="-92" y="-74" width="184" height="144" rx="40" fill="#fff" stroke="#12332d" stroke-width="3"/><path class="ai" d="${wr}M0-170V-6" stroke="#12a594" stroke-width="5" fill="none"/><circle cy="-6" r="30" fill="#d3f1ec" stroke="#12a594" stroke-width="4"/><g transform="translate(0,-7) scale(1.4)">${pill}</g>`;
+ for(let i=0;i<N;i++){const [x,y]=seat(i,N);o+=`<g transform="translate(${x*.5},${y*.5-4}) scale(.85)">${pill}</g>`}
+ for(let i=0;i<N;i++){const [x,y]=seat(i,N),r=i%R.length;o+=`<g class="pp" data-i="${i}" role="button" tabindex="-1" aria-label="${R[r][0]}" transform="translate(${x},${y})">${i?'':'<circle r="25" fill="#d8f26a" stroke="#12332d" stroke-width="2"/>'}<circle r="26" fill="transparent"/><g transform="scale(1.25)">${man()}</g></g>`}
+ const nl=R.map((r,i)=>{if(i>=N)return'';const [x,y]=i?seat(Math.floor(N/2)%2?Math.floor(N/2):Math.max(1,Math.floor(N/2)-1),N):seat(0,N);return `<g class="rname lab" transform="translate(${x},${y+(y<0?-34:46)})"><rect x="-${r[0].length*9+10}" y="-16" width="${r[0].length*18+20}" height="26" rx="13" fill="#12332d"/><text y="4" font-size="17" style="fill:#fff">${r[0]}</text></g>`}).join('');
+ const ch=ln.split(' ').map((q,i)=>`<g class="chip lab" data-go="${q}" role="button" tabindex="-1" aria-label="${T[q][0]}로 이동" transform="translate(${i?108:-108},208)"><path d="M0-22L${i?-50:50}-92" stroke="#12332d" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/><rect x="-100" y="-22" width="200" height="42" rx="21" fill="${T[q][2]}" stroke="#12332d" stroke-width="3"/><text y="6" font-size="18">${T[q][0]} ›</text></g>`).join('');
+ return o+`<g class="tname lab" transform="translate(0,182)"><g transform="translate(-${nm.length*13+22},-2) scale(.85)">${ic[g]}</g><text x="10" y="8" font-size="29">${nm}</text></g>`+ch+nl}
+const city=(w,h)=>{const P=G===PORT,s=P?.86:.82;const win=(x,y,a,b)=>{let o='';for(let i=0;i<a;i++)for(let j=0;j<b;j++)o+=`<rect x="${x+i*19}" y="${y+j*21}" width="11" height="12" fill="#ffc83d"/>`;return o};
+ const pc=`<g transform="translate(0,62)"><path d="M0-30l24 9v14q0 20-24 30-24-10-24-30v-14z" fill="#12a594" stroke="#fff" stroke-width="4"/><path d="M-9-6l7 8 13-15" fill="none" stroke="#fff" stroke-width="5"/></g>`;
+ return [`<rect x="-42" y="-78" width="84" height="130" fill="#35606e"/>${win(-33,-68,4,4)}${pc}<text y="118" font-size="24">기업</text>`,`<path d="M-58-32L0-72 58-32z" fill="#8a4b3c"/><path d="M-50-30h100v82h-100z" fill="#f4e7d3"/><path d="M-34-26v74M-12-26v74M12-26v74M34-26v74" stroke="#8a4b3c" stroke-width="9"/>${pc}<text y="118" font-size="24">공공</text>`,`<path d="M-54-10L0-58 54-10z" fill="#c2452d"/><path d="M-42-12h84v64h-84z" fill="#ffe9cf"/>${win(-24,2,3,1)}${pc}<text y="118" font-size="24">개인</text>`].map((b,i)=>`<g transform="translate(${w*(i+.5)/3},${h*(P?.47:.5)}) scale(${s})">${b}</g>`).join('')};
+function build(){const b=svg.getBoundingClientRect();G=b.width/b.height<1.15?PORT:LAND;tables={};
+ const f=G.f,ln=(k,c,w,ds='')=>`<path id="f-${k}" d="${curve(f[k])}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${ds}/>`;
+ let o=`<g class="flow">${ln('product','#5d9a3c',20)}${ln('money','#b98a13',11)}${['i1','i2','i3','i4'].map(k=>ln(k,'#7cc7ff',4,'stroke-dasharray="3 11"')).join('')}`;
+ o+=run(curve(f.product),14,46,'<rect x="-11" y="-11" width="22" height="22" rx="4" fill="#d8f26a" stroke="#12332d" stroke-width="2"/>')+run(curve(f.money),16,30,'<circle r="9" fill="#ffc83d" stroke="#7a5600" stroke-width="2"/>')+['i1','i2','i3','i4'].map(k=>run(curve(f[k]),3,k>'i2'?16:7,'<circle r="7" fill="#7cc7ff"/>')).join('')+'</g>';
+ const [hx,hy,hr]=G.hub;
+ const team=k=>{const [x,y,w]=G.r[k];return [x+w/2,y+G.fs+34]};G.team=team;
+ o+=`<g class="ai">${Object.keys(T).map((k,i)=>{const [x,y]=team(k),d=`M${hx} ${hy}L${x} ${y}`,e=`M${x} ${y}L${hx} ${hy}`;return `<g class="wire" data-w="${k}"><path d="${d}" stroke="#12a594" stroke-width="6"/>`+run(d,1,4+i%3,'<circle r="8" fill="#5fe0cf"/>')+run(e,1,5+i%3,'<circle r="8" fill="#ff8d6b"/>')+'</g>'}).join('')}</g>`;
+ const wire=(k,x,y,w,h)=>{const [ax,ay]=team(k);return `<clipPath id="c-${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16"/></clipPath><path class="ai" clip-path="url(#c-${k})" d="M${hx} ${hy}L${ax} ${ay}" stroke="#12a594" stroke-width="5" opacity=".55"/>`};
+ for(const k in G.r){const [x,y,w,h]=G.r[k],t=T[k],c=t?t[2]:'#f7f3e8';
+  o+=`<g class="room" data-k="${k}" role="button" tabindex="0" aria-label="${t?t[0]:'고객'}"><rect x="${x+7}" y="${y+11}" width="${w}" height="${h}" rx="16" fill="#062620"/><rect class="floor" x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${c}" stroke="#fff" stroke-width="3"/>${t?wire(k,x,y,w,h):''}<text class="title lab" stroke="${c}" stroke-width="7" paint-order="stroke" x="${x+w/2}" y="${y+G.fs+9}" font-size="${G.fs}">${t?t[0]:'고객'}</text>`;
+  if(!t)o+=`<g transform="translate(${x},${y+8})">${city(w,h)}</g>`;
+  else{const n=t[3].length,top=G.fs+40,[ax,ay]=team(k);const s=Math.min(w/n/345,(h-top)/355);tables[k]=[];
+   t[3].forEach((p,i)=>{const tx=x+w*(i+.5)/n,ty=y+top+(h-top)/2-4*s;tables[k].push([tx,ty,s]);o+=`<path class="ai" d="M${ax} ${ay}C${tx} ${ay} ${tx} ${ay} ${tx} ${ty-168*s}" fill="none" stroke="#12a594" stroke-width="${5*s}"/>`;o+=`<g class="tb" data-p="${i}" role="button" tabindex="-1" aria-label="${p[0]}" transform="translate(${tx},${ty}) scale(${s})"><rect x="-172" y="-165" width="344" height="370" fill="transparent"/>${table(k,i)}</g>`});o+=`<g transform="translate(${ax},${ay}) scale(${G.fs/25*.85})"><circle r="19" fill="#d3f1ec" stroke="#12a594" stroke-width="3"/><g transform="scale(.95)">${pill}</g></g>`}
+  o+='</g>'}
+ o+=`<g class="ai wire"><circle cx="${hx}" cy="${hy+7}" r="${hr}" fill="#062620"/><circle cx="${hx}" cy="${hy}" r="${hr}" fill="#12a594" stroke="#fff" stroke-width="6"/><g transform="translate(${hx},${hy-hr*.25}) scale(${hr/34})">${pill}</g><text x="${hx}" y="${hy+hr*.62}" font-size="${hr*.38}" style="fill:#fff">회사 AI</text></g><g id="live" class="ai"></g><g id="desk"></g><g id="token" visibility="hidden"></g>`;
+ svg.innerHTML=o;
+ const p=$('f-product'),L=p.getTotalLength();let from=0;
+ ST.forEach((s,i)=>{const [x,y]=mid(s[0]);let best=1e9,at=0;for(let j=from;j<=L;j+=6){const q=p.getPointAtLength(j),d=Math.hypot(q.x-x,q.y-y);if(d<best-.01){best=d;at=j}if(best<12&&d>best+40)break}len[i]=at;from=at});
+ cam=null;view(0)}
+const fit=(x,y,w,h)=>{const b=svg.getBoundingClientRect(),a=b.width/b.height;if(w/h<a){const q=h*a;return [x-(q-w)/2,y,q,h]}const q=w/a;return [x,y-(q-h)/2,w,q]};
+function fly(to,ms=750){cancelAnimationFrame(raf);const a=cam,t0=performance.now();if(!a||calm){cam=to;svg.setAttribute('viewBox',to.join(' '));return}
+ const step=t=>{const u=Math.min(1,(t-t0)/ms),e=u<.5?4*u**3:1-((-2*u+2)**3)/2,w=a[2]*(to[2]/a[2])**e,r=Math.abs(to[2]-a[2])<1e-6?e:(w-a[2])/(to[2]-a[2]),h=w*to[3]/to[2];
+  const cx=a[0]+a[2]/2+(to[0]+to[2]/2-a[0]-a[2]/2)*r,cy=a[1]+a[3]/2+(to[1]+to[3]/2-a[1]-a[3]/2)*r;cam=[cx-w/2,cy-h/2,w,h];svg.setAttribute('viewBox',cam.join(' '));if(u<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+const say=(t,h,a)=>{$('say').innerHTML=`<b>${t}</b>`+(h?`<div>${ico(man())}${h}</div>`:'')+(a?`<div>${ico(pill)}${a}</div>`:'')};
+function view(n,c={}){stop();lv=n;cur=c;clearInterval(beat);svg.setAttribute('class','l'+n+($('plat').getAttribute('aria-pressed')==='true'?'':' off'));$('live').innerHTML='';
+ svg.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));$('desk').innerHTML='';
+ const {k,p,i}=c,t=T[k];let room,tb;if(k){room=svg.querySelector(`[data-k=${k}]`);room.classList.add('cur');svg.querySelector(`[data-w=${k}]`)?.classList.add('cur')}
+ if(n>1){tb=room.querySelector(`[data-p="${p}"]`);tb.classList.add('cur')}
+ svg.querySelectorAll('.room').forEach(e=>e.tabIndex=n<2?0:-1);svg.querySelectorAll('.tb,.pp,.chip').forEach(e=>e.tabIndex=-1);
+ if(n===1)room.querySelectorAll('.tb').forEach(e=>e.tabIndex=0);if(n===2)tb.querySelectorAll('.pp,.chip').forEach(e=>e.tabIndex=0);
+ if(n===0){fly(fit(0,0,G.W,G.H));say('팀을 누르거나 한 사람까지 따라가기');trips()}
+ if(n===1){const [x,y,w,h]=G.r[k];fly(fit(x-14,y-14,w+28,h+32));t?say('프로젝트를 누르세요','','팀 AI가 목표를 프로젝트마다 나눕니다'):say('고객','라이선스로 돈을 냅니다. 개인은 무료로 쓰고 광고를 봅니다','PC마다 백신이 지킵니다');
+  if(t){const [ax,ay]=G.team(k);$('live').innerHTML=tables[k].map(([tx,ty,s])=>{const q=`C${tx} ${ay} ${tx} ${ay} ${tx} ${ty-168*s}V${ty-6*s}`;return run(`M${ax} ${ay}${q}`,2,4,`<circle r="${9*s}" fill="#12a594"/>`)+run(`M${tx} ${ty-6*s}V${ty-168*s}C${tx} ${ay} ${tx} ${ay} ${ax} ${ay}`,1,5,`<circle r="${9*s}" fill="#f0643c"/>`)}).join('')}}
+ if(n>1){const [tx,ty,s]=tables[k][p];
+  if(n===2){fly(fit(tx-225*s,ty-190*s,450*s,430*s));say('사람을 누르세요','연두색 자리가 끝까지 맡는 사람입니다','프로젝트 AI가 각자의 AI에게 일을 나눕니다');
+   const N=tb.querySelectorAll('.pp').length;$('live').innerHTML=`<g transform="translate(${tx},${ty}) scale(${s})" pointer-events="none">${Array.from({length:N},(_,j)=>{const [x,y]=seat(j,N);return run(`M0-6L${x*.8} ${y*.8}`,1,2.4+j%3*.5,'<circle r="5" fill="#12a594"/>')+run(`M${x*.8} ${y*.8}L0-6`,1,3.4+j%3*.5,'<circle r="5" fill="#f0643c"/>')}).join('')}</g>`}
+  else{const m=tb.querySelector(`[data-i="${i}"]`).getAttribute('transform').match(/-?[\d.]+(e-?\d+)?/g),z=s*.17,px=tx+s*m[0],py=ty+s*m[1];desk(k,i,+m[0],+m[1],px,py,z)}}
+ ladder()}
+let beat=0,trek=0;
+function desk(k,i,mx,my,px,py,z){const R=T[k][4],ri=i%R.length,r=R[ri],[inn,ask,o1,o2,no]=X[k][ri],P=G===PORT,f=my>0?1:-1,
+  q0=f>0?-46:-6,C=P?{w:480,h:650,e:272,c:184,ai:[0,q0],tx:-148,tg:108,me:[146,q0],b:[104,q0-88],no:[150,150],o:[[-122,236],[92,236]],fs:22}:{w:760,h:520,e:212,c:118,ai:[0,-14],tx:-250,tg:122,me:[250,-20],b:[240,-112],no:[275,168],o:[[-112,186],[70,186]],fs:20};
+ const J=r[1].split(','),self=J.filter(q=>q[0]==='a').map(q=>q.slice(2)),dec=J.filter(q=>q[0]==='h').map(q=>q.slice(2)),[ax,ay]=C.ai,[ux,uy]=C.me,ey=-C.e*f,cy=-C.c*f;
+ const tt=(x,y,q,c='#12332d',z=C.fs)=>`<text x="${x}" y="${y}" font-size="${z}" stroke="#fff" stroke-width="6" paint-order="stroke" style="fill:${c}">${q}</text>`;
+ const tag=(x0,y,q,c)=>{const hw=q.length*C.fs*.45+12,x=Math.min(x0,C.w/2-hw-10);return `<rect x="${x-hw}" y="${y-17}" width="${hw*2}" height="34" rx="17" fill="${c}"/><text x="${x}" y="${y+7}" font-size="${C.fs}" style="fill:#fff">${q}</text>`};
+ const nd=(x,y,a,rr=32)=>`<circle class="halo" cx="${x}" cy="${y}" r="${rr+10}" fill="#d8f26a"/><circle cx="${x}" cy="${y}" r="${rr}" fill="${a?'#d3f1ec':'#ffe0d2'}" stroke="${a?'#12a594':'#f0643c'}" stroke-width="4"/><g transform="translate(${x},${y}) scale(${rr/23})">${a?pill:man()}</g>`;
+ const li=(d,c,n=2,t=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="5" opacity=".5"/>`+run(d,n,t,`<circle r="7" fill="${c}"/>`);
+ const tl='#12a594',or='#f0643c',cx=-mx/.17,cz=(-6-my)/.17,ty=self.map((_,j)=>ay+(j-(self.length-1)/2)*C.tg);
+ const O=[o1,o2].map(q=>[q.slice(0,q.indexOf(' ')),q.slice(q.indexOf(' ')+1)]);
+ $('desk').innerHTML=`<g class="desk" transform="translate(${px},${py}) scale(${z})"><path d="M${cx} ${cz}C${cx} ${(cz+ey)/2} 0 ${(cz+ey)/2} 0 ${ey}" fill="none" stroke="${tl}" stroke-width="16"/>${run(`M${cx} ${cz}C${cx} ${(cz+ey)/2} 0 ${(cz+ey)/2} 0 ${ey}`,5,4,'<circle r="11" fill="#5fe0cf" stroke="#0b5d50" stroke-width="3"/>')}
+ <rect x="${-C.w/2}" y="${-C.h/2}" width="${C.w}" height="${C.h}" rx="46" fill="#fff" stroke="#12332d" stroke-width="5"/>
+ ${li(`M-9 ${ey}V${ay}`,tl)}${li(`M9 ${ay}V${ey}`,or)}${self.map((_,j)=>li(`M${ax} ${ay}Q${(ax+C.tx)/2} ${ty[j]} ${C.tx} ${ty[j]}`,tl,1,2.5+j*.4)).join('')}${li(`M${ax} ${ay-11}H${ux}`,tl,1,2)}${li(`M${ux} ${ay+11}H${ax}`,or,1,2)}${C.o.map(([x,y])=>li(`M${ax} ${ay}Q${x} ${ay+y*f*.35} ${x} ${y*f}`,tl,1,3)).join('')}
+ <g data-h="1">${nd(0,ey,1,26)}${tt(P?100:106,ey+7,'프로젝트 AI',tl)}${tag(0,cy,inn,tl)}</g>
+ <g data-h="2">${self.map((q,j)=>nd(C.tx,ty[j],1,27)+tt(C.tx,ty[j]+50,q)).join('')}</g>
+ ${nd(ax,ay,1,44)}${tt(ax,ay+68,'나의 AI',tl,C.fs+2)}
+ <g data-h="3"><path d="M${ux-20} ${C.b[1]+14}l-26 24 44-24z" fill="${tl}"/>${tag(C.b[0],C.b[1],ask,tl)}</g>
+ <g data-h="4">${nd(ux,uy,0,44)}${dec.map((q,j)=>tt(ux,uy+70+j*26,q,'#b93c1b')).join('')}</g>
+ <g data-h="5">${O.map(([q,w],j)=>{const [x,y]=C.o[j];return nd(x,y*f,1,24)+tt(x,y*f+46,w)+tt(x,y*f+67,T[q][0],tl,C.fs-3)}).join('')}</g>
+ <g><path d="M-9-21h18l12 12v18l-12 12h-18l-12-12v-18z" transform="translate(${C.no[0]},${C.no[1]-14})" fill="#c9251b"/><path d="M${C.no[0]-10} ${C.no[1]-14}h20" stroke="#fff" stroke-width="6"/>${tt(C.no[0],C.no[1]+30,no,'#c9251b')}</g></g>`;
+ const mg=P?34:46;fly(fit(px-(C.w/2+20)*z,py-(C.h/2+(f>0?mg:12))*z,(C.w+40)*z,(C.h+mg+12)*z));
+ const S=[['받아 옵니다','','프로젝트 AI에게서 '+inn],['혼자 합니다','',self.join(', ')],['사람에게 묻습니다','','“'+ask+'”'],['사람이 정합니다',dec.join(', '),''],['다른 AI에게 넘깁니다','',O.map(([q,w])=>T[q][0]+'에 '+w).join(', ')]];let b=0;
+ const hit=()=>{$('desk').querySelectorAll('[data-h]').forEach(e=>e.classList.toggle('hi',+e.dataset.h===b+1));say(r[0]+'의 AI가 '+S[b][0],S[b][1],S[b][2]);if(b===3)$('say').querySelector('b').textContent=r[0]+'가 정합니다'.replace('가',(r[0].charCodeAt(r[0].length-1)-44032)%28?'이':'가');trips();b=(b+1)%5};hit();if(!calm)beat=setInterval(hit,2600)}
+function ladder(){const {k,p,i}=cur,t=T[k],R=t?.[4],L=[['회사 AI',CG,{}],[t?t[0]+'<s> AI</s>':'팀 AI',t?TG[k]:'',{k}],[lv>1?t[3][p][0]+'<s> AI</s>':'프로젝트 AI',lv>1?PG[k][p]:'',{k,p}],[lv>2?R[i%R.length][0]:'개인의 AI',lv>2?R[i%R.length][1].split(',').find(q=>q[0]==='h').slice(2):'',cur]];
+ const n=t?lv:0;$('lad').innerHTML=L.map((q,j)=>(j?`<i class="${j>n?'off':''}"></i>`:'')+`<button data-n="${j}" ${j>n?'disabled':''} class="${j>n?'off':j===n?'now':''}">${ico(j===3&&n===3?`<g transform="translate(-7,0) scale(.8)">${man()}</g><g transform="translate(9,3) scale(.75)">${pill}</g>`:pill)}<span><b>${q[0]}</b><em>${j>n?'':q[1]}</em></span></button>`).join('');
+ $('lad').onclick=e=>{const b=e.target.closest('button');if(b){clearTimeout(trek);view(+b.dataset.n,L[b.dataset.n][2])}}}
+const TR=[['백신 개발자','app',0,0],['영업 담당자','sal',0,0],['인사 담당자','hr',1,1]];
+function trips(){$('say').insertAdjacentHTML('beforeend',TR.map((q,j)=>`<button class="trip" data-j="${j}">${q[0]}</button>`).join(''))}
+$('say').onclick=e=>{const b=e.target.closest('.trip');if(!b)return;const [,k,p,i]=TR[b.dataset.j];clearTimeout(trek);const w=calm?0:2300;view(1,{k});trek=setTimeout(()=>{view(2,{k,p});trek=setTimeout(()=>view(3,{k,p,i}),w)},w)};
+function up(){lv===3?view(2,{k:cur.k,p:cur.p}):lv===2?view(1,{k:cur.k}):view(0)}
+function act(e){clearTimeout(trek);const q=s=>e.target.closest(s),g=q('.chip'),p=q('.pp'),t=q('.tb'),r=q('.room'),k=r?.dataset.k;
+ if(lv===3)return up();if(!r)return lv?up():0;
+ if(lv===2){if(g)return view(1,{k:g.dataset.go});if(k===cur.k&&t&&+t.dataset.p===cur.p)return p?view(3,{...cur,i:+p.dataset.i}):0;return up()}
+ if(lv===1&&k===cur.k)return t?view(2,{k,p:+t.dataset.p}):0;view(1,{k})}
+svg.addEventListener('click',act);svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});addEventListener('keydown',e=>{if(e.key==='Escape'&&lv&&!$('info').open)up()});
+// 제품 따라가기
+const rail=()=>{$('rail').innerHTML=ST.map((s,i)=>`<button data-s="${i}" class="${i===stage?'on':i<stage?'past':''}">${s[1]}</button>`).join('');$('play').textContent=playing?'멈추기':'제품 따라가기'};
+function stop(){playing=0;clearTimeout(tr);cancelAnimationFrame(tokenRaf);stage=-1;$('token')?.setAttribute('visibility','hidden');svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));rail()}
+let tokenRaf=0,pos=0;
+const put=(l,i)=>{const q=$('f-product').getPointAtLength(l),k=G===PORT?1.5:1.25;pos=l;$('token').setAttribute('transform',`translate(${q.x},${q.y}) scale(${k})`)};
+function go(i,auto){clearTimeout(trek);if(lv)view(0);clearTimeout(tr);cancelAnimationFrame(tokenRaf);const first=stage<0;stage=i;playing=auto?1:0;rail();const s=ST[i],tk=$('token');
+ tk.setAttribute('visibility','visible');tk.innerHTML=`<circle r="40" cy="5" fill="#062620"/><circle r="40" fill="#d8f26a" stroke="#fff" stroke-width="5"/><g transform="scale(1.3)">${ic[s[2]]}</g>`;
+ svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
+ const [x,y]=mid(s[0]),w=G.W*(G===PORT?.8:.62),h=G.H*(G===PORT?.6:.72);
+ fly(fit(Math.max(-20,Math.min(G.W-w+20,x-w/2)),Math.max(-20,Math.min(G.H-h+20,y-h/2)),w,h),1100);
+ const a=first?len[0]:pos,b=len[i],t0=performance.now(),d=calm||first&&!i?1:1300;
+ const mv=t=>{const u=Math.min(1,(t-t0)/d);put(a+(b-a)*(u<.5?2*u*u:1-((-2*u+2)**2)/2));if(u<1)tokenRaf=requestAnimationFrame(mv);else svg.querySelector(`[data-k=${s[0]}]`).classList.add('on')};mv(t0);
+ say(s[1],s[3],s[4]);
+ if(auto)tr=setTimeout(()=>{if(i<7)go(i+1,1);else{stop();fly(fit(0,0,G.W,G.H),1200);say('재계약으로 들어온 돈이 다음 버전을 만듭니다');trips()}},4200)}
+$('play').onclick=()=>playing?go(stage,0):go(stage<0||stage===7?0:stage,1);
+$('rail').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go(+b.dataset.s,0)};
+$('plat').onclick=()=>{const b=$('plat'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'AI 연결 끄기':'AI 연결 켜기';svg.classList.toggle('off',!on)};
+$('why').onclick=()=>$('info').showModal();$('shut').onclick=()=>$('info').close();
+$('key').innerHTML=[[man(),'사람'],[pill,'AI'],['<rect x="-11" y="-11" width="22" height="22" rx="4" fill="#d8f26a"/>','제품'],['<circle r="11" fill="#ffc83d"/>','돈'],['<circle r="9" fill="#7cc7ff"/>','정보']].map(([b,n])=>`<span>${ico(b)}${n}</span>`).join('');
+let size='';const ro=new ResizeObserver(()=>{const b=svg.getBoundingClientRect(),q=(b.width/b.height<1.15?'p':'l')+Math.round(b.width);if(b.height>40&&q!==size){size=q;build()}});rail();ro.observe(svg);
+}</script></body></html>

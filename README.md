@@ -1,10 +1,12 @@
 # AI 공부 기록
 
-AI 개발 도구와 새 언어, 팀 협업 방식을 공부하고 직접 실험한 기록이다.
+AI 개발 도구와 새 언어, 팀 협업 방식을 공부하고 직접 실험한 기록이다. 그림을 누르면 직접 움직여 볼 수 있는 화면이 열린다.
+
+[전체 화면 열기](https://acvbbnm.github.io/ai-study/)
 
 ## AI 오케스트레이션
 
-![Codex, Claude, Antigravity가 작업하는 실행 화면](ai-orchestration/AI오케스트레이션/assets/gui/06_stage_review_antigravity.jpg)
+[![14분 25초 실행을 다시 재생하는 화면](images/orchestration.gif)](https://acvbbnm.github.io/ai-study/ai-orchestration/)
 
 Codex가 지시하고 Claude가 구현하고 Antigravity가 검수하는 오픈소스 `ai-dev-director`로 개발 과제를 세 번 실행했다.
 
@@ -16,7 +18,9 @@ Codex가 지시하고 Claude가 구현하고 Antigravity가 검수하는 오픈�
 
 ## Blood
 
-![항목 목록이 null일 때 파이썬 원본은 0개, Blood로 옮긴 코드는 7개로 답한다](blood/images/null-count.png)
+| [검사 흐름](https://acvbbnm.github.io/ai-study/blood/) | [문법 지도](https://acvbbnm.github.io/ai-study/blood/grammar.html) |
+|---|---|
+| [![잘못된 값이 파이썬과 Blood의 검사를 지나는 화면](images/blood-flow.gif)](https://acvbbnm.github.io/ai-study/blood/) | [![Blood 문법 44개를 눌러 보는 화면](images/blood-grammar.gif)](https://acvbbnm.github.io/ai-study/blood/grammar.html) |
 
 Blood는 AI가 짠 코드의 오류를 실행 전에 잡도록 만든 프로그래밍 언어다. 예제로 문법을 익히고, 침해사고 분석 도구 [CaseStrata](https://github.com/acvbbnm/casestrata-ai-dfir)의 세 부분을 옮겨 파이썬과 비교했다.
 
@@ -24,16 +28,19 @@ Blood는 AI가 짠 코드의 오류를 실행 전에 잡도록 만든 프로그�
 - 일부러 넣은 오류 14개 중 시험 코드 없이 막은 것: 파이썬 3개, Blood 6개
 - 바뀐 것이 없을 때 다시 검사하는 시간: 파이썬 3.5초, Blood 0.02초
 
-[문법](blood/docs/문법.md) · [파이썬 비교](blood/docs/파이썬_비교.md) · [CaseStrata 적용](blood/docs/CaseStrata_적용.md) · [예제 코드](blood/examples/)
+[문법 44개](blood/docs/문법.md) · [파이썬 비교](blood/docs/파이썬_비교.md) · [CaseStrata 적용](blood/docs/CaseStrata_적용.md) · [예제 코드](blood/examples/)
 
 ## AI 팀 협업
 
-![AI 도입 뒤 커밋 240%, 출시 30%, 합치기까지 걸린 시간 56.1% 증가](ai-collaboration/images/team-speed.png)
+| [일이 쌓이는 곳](https://acvbbnm.github.io/ai-study/ai-collaboration/) | [백신 회사 설계도](https://acvbbnm.github.io/ai-study/ai-collaboration/company/) |
+|---|---|
+| [![코드가 검토와 승인 앞에 쌓이는 모형](images/collaboration.gif)](https://acvbbnm.github.io/ai-study/ai-collaboration/) | [![가상 백신 회사에서 제품, 돈, 정보가 오가는 화면](images/company.gif)](https://acvbbnm.github.io/ai-study/ai-collaboration/company/) |
 
 AI로 늘어난 코드가 팀의 출시로 이어지지 않는 원인을 조사하고, 이를 줄이는 협업 도구를 설계했다.
 
 - 검토가 막히는 원인을 일손, 정보, 권한, 고객 확인으로 분류
 - 설계와 다른 변경을 찾아 주는 도구를 여덟 가지 시제품으로 제작
+- 직원 150명의 가상 백신 회사에서 팀, 사람, AI가 이어지는 구조 설계
 - 시제품의 한계와 회사 사례를 비교해 팀에 적용할 협업 방식 정리
 
 [원인 분석](ai-collaboration/README.md#병목의-원인) · [도구 설계](ai-collaboration/README.md#도구-설계) · [시제품](ai-collaboration/README.md#시제품) · [연구와 사례](ai-collaboration/README.md#연구와-사례)
