@@ -1,0 +1,58 @@
+namespace broken
+
+// 일부러 틀린 코드. `blood check`가 무엇을 잡아 주는지 보려고 만들었다.
+
+@derive(Copy, Eq)
+enum Outcome { Ok, WrongPassword, Locked }
+
+type Hour = u8 where self <= 23
+
+struct TooLong { limit: u64 }
+
+// 1. 경우 하나(Locked)를 빠뜨림
+fn say(o: Outcome) -> str {
+    match o {
+        .Ok => "성공"
+        .WrongPassword => "비밀번호 틀림"
+    }
+}
+
+fn minutes(n: u64) -> u64 fails { TooLong } {
+    if n > 1440 { fail TooLong { limit: 1440 } }
+    n
+}
+
+// 2. 실패할 수 있는 함수를 그냥 부름
+fn twice(n: u64) -> u64 { minutes(n) * 2 }
+
+// 3. 파일을 읽으면서 needs에 적지 않음
+fn lock_text() -> str { std.sys.Fs.read_text("lock.txt") ?? "" }
+
+// 4. 25시를 적음
+fn closing() -> Hour { 25 }
+
+// 5. 확인하지 않은 숫자를 시각으로 씀
+fn from_outside(n: u8) -> Hour { n }
+
+// 6. 빌려 온 목록을 고침 (고치려면 `mut names`라고 적어야 한다)
+fn add_guest(names: Vec<str>) { names.push("guest") }
+
+// 7. 넘겨준 값을 다시 씀
+fn keep(move names: Vec<str>) -> u64 { names.len() }
+fn use_again() -> u64 {
+    let names: Vec<str> = ["kim"]
+    let n = keep(move names)
+    n + names.len()
+}
+
+// 8. 사본이라고 생각했지만 같은 것을 보고 있음
+fn keep_backup() -> u64 {
+    let original: Vec<str> = ["disk.img"]
+    let backup = original
+    original.push("edited.txt")
+    backup.len()
+}
+
+// 9. 글자에 색만 입힌다는 함수가 인터넷을 쓰겠다고 적혀 있음. 부르는 쪽이 허락하지 않으면 막힌다
+fn color(text: str) -> str needs { std.sys.Net } { "*$text*" }
+fn title(text: str) -> str { color(text) }

@@ -1,0 +1,6 @@
+[tool.pyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.13"
+include = ["guard.py", "test_guard.py"]
+[tool.pytest.ini_options]
+addopts = "-q -p no:cacheprovider"

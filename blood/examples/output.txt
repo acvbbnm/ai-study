@@ -1,0 +1,126 @@
+blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)
+
+## study: 예제 1~8
+ok: check
+안녕, Blood!
+ok listed=0 picked=11 executed=11 passed=11 failed=0 skipped=0 refused=0
+
+## broken: 일부러 틀린 코드
+[check] rejected non_exhaustive_match: no arm matches `Locked`; add an arm for each, or a `_ =>` arm (broken.say) at mistakes.blood:14:5 (expr 0)
+  --> mistakes.blood:14:5
+   |
+14 |     match o {
+15 |         .Ok => "성공"
+16 |         .WrongPassword => "비밀번호 틀림"
+17 |     }
+[check] rejected unhandled_failure: `broken.minutes` raises `broken.TooLong`, which is not handled here — write `try ...`, or handle them with `catch` (broken.twice) at mistakes.blood:26:27 (expr 1)
+  --> mistakes.blood:26:27
+   |
+26 | fn twice(n: u64) -> u64 { minutes(n) * 2 }
+  hint: propagate it with `expr?` (adding `fails { broken.TooLong }` to the signature), or handle it here: `try { expr? } catch { broken.TooLong { .. } => ... }` (or `expr ?? fallback` for a default). Inside a `test "..." { ... }` block no `fails` row is needed: a `?` there fails the test with that error
+[check] rejected service_wiring: this call needs `std.sys.Fs`, which the enclosing definition does not hold — write `needs { std.sys.Fs }` on it, or provide it at the root (broken.lock_text) at mistakes.blood:29:25 (expr 1)
+  --> mistakes.blood:29:25
+   |
+29 | fn lock_text() -> str { std.sys.Fs.read_text("lock.txt") ?? "" }
+  hint: add `needs { std.sys.Fs }` after the return type (`fn f(...) -> R needs { std.sys.Fs }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+[check] rejected contract_violation_static: this value is always above 23, and the type's `where` rule allows nothing above that: pass a smaller value, or change the rule (broken.closing) at mistakes.blood:32:24 (expr 0)
+  --> mistakes.blood:32:24
+   |
+32 | fn closing() -> Hour { 25 }
+[check] rejected type_mismatch: expected `broken.Hour`, found `u8`; the checker cannot prove this value is in 0..=23 on this path: guard it first (`if v <= 23 { .. }`, with `v` the value) or construct it with `broken.Hour(x)`, which checks the rule and traps, or `broken.Hour.check(x)`, which answers an `Option` (broken.from_outside) at mistakes.blood:35:34 (expr 0)
+  --> mistakes.blood:35:34
+   |
+35 | fn from_outside(n: u8) -> Hour { n }
+[check] rejected cannot_mutate_immutable_borrow: this argument is a read borrow, so it cannot be passed `mut`: declare that parameter `mut p: T` in the signature, or pass an owned `p.clone()` here (broken.add_guest) at mistakes.blood:38:33 (expr 1)
+  --> mistakes.blood:38:33
+   |
+38 | fn add_guest(names: Vec<str>) { names.push("guest") }
+[access] rejected use_after_move: use of moved value `names` (moved at expr 5) — `.clone()` `names` before moving it (broken:broken.use_again) at mistakes.blood:45:9 (expr 8)
+  --> mistakes.blood:45:9
+   |
+45 |     n + names.len()
+ at mistakes.blood:44:23 (expr 5): `names` moved here
+  --> mistakes.blood:44:23
+   |
+44 |     let n = keep(move names)
+[access] rejected live_view: cannot mutate or move `original` while view `backup` borrows it (borrowed at expr 4) — finish using `backup` first or `.clone()` it (broken:broken.keep_backup) at mistakes.blood:52:5 (expr 6)
+  --> mistakes.blood:52:5
+   |
+52 |     original.push("edited.txt")
+ at mistakes.blood:51:18 (expr 4): `backup` borrows `original` here
+  --> mistakes.blood:51:18
+   |
+51 |     let backup = original
+[check] rejected service_wiring: this call needs `std.sys.Net`, which the enclosing definition does not hold — write `needs { std.sys.Net }` on it, or provide it at the root (broken.title) at mistakes.blood:58:30 (expr 0)
+  --> mistakes.blood:58:30
+   |
+58 | fn title(text: str) -> str { color(text) }
+  hint: add `needs { std.sys.Net }` after the return type (`fn f(...) -> R needs { std.sys.Net }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+error: 9 definition(s) refused
+
+## shrink: 실패한 입력을 줄이기
+query-v2 test scope=workspace
+shrink.모든 줄이 쪽 안에 들어간다 (depth 0, Direct) vm
+  fail cases=1 seed=0: assertion_failed: 0 < 1
+  original: bt1_44_shrink.모든 줄이 쪽 안에 들어간다_0_535
+  shrink: 14/192 probes
+  reduced: bt1_44_shrink.모든 줄이 쪽 안에 들어간다_0_1
+  rerun: blood test --replay 'bt1_44_shrink.모든 줄이 쪽 안에 들어간다_0_1' --engine vm
+  stack:
+  shrink:shrink.모든 줄이 쪽 안에 들어간다
+    local0 = 0
+    local1 = {14 fields}
+    local2 = 1
+  entry.report
+    idx = 0
+    w0 = 0
+    case0 a1 = {0 fields}
+listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0
+
+## rerun: 처음
+ok listed=0 picked=102 executed=102 passed=102 failed=0 skipped=0 refused=0
+  걸린 시간 0.435초
+
+## rerun: 그대로 다시
+ok listed=0 picked=102 executed=0 passed=102 failed=0 skipped=0 refused=0 cached=102
+  걸린 시간 0.007초
+
+## rerun: item_7만 다르게 씀
+ok listed=0 picked=102 executed=1 passed=102 failed=0 skipped=0 refused=0 cached=101
+  걸린 시간 0.185초
+
+## rerun: 함께 쓰는 잠금 규칙을 5에서 4로
+query-v2 test scope=workspace
+rerun.두 번 틀리면 세 번 남는다 (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in rerun:rerun.두 번 틀리면 세 번 남는다 (rerun.blood:309)
+2 != 3
+
+  rerun: blood test 'rerun.두 번 틀리면 세 번 남는다' --engine native
+listed=0 picked=102 executed=2 passed=101 failed=1 skipped=0 refused=0 cached=100
+  걸린 시간 0.202초
+
+## 파이썬판
+[ex2_types]
+Login(user='kim', hour=25, outcome='ok')
+None
+[ex3_errors]
+180
+실행해 봐야 안다: invalid literal for int() with base 10: 'abc'
+[ex4_services]
+30
+[ex5_json]
+정상: 기본 json 읽음 3 / pydantic strict 읽음 3
+문자열: 기본 json 읽음 '3' / pydantic strict 거절
+음수: 기본 json 읽음 -3 / pydantic strict 거절
+null: 기본 json 읽음 None / pydantic strict 거절
+같은 이름 두 번: 기본 json 읽음 9 / pydantic strict 읽음 9
+[ex8_ownership]
+['disk.img', 'memory.raw', 'edited.txt']
+[pyright strict]
+0 errors, 0 warnings, 0 informations
+[ex6_property]
+>       assert page_count(rows) * 25 >= rows
+E       assert (0 * 25) >= 1
+E           rows=1,
+FAILED python/ex6_property.py::test_all_rows_fit - assert (0 * 25) >= 1
+1 failed in 0.23s

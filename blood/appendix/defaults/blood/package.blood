@@ -1,0 +1,5 @@
+Package {
+    name: "defaults"
+    version: "0.1.0"
+    entry: "defaults.main"
+}

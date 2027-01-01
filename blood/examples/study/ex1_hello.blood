@@ -1,0 +1,12 @@
+namespace study.hello
+
+// 예제 1. 첫 프로그램: 화면에 한 줄 쓰기
+pub fn greet(name: str) -> str { "안녕, ${name}!\n" }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(greet("Blood"))?
+}
+
+test "인사" {
+    assert greet("병") == "안녕, 병!\n"
+}

@@ -1,0 +1,706 @@
+[
+ {
+  "name": "custody 기본",
+  "group": "core",
+  "A": true,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-04T00:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 2월 30일",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 2월 29일 평년",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 2월 29일 윤년",
+  "group": "core",
+  "A": true,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2028-02-29T09:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 2100년은 평년",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 4월 31일",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 13월",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 25시",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 24시",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 60분",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 60초",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 시간대 없음",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 해가 바뀜",
+  "group": "core",
+  "A": true,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-31T18:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 소수 초는 자름",
+  "group": "core",
+  "A": true,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-04T09:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 음의 시간대",
+  "group": "core",
+  "A": true,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-05T02:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 1년보다 앞",
+  "group": "core",
+  "A": false,
+  "A_said": "처리하지 않은 예외 OverflowError",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 9999년보다 뒤",
+  "group": "core",
+  "A": false,
+  "A_said": "처리하지 않은 예외 OverflowError",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 초 생략",
+  "group": "new",
+  "A": false,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-04T09:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 붙여 쓴 모양",
+  "group": "new",
+  "A": false,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-04T09:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 주 번호",
+  "group": "new",
+  "A": false,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-04T09:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 전각 숫자",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 시간대의 초",
+  "group": "new",
+  "A": false,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-03T23:59:30Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각 시간대 24시",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각이 숫자",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 시각이 null",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 모르는 칸",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 칸 빠짐",
+  "group": "core",
+  "A": false,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-04T00:00:00Z\", \"handed_by\": null, ",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody action 대문자",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 한글 300자",
+  "group": "core",
+  "A": true,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 한글 301자",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 이모지 200자",
+  "group": "core",
+  "A": true,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-04T00:00:00Z\", \"handed_by\": \"🙂🙂🙂🙂🙂",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 공백뿐인 이름",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 앞뒤 공백",
+  "group": "core",
+  "A": true,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-04T00:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 제어문자",
+  "group": "core",
+  "A": true,
+  "A_said": "거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 선택 칸 null",
+  "group": "core",
+  "A": true,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-04T00:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 선택 칸 공백",
+  "group": "core",
+  "A": true,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-04T00:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 선택 칸 있음",
+  "group": "core",
+  "A": true,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-04T00:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "custody 중복 칸",
+  "group": "core",
+  "A": false,
+  "A_said": "{\"action\": \"acquired\", \"target\": \"kape\", \"at\": \"2026-12-05T00:00:00Z\", \"handed_by\": \"김\", \"",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 폴더 둘",
+  "group": "core",
+  "A": true,
+  "A_said": "폴더 2개(p0, p1) · 항목 3개",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 빈 폴더는 0개",
+  "group": "core",
+  "A": true,
+  "A_said": "폴더 1개(p0) · 항목 0개",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 칸 없음",
+  "group": "core",
+  "A": false,
+  "A_said": "폴더 1개(I) · 항목 0개",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail null",
+  "group": "core",
+  "A": false,
+  "A_said": "폴더 1개(p0) · 항목 0개",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 하나만 null",
+  "group": "core",
+  "A": false,
+  "A_said": "폴더 2개(p0, p1) · 항목 2개",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 문자열",
+  "group": "core",
+  "A": false,
+  "A_said": "폴더 1개(p0) · 항목 0개",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 객체",
+  "group": "core",
+  "A": false,
+  "A_said": "폴더 1개(p0) · 항목 0개",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail null이지만 횟수 있음",
+  "group": "core",
+  "A": false,
+  "A_said": "폴더 1개(p0) · 항목 0개",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 둘 다 있으면 폴더",
+  "group": "core",
+  "A": true,
+  "A_said": "폴더 1개(p0) · 항목 2개",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 횟수만",
+  "group": "core",
+  "A": true,
+  "A_said": "항목 3",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 횟수 0",
+  "group": "core",
+  "A": true,
+  "A_said": "항목 0",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 횟수 null",
+  "group": "core",
+  "A": true,
+  "A_said": "None",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 횟수 문자열",
+  "group": "new",
+  "A": false,
+  "A_said": "항목 7",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 횟수 음수",
+  "group": "new",
+  "A": false,
+  "A_said": "항목 -3",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 횟수 참",
+  "group": "new",
+  "A": false,
+  "A_said": "항목 true",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 횟수 소수",
+  "group": "new",
+  "A": false,
+  "A_said": "항목 1.5",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 횟수 3.0",
+  "group": "new",
+  "A": false,
+  "A_said": "항목 3.0",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 횟수 64비트 넘음",
+  "group": "new",
+  "A": false,
+  "A_said": "항목 1.1805916207174113e+21",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 폴더로 세도 횟수가 틀림",
+  "group": "new",
+  "A": false,
+  "A_said": "폴더 1개(p0) · 항목 1개",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail Folders 문자열",
+  "group": "core",
+  "A": true,
+  "A_said": "None",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail Folders 원소가 숫자",
+  "group": "core",
+  "A": false,
+  "A_said": "폴더 1개(p0) · 항목 1개",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 빈 Folders",
+  "group": "core",
+  "A": true,
+  "A_said": "None",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "mail 안쪽 중복",
+  "group": "core",
+  "A": false,
+  "A_said": "폴더 1개(I) · 항목 1개",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 맞음",
+  "group": "core",
+  "A": true,
+  "A_said": "받음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 모든 계정 검사",
+  "group": "core",
+  "A": true,
+  "A_said": "받음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 한 계정 검사로 모든 계정 주장",
+  "group": "new",
+  "A": false,
+  "A_said": "받음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 다른 호스트",
+  "group": "new",
+  "A": false,
+  "A_said": "받음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 짝이 엇갈림",
+  "group": "new",
+  "A": false,
+  "A_said": "받음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 일부만 덮음",
+  "group": "new",
+  "A": false,
+  "A_said": "받음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 이어 붙여 덮음",
+  "group": "core",
+  "A": true,
+  "A_said": "받음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 가운데 빈틈",
+  "group": "new",
+  "A": false,
+  "A_said": "받음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 확인 불가는 근거 아님",
+  "group": "core",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 흔적 있음",
+  "group": "core",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 흔적이 구간 밖",
+  "group": "new",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 남의 흔적",
+  "group": "new",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 모든 계정 주장과 한 계정 흔적",
+  "group": "core",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 대소문자",
+  "group": "core",
+  "A": true,
+  "A_said": "받음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 검사 없음",
+  "group": "core",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 쌍 없음",
+  "group": "new",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 거꾸로 된 구간",
+  "group": "new",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 길이 0 구간",
+  "group": "new",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 모르는 결과",
+  "group": "new",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 시각 문자열",
+  "group": "new",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 시각 참",
+  "group": "new",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "absence 호스트 null",
+  "group": "new",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "공통 배열",
+  "group": "core",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "공통 깨진 JSON",
+  "group": "core",
+  "A": true,
+  "A_said": "JSON 거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "공통 NaN",
+  "group": "core",
+  "A": true,
+  "A_said": "JSON 거절",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "공통 모르는 kind",
+  "group": "core",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ },
+ {
+  "name": "공통 kind 없음",
+  "group": "core",
+  "A": null,
+  "A_said": "해당 없음",
+  "B": true,
+  "C": true
+ }
+]

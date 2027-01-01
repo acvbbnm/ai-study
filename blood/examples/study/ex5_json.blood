@@ -1,0 +1,20 @@
+namespace study.json
+
+// 예제 5. JSON 읽기: 타입만 적으면 읽는 코드와 쓰는 코드가 생긴다
+
+@derive(std.Json, Show)
+pub struct Attempt { user: str, count: u64, note: Option<str> }
+
+/// 읽히면 "읽음", 아니면 "거절".
+fn try_read(text: str) -> str {
+    let a = std.json.decode<Attempt>(text) catch { std.json.Bad { .. } => return "거절" }
+    "읽음 ${a.user} ${a.count}"
+}
+
+test "타입과 맞지 않는 JSON은 거절한다" {
+    assert try_read("{\"user\":\"kim\",\"count\":3}") == "읽음 kim 3"
+    assert try_read("{\"user\":\"kim\",\"count\":\"3\"}") == "거절"           // 문자열
+    assert try_read("{\"user\":\"kim\",\"count\":-3}") == "거절"              // 음수
+    assert try_read("{\"user\":\"kim\",\"count\":null}") == "거절"            // null
+    assert try_read("{\"user\":\"kim\",\"count\":1,\"count\":9}") == "거절"   // 같은 이름 두 번
+}

@@ -1,0 +1,280 @@
+[
+ {
+  "id": "R1",
+  "arm": "B",
+  "note": "기본이 막음",
+  "changed_lines": 4,
+  "static": false,
+  "tests": true,
+  "said": "al\nE       AssertionError: assert ('ok' in {'ok': {'action': 'acquired', 'target': 'kape', 'at': '0001-03-01T00:00:00Z', 'handed_by': 'a', ...}}) == False\nE       Failing test case: test_time_passes_only_when_every_part_exists(\nE           y=1,\nE           mo=2,\nE           d=29,\nE           h=0,\nE           mi=0,\nE           s=0,  # or any other generated value\nE       )\n\ntest_guard.py:65: AssertionError\n=========================== short test summary info ============================\nFAILED test_guard.py::test_time_passes_only_when_every_part_exists - Assertio...\n1 failed, 10 passed in 4.32s\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R1",
+  "arm": "C",
+  "note": "기본이 막음",
+  "changed_lines": 4,
+  "static": false,
+  "tests": true,
+  "said": " failure: assert failed in verify:verify.Proof.assert_ok (.blood/pkgs/verify/assert.blood:55)\nexpected proved or sampled, got violated property property custom:falsified: property: property failed at trial 14 of 200: draws [0, 2, 29, 0, 0, 0] (6 draws, 94 shrink replays); seed 1; replay bt1_8_property_3723083104817009959_0_2_29_z3 (trial_seed 3723083104817009959, campaign_seed 1)\n  replay token: bt1_8_property_3723083104817009959_0_2_29_z3\n\n\n  rerun: blood test 'guard.time passes only when every part exists' --engine native\nlisted=0 picked=11 executed=11 passed=10 failed=1 skipped=0 refused=0\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R2",
+  "arm": "B",
+  "note": "기본이 막음",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": "00:00Z', 'handed_by': 'a', ...}}) == False\nE       Failing test case: test_time_passes_only_when_every_part_exists(\nE           # The test always failed when commented parts were varied together.\nE           y=1,  # or any other generated value\nE           mo=1,\nE           d=1,\nE           h=24,\nE           mi=0,  # or any other generated value\nE           s=0,\nE       )\n\ntest_guard.py:65: AssertionError\n=========================== short test summary info ============================\nFAILED test_guard.py::test_time_passes_only_when_every_part_exists - Assertio...\n1 failed, 10 passed in 3.53s\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R2",
+  "arm": "C",
+  "note": "기본이 막음",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": "e: assert failed in verify:verify.Proof.assert_ok (.blood/pkgs/verify/assert.blood:55)\nexpected proved or sampled, got violated property property custom:falsified: property: property failed at trial 10 of 200: draws [0, 1, 1, 24, 0, 0] (6 draws, 90 shrink replays); seed 1; replay bt1_8_property_16274269983758977860_0_1_1_24_z2 (trial_seed 16274269983758977860, campaign_seed 1)\n  replay token: bt1_8_property_16274269983758977860_0_1_1_24_z2\n\n\n  rerun: blood test 'guard.time passes only when every part exists' --engine native\nlisted=0 picked=11 executed=11 passed=10 failed=1 skipped=0 refused=0\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R3",
+  "arm": "B",
+  "note": "",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": "n'}}\nE             \nE             Differing items:\nE             {'ok': {'items': 0, 'basis': 'folders'}} != {'ok': {'items': None, 'basis': 'unknown'}}\nE             Use -v to get more diff\nE           Failing test case: test_an_unknown_folder_is_never_counted_as_zero(\nE               sizes=[None],\nE               count=None,  # or any other generated value\nE           )\n\ntest_guard.py:92: AssertionError\n=========================== short test summary info ============================\nFAILED test_guard.py::test_an_unknown_folder_is_never_counted_as_zero - Asser...\n1 failed, 10 passed in 2.62s\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R3",
+  "arm": "C",
+  "note": "",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": "ses=1: blood failure: assert failed in verify:verify.Proof.assert_ok (.blood/pkgs/verify/assert.blood:55)\nexpected proved or sampled, got violated property property custom:falsified: property: property failed at trial 2 of 200: draws [1, 0, 0, 0] (4 draws, 30 shrink replays); seed 4; replay bt1_8_property_14394030774425773221_1_z3 (trial_seed 14394030774425773221, campaign_seed 4)\n  replay token: bt1_8_property_14394030774425773221_1_z3\n\n\n  rerun: blood test 'guard.an unknown folder is never counted as zero' --engine native\nlisted=0 picked=11 executed=11 passed=10 failed=1 skipped=0 refused=0\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R4",
+  "arm": "B",
+  "note": "",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": "E         {'error': 'bad_count'}\nE         Use -v to get more diff\nE       Failing test case: test_a_count_that_is_not_a_count_is_refused(\nE           value='0',\nE       )\nE       Explanation:\nE           This is the first line which was always and only run by failing test cases:\nE               guard/guard.py:47\nE           (and 7 more with settings.verbosity >= verbose)\n\ntest_guard.py:97: AssertionError\n=========================== short test summary info ============================\nFAILED test_guard.py::test_a_count_that_is_not_a_count_is_refused - Assertion...\n1 failed, 10 passed in 3.36s\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R4",
+  "arm": "C",
+  "note": "기본이 막음",
+  "changed_lines": 16,
+  "static": false,
+  "tests": true,
+  "said": "ve\n  fail cases=1: blood failure: assert failed in verify:verify.Proof.assert_ok (.blood/pkgs/verify/assert.blood:55)\nexpected proved or sampled, got violated property property custom:falsified: property: property failed at trial 6 of 200: draws [1, 0] (2 draws, 11 shrink replays); seed 5; replay bt1_8_property_17336903044049635949_1_0 (trial_seed 17336903044049635949, campaign_seed 5)\n  replay token: bt1_8_property_17336903044049635949_1_0\n\n\n  rerun: blood test 'guard.a count that is not a count is refused' --engine native\nlisted=0 picked=11 executed=11 passed=10 failed=1 skipped=0 refused=0\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R5",
+  "arm": "B",
+  "note": "",
+  "changed_lines": 9,
+  "static": false,
+  "tests": true,
+  "said": "rror\": \"duplicate_field\"}\nE       AssertionError: assert {'error': 'bad_kind'} == {'error': 'duplicate_field'}\nE         \nE         Differing items:\nE         {'error': 'bad_kind'} != {'error': 'duplicate_field'}\nE         Use -v to get more diff\nE       Failing test case: test_a_repeated_name_is_refused(\nE           name='kind',  # or any other generated value\nE       )\n\ntest_guard.py:132: AssertionError\n=========================== short test summary info ============================\nFAILED test_guard.py::test_a_repeated_name_is_refused - AssertionError: asser...\n1 failed, 10 passed in 3.36s\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R5",
+  "arm": "C",
+  "note": "기본이 막음",
+  "changed_lines": 14,
+  "static": false,
+  "tests": true,
+  "said": "epth 0, Direct) native\n  fail cases=1: blood failure: assert failed in verify:verify.Proof.assert_ok (.blood/pkgs/verify/assert.blood:55)\nexpected proved or sampled, got violated property property custom:falsified: property: property failed at trial 1 of 200: draws [0] (1 draws, 2 shrink replays); seed 8; replay bt1_8_property_17084462982465574394_0 (trial_seed 17084462982465574394, campaign_seed 8)\n  replay token: bt1_8_property_17084462982465574394_0\n\n\n  rerun: blood test 'guard.a repeated name is refused' --engine native\nlisted=0 picked=11 executed=11 passed=10 failed=1 skipped=0 refused=0\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R6",
+  "arm": "B",
+  "note": "",
+  "changed_lines": 6,
+  "static": false,
+  "tests": true,
+  "said": " parts were varied together.\nE           who=Subject('a', None),\nE           window=Window(start=0, end=1),\nE           runs=[Run(Subject('a', None), Window(start=1, end=2), Result.ABSENT),\nE            Run(Subject(\nE                    'b',\nE                    None,  # or any other generated value\nE                ), Window(start=0, end=1), Result.ABSENT)],\nE       )\n\ntest_guard.py:117: AssertionError\n=========================== short test summary info ============================\nFAILED test_guard.py::test_covered_means_every_moment_of_every_account_was_checked\n1 failed, 10 passed in 4.23s\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R6",
+  "arm": "C",
+  "note": "",
+  "changed_lines": 14,
+  "static": false,
+  "tests": true,
+  "said": "blood/pkgs/verify/assert.blood:55)\nexpected proved or sampled, got violated property property custom:falsified: property: property failed at trial 4 of 200: draws [0, 0, 0, 1, 2, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0] (15 draws, 85 shrink replays); seed 6; replay bt1_8_property_17114733661530625130_z3_1_2_1_z2_1_z6 (trial_seed 17114733661530625130, campaign_seed 6)\n  replay token: bt1_8_property_17114733661530625130_z3_1_2_1_z2_1_z6\n\n\n  rerun: blood test 'guard.covered means every moment of every account was checked' --engine native\nlisted=0 picked=11 executed=11 passed=10 failed=1 skipped=0 refused=0\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R7",
+  "arm": "B",
+  "note": "",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": "t=<Result.ABSENT: 'absent'>)])\nE       Failing test case: test_covered_means_every_moment_of_every_account_was_checked(\nE           who=Subject('a', None),\nE           window=Window(start=0, end=2),\nE           runs=[Run(Subject('a', None), Window(start=0, end=1), Result.ABSENT)],\nE       )\n\ntest_guard.py:117: AssertionError\n=========================== short test summary info ============================\nFAILED test_guard.py::test_absence_example - AssertionError: assert {'ok': {'...\nFAILED test_guard.py::test_covered_means_every_moment_of_every_account_was_checked\n2 failed, 9 passed in 3.44s\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R7",
+  "arm": "C",
+  "note": "",
+  "changed_lines": 1,
+  "static": false,
+  "tests": true,
+  "said": ".Proof.assert_ok (.blood/pkgs/verify/assert.blood:55)\nexpected proved or sampled, got violated property property custom:falsified: property: property failed at trial 15 of 200: draws [0, 0, 1, 1, 1, 0, 0, 0, 1, 0] (10 draws, 113 shrink replays); seed 6; replay bt1_8_property_9965618290391032314_z2_1_1_1_z3_1_0 (trial_seed 9965618290391032314, campaign_seed 6)\n  replay token: bt1_8_property_9965618290391032314_z2_1_1_1_z3_1_0\n\n\n  rerun: blood test 'guard.covered means every moment of every account was checked' --engine native\nlisted=0 picked=11 executed=11 passed=9 failed=2 skipped=0 refused=0\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R8",
+  "arm": "B",
+  "note": "",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": " '2026-12-04T09:00:00+09:00', ...})\nE        +    where {'kind': 'custody', 'action': 'acquired', 'target': '🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂', 'at': '2026-12-04T09:00:00+09:00', ...} = custody(target=('🙂' * 76))\nE       Failing test case: test_target_length_counts_characters(\nE           size=76,\nE           char='🙂',\nE       )\n\ntest_guard.py:81: AssertionError\n=========================== short test summary info ============================\nFAILED test_guard.py::test_target_length_counts_characters - AssertionError: ...\n1 failed, 10 passed in 3.41s\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R8",
+  "arm": "C",
+  "note": "",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": "native\n  fail cases=1: blood failure: assert failed in verify:verify.Proof.assert_ok (.blood/pkgs/verify/assert.blood:55)\nexpected proved or sampled, got violated property property custom:falsified: property: property failed at trial 7 of 200: draws [101, 1] (2 draws, 25 shrink replays); seed 3; replay bt1_8_property_9436937155181247666_101_1 (trial_seed 9436937155181247666, campaign_seed 3)\n  replay token: bt1_8_property_9436937155181247666_101_1\n\n\n  rerun: blood test 'guard.target length counts characters' --engine native\nlisted=0 picked=11 executed=11 passed=10 failed=1 skipped=0 refused=0\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R9",
+  "arm": "B",
+  "note": "",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": "t_no_line_disappears(\nE           lines=['{\"kind\":\"mail\",\"OperationCount\":-1}'],\nE       )\nE       Explanation:\nE           This is the first line which was always and only run by failing test cases:\nE               guard/guard.py:46\nE           (and 1 more with settings.verbosity >= verbose)\n\ntest_guard.py:126: AssertionError\n=========================== short test summary info ============================\nFAILED test_guard.py::test_a_count_that_is_not_a_count_is_refused - Assertion...\nFAILED test_guard.py::test_no_line_disappears - AssertionError: assert {'read...\n2 failed, 9 passed in 3.04s\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R9",
+  "arm": "C",
+  "note": "기본이 막음",
+  "changed_lines": 6,
+  "static": false,
+  "tests": true,
+  "said": "s (depth 0, Direct) native\n  fail cases=1: blood failure: assert failed in verify:verify.Proof.assert_ok (.blood/pkgs/verify/assert.blood:55)\nexpected proved or sampled, got violated property property custom:falsified: property: property failed at trial 2 of 200: draws [1, 4] (2 draws, 35 shrink replays); seed 7; replay bt1_8_property_5573481420429128725_1_4 (trial_seed 5573481420429128725, campaign_seed 7)\n  replay token: bt1_8_property_5573481420429128725_1_4\n\n\n  rerun: blood test 'guard.no line disappears' --engine native\nlisted=0 picked=11 executed=11 passed=9 failed=2 skipped=0 refused=0\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R10",
+  "arm": "B",
+  "note": "",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": "ert {'ok': {'acti...y': 'a', ...}} == {'error': 'bad_time'}\nE         \nE         Left contains 1 more item:\nE         {'ok': {'action': 'acquired',\nE                 'at': '2026-12-04T09:00:00Z',\nE                 'handed_by': 'a',\nE                 'received_by': 'b',\nE                 'target': 'kape'}}...\nE         \nE         ...Full output truncated, use '-vv' to show\n\ntest_guard.py:35: AssertionError\n=========================== short test summary info ============================\nFAILED test_guard.py::test_custody_example - AssertionError: assert {'ok': {'...\n1 failed, 10 passed in 3.21s\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R10",
+  "arm": "C",
+  "note": "",
+  "changed_lines": 1,
+  "static": false,
+  "tests": true,
+  "said": "query-v2 test scope=workspace\nguard.custody example (depth 0, Direct) native\n  fail cases=1: blood failure: assert failed in guard:guard.custody example (guard_tests.blood:27)\n\"{\"action\":\"acquired\",\"target\":\"kape\",\"at\":\"2026-12-04T09:00:00Z\",\"handed_by\":\"a\",\"received_by\":\"b\"}\" != \"bad_time\"\n\n  rerun: blood test 'guard.custody example' --engine native\nlisted=0 picked=11 executed=11 passed=10 failed=1 skipped=0 refused=0\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R11",
+  "arm": "B",
+  "note": "",
+  "changed_lines": 2,
+  "static": false,
+  "tests": false,
+  "said": "",
+  "stage": "못 잡음"
+ },
+ {
+  "id": "R11",
+  "arm": "C",
+  "note": "",
+  "changed_lines": 1,
+  "static": false,
+  "tests": false,
+  "said": "",
+  "stage": "못 잡음"
+ },
+ {
+  "id": "R12",
+  "arm": "B",
+  "note": "",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": "rt [] == [1]\nE         \nE         Right contains one more item: 1\nE         Use -v to get more diff\nE       Failing test case: test_no_line_disappears(\nE           lines=['x'],\nE       )\nE       Explanation:\nE           This is the first line which was always and only run by failing test cases:\nE               guard/guard.py:38\nE           (and 2 more with settings.verbosity >= verbose)\n\ntest_guard.py:124: AssertionError\n=========================== short test summary info ============================\nFAILED test_guard.py::test_no_line_disappears - assert [] == [1]\n1 failed, 10 passed in 2.91s\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R12",
+  "arm": "C",
+  "note": "",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": " (depth 0, Direct) native\n  fail cases=1: blood failure: assert failed in verify:verify.Proof.assert_ok (.blood/pkgs/verify/assert.blood:55)\nexpected proved or sampled, got violated property property custom:falsified: property: property failed at trial 2 of 200: draws [1, 2] (2 draws, 33 shrink replays); seed 7; replay bt1_8_property_5573481420429128725_1_2 (trial_seed 5573481420429128725, campaign_seed 7)\n  replay token: bt1_8_property_5573481420429128725_1_2\n\n\n  rerun: blood test 'guard.no line disappears' --engine native\nlisted=0 picked=11 executed=11 passed=10 failed=1 skipped=0 refused=0\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R13",
+  "arm": "B",
+  "note": "",
+  "changed_lines": 3,
+  "static": false,
+  "tests": false,
+  "said": "",
+  "stage": "못 잡음"
+ },
+ {
+  "id": "R13",
+  "arm": "C",
+  "note": "",
+  "changed_lines": 2,
+  "static": false,
+  "tests": true,
+  "said": "/pkgs/verify/assert.blood:55)\nexpected proved or sampled, got violated property property custom:falsified: property: property failed at trial 43 of 200: draws [0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] (20 draws, 202 shrink replays); seed 6; replay bt1_8_property_11414147950515491376_z4_3_z14_1 (trial_seed 11414147950515491376, campaign_seed 6)\n  replay token: bt1_8_property_11414147950515491376_z4_3_z14_1\n\n\n  rerun: blood test 'guard.covered means every moment of every account was checked' --engine native\nlisted=0 picked=11 executed=11 passed=10 failed=1 skipped=0 refused=0\n",
+  "stage": "시험"
+ },
+ {
+  "id": "R14",
+  "arm": "B",
+  "note": "",
+  "changed_lines": 1,
+  "static": true,
+  "said": "guard/guard.py\n  guard/guard.py:241:30 - error: Argument of type \"Literal[Result.PARTIAL]\" cannot be assigned to parameter \"arg\" of type \"Never\" in function \"assert_never\"\n    Type \"Literal[Result.PARTIAL]\" is not assignable to type \"Never\" (reportArgumentType)\n1 error, 0 warnings, 0 informations\n",
+  "stage": "실행 전"
+ },
+ {
+  "id": "R14",
+  "arm": "C",
+  "note": "",
+  "changed_lines": 2,
+  "static": true,
+  "said": "[check] rejected non_exhaustive_match: no arm matches `Partial`; add an arm for each, or a `_ =>` arm (guard.is_covered) at main.blood:281:9 (expr 5)\n   --> main.blood:281:9\n    |\n281 |         match run.result {\n282 |             .Absent => if run.subject.includes(who) { spans.push((run.window.start, run.window.end)) }\n283 |             .Found => if run.subject.touches(who) && run.window.overlaps(window) { return false }\n284 |             .Unverifiable => {}\n285 |         }\nerror: 1 definition(s) refused\n",
+  "stage": "실행 전"
+ }
+]

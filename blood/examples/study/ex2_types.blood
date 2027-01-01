@@ -1,0 +1,48 @@
+namespace study.types
+
+// 예제 2. 타입과 값의 규칙
+
+/// 0~23만 되는 값. 규칙이 타입에 붙어 있다.
+pub type Hour = u8 where self <= 23
+
+/// 로그인 시도의 결과. 셋 중 하나다.
+@derive(Copy, Eq, Show)
+pub enum Outcome { Ok, WrongPassword, Locked { minutes: u64 } }
+
+pub struct Login { user: str, hour: Hour, outcome: Outcome }
+
+/// 결과마다 할 말을 정한다. 하나라도 빠뜨리면 컴파일이 안 된다.
+fn say(o: Outcome) -> str {
+    match o {
+        .Ok => "성공"
+        .WrongPassword => "비밀번호 틀림"
+        .Locked(m) => "${m}분 잠김"
+    }
+}
+
+/// 밖에서 온 숫자를 Hour로 바꾼다. 24 이상이면 .None이 나온다.
+fn to_hour(n: u8) -> Option<Hour> { Hour.check(n) }
+
+/// 밤(0~5시)에 실패한 시도만 센다.
+fn night_failures(logins: Vec<Login>) -> u64 {
+    let count: u64 = 0
+    for l in logins {
+        if l.hour <= 5 && l.outcome != .Ok { count += 1 }
+    }
+    count
+}
+
+test "25시는 시각이 될 수 없다" {
+    assert to_hour(23) is .Some(_)
+    assert to_hour(25) is .None
+}
+
+test "밤에 실패한 것만 센다" {
+    let logins: Vec<Login> = [
+        Login { user: "kim", hour: 3, outcome: .WrongPassword },
+        Login { user: "kim", hour: 3, outcome: .Ok },
+        Login { user: "lee", hour: 14, outcome: .Locked(10) },
+    ]
+    assert night_failures(logins) == 1
+    assert say(logins[2].outcome) == "10분 잠김"
+}

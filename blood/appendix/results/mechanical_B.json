@@ -1,0 +1,422 @@
+[
+ {
+  "line": 25,
+  "from": "!=",
+  "to": "==",
+  "code": "if len(made) != len(pairs):",
+  "stage": "시험"
+ },
+ {
+  "line": 45,
+  "from": "or",
+  "to": "and",
+  "code": "if not isinstance(value, int) or isinstance(value, bool) or not -(2**63) <= value < 2**63:",
+  "stage": "실행 전"
+ },
+ {
+  "line": 45,
+  "from": "or",
+  "to": "and",
+  "code": "if not isinstance(value, int) or isinstance(value, bool) or not -(2**63) <= value < 2**63:",
+  "stage": "시험"
+ },
+ {
+  "line": 45,
+  "from": "2",
+  "to": "3",
+  "code": "if not isinstance(value, int) or isinstance(value, bool) or not -(2**63) <= value < 2**63:",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 45,
+  "from": "63",
+  "to": "64",
+  "code": "if not isinstance(value, int) or isinstance(value, bool) or not -(2**63) <= value < 2**63:",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 45,
+  "from": "<=",
+  "to": "<",
+  "code": "if not isinstance(value, int) or isinstance(value, bool) or not -(2**63) <= value < 2**63:",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 45,
+  "from": "<",
+  "to": "<=",
+  "code": "if not isinstance(value, int) or isinstance(value, bool) or not -(2**63) <= value < 2**63:",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 45,
+  "from": "2",
+  "to": "3",
+  "code": "if not isinstance(value, int) or isinstance(value, bool) or not -(2**63) <= value < 2**63:",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 60,
+  "from": "1",
+  "to": "2",
+  "code": "year, month, day, hour, minute, second = (int(hit[i]) for i in range(1, 7))",
+  "stage": "시험"
+ },
+ {
+  "line": 60,
+  "from": "7",
+  "to": "8",
+  "code": "year, month, day, hour, minute, second = (int(hit[i]) for i in range(1, 7))",
+  "stage": "시험"
+ },
+ {
+  "line": 61,
+  "from": "8",
+  "to": "9",
+  "code": "off_hour, off_minute = int(hit[8] or 0), int(hit[9] or 0)",
+  "stage": "시험"
+ },
+ {
+  "line": 61,
+  "from": "or",
+  "to": "and",
+  "code": "off_hour, off_minute = int(hit[8] or 0), int(hit[9] or 0)",
+  "stage": "시험"
+ },
+ {
+  "line": 61,
+  "from": "0",
+  "to": "1",
+  "code": "off_hour, off_minute = int(hit[8] or 0), int(hit[9] or 0)",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 61,
+  "from": "9",
+  "to": "10",
+  "code": "off_hour, off_minute = int(hit[8] or 0), int(hit[9] or 0)",
+  "stage": "시험"
+ },
+ {
+  "line": 61,
+  "from": "0",
+  "to": "1",
+  "code": "off_hour, off_minute = int(hit[8] or 0), int(hit[9] or 0)",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 62,
+  "from": "23",
+  "to": "24",
+  "code": "if off_hour > 23 or off_minute > 59:",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 62,
+  "from": "or",
+  "to": "and",
+  "code": "if off_hour > 23 or off_minute > 59:",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 62,
+  "from": ">",
+  "to": ">=",
+  "code": "if off_hour > 23 or off_minute > 59:",
+  "stage": "시험"
+ },
+ {
+  "line": 62,
+  "from": "59",
+  "to": "60",
+  "code": "if off_hour > 23 or off_minute > 59:",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 67,
+  "from": "7",
+  "to": "8",
+  "code": "at = wall + offset if hit[7] == \"-\" else wall - offset",
+  "stage": "시험"
+ },
+ {
+  "line": 67,
+  "from": "==",
+  "to": "!=",
+  "code": "at = wall + offset if hit[7] == \"-\" else wall - offset",
+  "stage": "시험"
+ },
+ {
+  "line": 70,
+  "from": "20",
+  "to": "21",
+  "code": "return f\"{at:%Y-%m-%dT%H:%M:%SZ}\".zfill(20)",
+  "stage": "시험"
+ },
+ {
+  "line": 74,
+  "from": "or",
+  "to": "and",
+  "code": "if not isinstance(value, str) or len(value) > most or not value.strip(BLANK):",
+  "stage": "실행 전"
+ },
+ {
+  "line": 74,
+  "from": ">",
+  "to": ">=",
+  "code": "if not isinstance(value, str) or len(value) > most or not value.strip(BLANK):",
+  "stage": "시험"
+ },
+ {
+  "line": 74,
+  "from": "or",
+  "to": "and",
+  "code": "if not isinstance(value, str) or len(value) > most or not value.strip(BLANK):",
+  "stage": "시험"
+ },
+ {
+  "line": 76,
+  "from": "and",
+  "to": "or",
+  "code": "if any(c < \" \" and c not in \"\\n\\t\" for c in value):",
+  "stage": "시험"
+ },
+ {
+  "line": 82,
+  "from": "and",
+  "to": "or",
+  "code": "if value is None or (isinstance(value, str) and not value.strip(BLANK)):",
+  "stage": "실행 전"
+ },
+ {
+  "line": 100,
+  "from": "200",
+  "to": "201",
+  "code": "\"handed_by\": text(record.get(\"handed_by\"), 200),",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 101,
+  "from": "200",
+  "to": "201",
+  "code": "\"received_by\": text(record.get(\"received_by\"), 200),",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 103,
+  "from": "200",
+  "to": "201",
+  "code": "for name, most in ((\"receipt_ref\", 200), (\"note\", 2000)):",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 103,
+  "from": "2000",
+  "to": "2001",
+  "code": "for name, most in ((\"receipt_ref\", 200), (\"note\", 2000)):",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 123,
+  "from": "and",
+  "to": "or",
+  "code": "if items is not None and not isinstance(items, list):",
+  "stage": "실행 전"
+ },
+ {
+  "line": 127,
+  "from": "and",
+  "to": "or",
+  "code": "return sum(known) if known and len(known) == len(counts) else None",
+  "stage": "시험"
+ },
+ {
+  "line": 127,
+  "from": "==",
+  "to": "!=",
+  "code": "return sum(known) if known and len(known) == len(counts) else None",
+  "stage": "시험"
+ },
+ {
+  "line": 133,
+  "from": "and",
+  "to": "or",
+  "code": "if count is not None and count < 0:",
+  "stage": "실행 전"
+ },
+ {
+  "line": 133,
+  "from": "<",
+  "to": "<=",
+  "code": "if count is not None and count < 0:",
+  "stage": "시험"
+ },
+ {
+  "line": 133,
+  "from": "0",
+  "to": "1",
+  "code": "if count is not None and count < 0:",
+  "stage": "시험"
+ },
+ {
+  "line": 149,
+  "from": "True",
+  "to": "False",
+  "code": "@dataclass(frozen=True)",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 155,
+  "from": ">=",
+  "to": ">",
+  "code": "if self.start >= self.end:",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 159,
+  "from": "<",
+  "to": "<=",
+  "code": "return self.start < other.end and other.start < self.end",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 159,
+  "from": "and",
+  "to": "or",
+  "code": "return self.start < other.end and other.start < self.end",
+  "stage": "시험"
+ },
+ {
+  "line": 159,
+  "from": "<",
+  "to": "<=",
+  "code": "return self.start < other.end and other.start < self.end",
+  "stage": "시험"
+ },
+ {
+  "line": 169,
+  "from": "==",
+  "to": "!=",
+  "code": "return fold(self.host) == fold(other.host)",
+  "stage": "시험"
+ },
+ {
+  "line": 173,
+  "from": "False",
+  "to": "True",
+  "code": "return False",
+  "stage": "시험"
+ },
+ {
+  "line": 174,
+  "from": "or",
+  "to": "and",
+  "code": "return self.account is None or (other.account is not None and fold(self.account) == fold(other.account))",
+  "stage": "실행 전"
+ },
+ {
+  "line": 174,
+  "from": "and",
+  "to": "or",
+  "code": "return self.account is None or (other.account is not None and fold(self.account) == fold(other.account))",
+  "stage": "실행 전"
+ },
+ {
+  "line": 174,
+  "from": "==",
+  "to": "!=",
+  "code": "return self.account is None or (other.account is not None and fold(self.account) == fold(other.account))",
+  "stage": "시험"
+ },
+ {
+  "line": 177,
+  "from": "or",
+  "to": "and",
+  "code": "return self.includes(other) or other.includes(self)",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 180,
+  "from": "True",
+  "to": "False",
+  "code": "@dataclass(frozen=True)",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 205,
+  "from": "False",
+  "to": "True",
+  "code": "host, account = record.get(\"host\"), record.get(\"account\", False)",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 206,
+  "from": "or",
+  "to": "and",
+  "code": "if not isinstance(host, str) or not (account is None or isinstance(account, str)):",
+  "stage": "실행 전"
+ },
+ {
+  "line": 206,
+  "from": "or",
+  "to": "and",
+  "code": "if not isinstance(host, str) or not (account is None or isinstance(account, str)):",
+  "stage": "실행 전"
+ },
+ {
+  "line": 234,
+  "from": "and",
+  "to": "or",
+  "code": "if run.subject.touches(subject) and run.window.overlaps(window):",
+  "stage": "시험"
+ },
+ {
+  "line": 235,
+  "from": "False",
+  "to": "True",
+  "code": "return False",
+  "stage": "시험"
+ },
+ {
+  "line": 242,
+  "from": ">",
+  "to": ">=",
+  "code": "if span.start > reached:",
+  "stage": "시험"
+ },
+ {
+  "line": 245,
+  "from": ">=",
+  "to": ">",
+  "code": "return reached >= window.end",
+  "stage": "시험"
+ },
+ {
+  "line": 277,
+  "from": "0",
+  "to": "1",
+  "code": "passed = failed = 0",
+  "stage": "시험"
+ },
+ {
+  "line": 278,
+  "from": "1",
+  "to": "2",
+  "code": "for number, line in enumerate(data.split(b\"\\n\"), 1):",
+  "stage": "시험"
+ },
+ {
+  "line": 290,
+  "from": "False",
+  "to": "True",
+  "code": "print(json.dumps(row, ensure_ascii=False, separators=(\",\", \":\")))",
+  "stage": "못 잡음"
+ },
+ {
+  "line": 293,
+  "from": "==",
+  "to": "!=",
+  "code": "if __name__ == \"__main__\":",
+  "stage": "시험"
+ }
+]

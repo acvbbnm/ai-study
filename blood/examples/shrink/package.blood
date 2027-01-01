@@ -1,0 +1,4 @@
+Package {
+    name: "shrink"
+    version: "0.1.0"
+}

@@ -1,0 +1,12 @@
+namespace study.race
+
+// 예제 7. 동시에 하기: 먼저 끝난 쪽의 답을 쓰고, 나머지는 멈춘다
+test "빠른 서버가 먼저 답한다" {
+    provide { std.tasks.Tasks.Deterministic } {      // 진짜로 기다리지 않는 가짜 시간
+        let source = race {
+            { std.tasks.sleep(std.time.millis(40))?; "느린 서버" },
+            { std.tasks.sleep(std.time.millis(10))?; "빠른 서버" },
+        }
+        assert source == "빠른 서버"
+    }
+}

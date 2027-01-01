@@ -1,0 +1,309 @@
+namespace rerun
+
+fn item_0() -> u64 { 0 }
+test "item 0" { assert item_0() == 0 }
+
+fn item_1() -> u64 { 1 }
+test "item 1" { assert item_1() == 1 }
+
+fn item_2() -> u64 { 2 }
+test "item 2" { assert item_2() == 2 }
+
+fn item_3() -> u64 { 3 }
+test "item 3" { assert item_3() == 3 }
+
+fn item_4() -> u64 { 4 }
+test "item 4" { assert item_4() == 4 }
+
+fn item_5() -> u64 { 5 }
+test "item 5" { assert item_5() == 5 }
+
+fn item_6() -> u64 { 6 }
+test "item 6" { assert item_6() == 6 }
+
+fn item_7() -> u64 { 7 }
+test "item 7" { assert item_7() == 7 }
+
+fn item_8() -> u64 { 8 }
+test "item 8" { assert item_8() == 8 }
+
+fn item_9() -> u64 { 9 }
+test "item 9" { assert item_9() == 9 }
+
+fn item_10() -> u64 { 10 }
+test "item 10" { assert item_10() == 10 }
+
+fn item_11() -> u64 { 11 }
+test "item 11" { assert item_11() == 11 }
+
+fn item_12() -> u64 { 12 }
+test "item 12" { assert item_12() == 12 }
+
+fn item_13() -> u64 { 13 }
+test "item 13" { assert item_13() == 13 }
+
+fn item_14() -> u64 { 14 }
+test "item 14" { assert item_14() == 14 }
+
+fn item_15() -> u64 { 15 }
+test "item 15" { assert item_15() == 15 }
+
+fn item_16() -> u64 { 16 }
+test "item 16" { assert item_16() == 16 }
+
+fn item_17() -> u64 { 17 }
+test "item 17" { assert item_17() == 17 }
+
+fn item_18() -> u64 { 18 }
+test "item 18" { assert item_18() == 18 }
+
+fn item_19() -> u64 { 19 }
+test "item 19" { assert item_19() == 19 }
+
+fn item_20() -> u64 { 20 }
+test "item 20" { assert item_20() == 20 }
+
+fn item_21() -> u64 { 21 }
+test "item 21" { assert item_21() == 21 }
+
+fn item_22() -> u64 { 22 }
+test "item 22" { assert item_22() == 22 }
+
+fn item_23() -> u64 { 23 }
+test "item 23" { assert item_23() == 23 }
+
+fn item_24() -> u64 { 24 }
+test "item 24" { assert item_24() == 24 }
+
+fn item_25() -> u64 { 25 }
+test "item 25" { assert item_25() == 25 }
+
+fn item_26() -> u64 { 26 }
+test "item 26" { assert item_26() == 26 }
+
+fn item_27() -> u64 { 27 }
+test "item 27" { assert item_27() == 27 }
+
+fn item_28() -> u64 { 28 }
+test "item 28" { assert item_28() == 28 }
+
+fn item_29() -> u64 { 29 }
+test "item 29" { assert item_29() == 29 }
+
+fn item_30() -> u64 { 30 }
+test "item 30" { assert item_30() == 30 }
+
+fn item_31() -> u64 { 31 }
+test "item 31" { assert item_31() == 31 }
+
+fn item_32() -> u64 { 32 }
+test "item 32" { assert item_32() == 32 }
+
+fn item_33() -> u64 { 33 }
+test "item 33" { assert item_33() == 33 }
+
+fn item_34() -> u64 { 34 }
+test "item 34" { assert item_34() == 34 }
+
+fn item_35() -> u64 { 35 }
+test "item 35" { assert item_35() == 35 }
+
+fn item_36() -> u64 { 36 }
+test "item 36" { assert item_36() == 36 }
+
+fn item_37() -> u64 { 37 }
+test "item 37" { assert item_37() == 37 }
+
+fn item_38() -> u64 { 38 }
+test "item 38" { assert item_38() == 38 }
+
+fn item_39() -> u64 { 39 }
+test "item 39" { assert item_39() == 39 }
+
+fn item_40() -> u64 { 40 }
+test "item 40" { assert item_40() == 40 }
+
+fn item_41() -> u64 { 41 }
+test "item 41" { assert item_41() == 41 }
+
+fn item_42() -> u64 { 42 }
+test "item 42" { assert item_42() == 42 }
+
+fn item_43() -> u64 { 43 }
+test "item 43" { assert item_43() == 43 }
+
+fn item_44() -> u64 { 44 }
+test "item 44" { assert item_44() == 44 }
+
+fn item_45() -> u64 { 45 }
+test "item 45" { assert item_45() == 45 }
+
+fn item_46() -> u64 { 46 }
+test "item 46" { assert item_46() == 46 }
+
+fn item_47() -> u64 { 47 }
+test "item 47" { assert item_47() == 47 }
+
+fn item_48() -> u64 { 48 }
+test "item 48" { assert item_48() == 48 }
+
+fn item_49() -> u64 { 49 }
+test "item 49" { assert item_49() == 49 }
+
+fn item_50() -> u64 { 50 }
+test "item 50" { assert item_50() == 50 }
+
+fn item_51() -> u64 { 51 }
+test "item 51" { assert item_51() == 51 }
+
+fn item_52() -> u64 { 52 }
+test "item 52" { assert item_52() == 52 }
+
+fn item_53() -> u64 { 53 }
+test "item 53" { assert item_53() == 53 }
+
+fn item_54() -> u64 { 54 }
+test "item 54" { assert item_54() == 54 }
+
+fn item_55() -> u64 { 55 }
+test "item 55" { assert item_55() == 55 }
+
+fn item_56() -> u64 { 56 }
+test "item 56" { assert item_56() == 56 }
+
+fn item_57() -> u64 { 57 }
+test "item 57" { assert item_57() == 57 }
+
+fn item_58() -> u64 { 58 }
+test "item 58" { assert item_58() == 58 }
+
+fn item_59() -> u64 { 59 }
+test "item 59" { assert item_59() == 59 }
+
+fn item_60() -> u64 { 60 }
+test "item 60" { assert item_60() == 60 }
+
+fn item_61() -> u64 { 61 }
+test "item 61" { assert item_61() == 61 }
+
+fn item_62() -> u64 { 62 }
+test "item 62" { assert item_62() == 62 }
+
+fn item_63() -> u64 { 63 }
+test "item 63" { assert item_63() == 63 }
+
+fn item_64() -> u64 { 64 }
+test "item 64" { assert item_64() == 64 }
+
+fn item_65() -> u64 { 65 }
+test "item 65" { assert item_65() == 65 }
+
+fn item_66() -> u64 { 66 }
+test "item 66" { assert item_66() == 66 }
+
+fn item_67() -> u64 { 67 }
+test "item 67" { assert item_67() == 67 }
+
+fn item_68() -> u64 { 68 }
+test "item 68" { assert item_68() == 68 }
+
+fn item_69() -> u64 { 69 }
+test "item 69" { assert item_69() == 69 }
+
+fn item_70() -> u64 { 70 }
+test "item 70" { assert item_70() == 70 }
+
+fn item_71() -> u64 { 71 }
+test "item 71" { assert item_71() == 71 }
+
+fn item_72() -> u64 { 72 }
+test "item 72" { assert item_72() == 72 }
+
+fn item_73() -> u64 { 73 }
+test "item 73" { assert item_73() == 73 }
+
+fn item_74() -> u64 { 74 }
+test "item 74" { assert item_74() == 74 }
+
+fn item_75() -> u64 { 75 }
+test "item 75" { assert item_75() == 75 }
+
+fn item_76() -> u64 { 76 }
+test "item 76" { assert item_76() == 76 }
+
+fn item_77() -> u64 { 77 }
+test "item 77" { assert item_77() == 77 }
+
+fn item_78() -> u64 { 78 }
+test "item 78" { assert item_78() == 78 }
+
+fn item_79() -> u64 { 79 }
+test "item 79" { assert item_79() == 79 }
+
+fn item_80() -> u64 { 80 }
+test "item 80" { assert item_80() == 80 }
+
+fn item_81() -> u64 { 81 }
+test "item 81" { assert item_81() == 81 }
+
+fn item_82() -> u64 { 82 }
+test "item 82" { assert item_82() == 82 }
+
+fn item_83() -> u64 { 83 }
+test "item 83" { assert item_83() == 83 }
+
+fn item_84() -> u64 { 84 }
+test "item 84" { assert item_84() == 84 }
+
+fn item_85() -> u64 { 85 }
+test "item 85" { assert item_85() == 85 }
+
+fn item_86() -> u64 { 86 }
+test "item 86" { assert item_86() == 86 }
+
+fn item_87() -> u64 { 87 }
+test "item 87" { assert item_87() == 87 }
+
+fn item_88() -> u64 { 88 }
+test "item 88" { assert item_88() == 88 }
+
+fn item_89() -> u64 { 89 }
+test "item 89" { assert item_89() == 89 }
+
+fn item_90() -> u64 { 90 }
+test "item 90" { assert item_90() == 90 }
+
+fn item_91() -> u64 { 91 }
+test "item 91" { assert item_91() == 91 }
+
+fn item_92() -> u64 { 92 }
+test "item 92" { assert item_92() == 92 }
+
+fn item_93() -> u64 { 93 }
+test "item 93" { assert item_93() == 93 }
+
+fn item_94() -> u64 { 94 }
+test "item 94" { assert item_94() == 94 }
+
+fn item_95() -> u64 { 95 }
+test "item 95" { assert item_95() == 95 }
+
+fn item_96() -> u64 { 96 }
+test "item 96" { assert item_96() == 96 }
+
+fn item_97() -> u64 { 97 }
+test "item 97" { assert item_97() == 97 }
+
+fn item_98() -> u64 { 98 }
+test "item 98" { assert item_98() == 98 }
+
+fn item_99() -> u64 { 99 }
+test "item 99" { assert item_99() == 99 }
+
+// 잠금 규칙 하나를 두 함수가 함께 쓴다
+fn limit() -> u64 { 5 }
+fn locked(fails: u64) -> bool { fails >= limit() }
+fn left(fails: u64) -> u64 { if locked(fails) { 0 } else { limit() - fails } }
+
+test "다섯 번 틀리면 잠긴다" { assert locked(5) }
+test "두 번 틀리면 세 번 남는다" { assert left(2) == 3 }

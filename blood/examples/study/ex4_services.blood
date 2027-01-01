@@ -1,0 +1,29 @@
+namespace study.services
+
+// 예제 4. needs와 provide: 바깥세상(파일, 시계)을 쓴다고 적고, 시험에서는 가짜로 바꿔 끼운다
+
+/// 설정 파일에서 잠금 시간(분)을 읽는다. 파일이 없으면 10분.
+fn lock_minutes() -> u64 needs { std.sys.Fs } {
+    let text = std.sys.Fs.read_text("lock.txt") ?? ""
+    std.num.parse_u64(text.trim()) ?? 10
+}
+
+/// 시계를 쓴다는 것도 적어야 한다.
+fn is_expired(until_ns: u64) -> bool needs { std.sys.Clock } {
+    std.sys.Clock.now() >= until_ns
+}
+
+test "설정 파일이 있으면 그 값을 쓴다" {
+    provide { std.sys.MemFs } {                  // 메모리 속 가짜 파일 시스템
+        assert lock_minutes() == 10
+        std.sys.write_text("lock.txt", "30\n")?
+        assert lock_minutes() == 30
+    }
+}
+
+test "시계가 멈춰 있으면 답도 늘 같다" {
+    provide { std.sys.Clock.Fixed } {            // 늘 0을 가리키는 시계
+        assert is_expired(0)
+        assert !is_expired(1)
+    }
+}

@@ -1,0 +1,13 @@
+pyright	1.56초	rc=0
+python -m pytest	1.61초	rc=0
+pyright	1.71초	rc=0
+python -m pytest	1.79초	rc=0
+[Blood 캐시 비움]
+blood check	3.92초	rc=0
+blood test	1.57초	rc=0
+[바뀐 것 없이 다시]
+blood check	0.01초	rc=0
+blood test	0.01초	rc=0
+[한 줄 고친 뒤]
+blood check	0.05초	rc=0
+blood test	0.48초	rc=0

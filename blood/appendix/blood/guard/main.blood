@@ -1,0 +1,368 @@
+namespace guard
+
+// 규칙(appendix/01_규칙.md)의 Blood판. 밖에서 온 값은 여기서 한 번 읽어 형이 정해진 값으로 바꾸고,
+// 그 뒤로는 그 값만 쓴다.
+
+/// 거절한 까닭. 글로 쓸 때는 `name`이 바꾼다.
+@derive(Copy, Eq, Show)
+pub enum Bad {
+    Json, Duplicate, Kind, Unknown, Action, Text, Time, Folders, Items, Count, Shape, Window, Result, NoPairs,
+}
+
+pub fn Bad.name(b: Bad) -> str {
+    match b {
+        .Json => "bad_json"
+        .Duplicate => "duplicate_field"
+        .Kind => "bad_kind"
+        .Unknown => "unknown_field"
+        .Action => "bad_action"
+        .Text => "bad_text"
+        .Time => "bad_time"
+        .Folders => "bad_folders"
+        .Items => "bad_items"
+        .Count => "bad_count"
+        .Shape => "bad_shape"
+        .Window => "bad_window"
+        .Result => "bad_result"
+        .NoPairs => "no_pairs"
+    }
+}
+
+/// 어느 깊이에서든 한 객체에 같은 이름이 두 번 있는가.
+fn repeats(v: std.json.Value) -> bool {
+    match v {
+        .Object { keys, values } => {
+            let seen: Set<str> = Set.new()
+            for i in 0..keys.len() { if !seen.insert(keys[i].clone()) { return true } }
+            for i in 0..values.len() { if repeats(values[i]) { return true } }
+            false
+        }
+        .List(items) => {
+            for i in 0..items.len() { if repeats(items[i]) { return true } }
+            false
+        }
+        _ => false
+    }
+}
+
+// --- custody ---------------------------------------------------------------------------------------
+
+@derive(std.Json, Copy, Eq)
+@std.Json(rename_all: "snake_case")
+pub enum Action { Acquired, HandedOver }
+
+@derive(std.Json)
+@std.Json(deny_unknown_fields)
+struct CustodyIn {
+    kind: str, action: Action, target: str, at: str, handed_by: str, received_by: str,
+    receipt_ref: Option<str>, note: Option<str>,
+}
+
+@derive(std.Json)
+pub struct Custody {
+    action: Action, target: str, at: str, handed_by: str, received_by: str,
+    @std.Json(omit_empty) receipt_ref: Option<str>,
+    @std.Json(omit_empty) note: Option<str>,
+}
+
+fn blank(b: u8) -> bool { b == ' ' || b == '\t' || b == '\r' || b == '\n' }
+
+fn strip(s: str) -> str {
+    let from: u64 = 0
+    let to = s.len()
+    while from < to && blank(s.byte(from)) { from += 1 }
+    while to > from && blank(s.byte(to - 1)) { to -= 1 }
+    s[from..to].clone()
+}
+
+fn length(s: str) -> u64 {
+    let n: u64 = 0
+    for _ in s.chars() { n += 1 }
+    n
+}
+
+pub fn text(s: str, most: u64) -> str fails { Bad } {
+    let clean = strip(s)
+    if clean.is_empty() || length(s) > most { fail .Text }
+    for i in 0..s.len() {
+        let b = s.byte(i)
+        if b < 32 && b != '\n' && b != '\t' { fail .Text }
+    }
+    clean
+}
+
+fn optional_text(s: Option<str>, most: u64) -> Option<str> fails { Bad } {
+    let .Some(given) = s else { return .None }
+    if strip(given).is_empty() { return .None }
+    .Some(text(given, most)?)
+}
+
+/// `s`의 `at`부터 숫자 `n`개.
+fn digits(s: str, at: u64, n: u64) -> u32 fails { Bad } {
+    if at + n > s.len() { fail .Time }
+    let value: u32 = 0
+    for i in at..at + n {
+        let b = s.byte(i)
+        if b < '0' || b > '9' { fail .Time }
+        value = value * 10 + (b - '0').to_u32()
+    }
+    value
+}
+
+fn expect(s: str, at: u64, want: u8) fails { Bad } {
+    if at >= s.len() || s.byte(at) != want { fail .Time }
+}
+
+/// `YYYY-MM-DDTHH:MM:SS[.소수](Z|±HH:MM)`을 UTC로. 표준의 parse_rfc3339는 1677~2262년만 다루고
+/// 윤초(23:59:60)를 받아서 쓰지 않는다.
+pub fn utc_time(s: str) -> str fails { Bad } {
+    let year = digits(s, 0, 4)?
+    expect(s, 4, '-')?
+    let .Some(month) = std.time.Month.check(digits(s, 5, 2)?.to_u8()) else { fail .Time }
+    expect(s, 7, '-')?
+    let .Some(day) = std.time.Day.check(digits(s, 8, 2)?.to_u8()) else { fail .Time }
+    expect(s, 10, 'T')?
+    let .Some(hour) = std.time.Hour.check(digits(s, 11, 2)?.to_u8()) else { fail .Time }
+    expect(s, 13, ':')?
+    let .Some(minute) = std.time.Minute.check(digits(s, 14, 2)?.to_u8()) else { fail .Time }
+    expect(s, 16, ':')?
+    let .Some(second) = std.time.Second.check(digits(s, 17, 2)?.to_u8()) else { fail .Time }
+    let date = std.time.date(year.to_i32(), month, day) catch { _ => fail .Time }
+    let at: u64 = 19
+    if at < s.len() && s.byte(at) == '.' {
+        at += 1
+        digits(s, at, 1)?
+        while at < s.len() && s.byte(at) >= '0' && s.byte(at) <= '9' { at += 1 }
+    }
+    let offset: i64 = 0
+    if at < s.len() && s.byte(at) == 'Z' {
+        at += 1
+    } else {
+        if at >= s.len() || (s.byte(at) != '+' && s.byte(at) != '-') { fail .Time }
+        let .Some(h) = std.time.Hour.check(digits(s, at + 1, 2)?.to_u8()) else { fail .Time }
+        expect(s, at + 3, ':')?
+        let .Some(m) = std.time.Minute.check(digits(s, at + 4, 2)?.to_u8()) else { fail .Time }
+        offset = h.to_i64() * 60 + m.to_i64()
+        if s.byte(at) == '-' { offset = -offset }
+        at += 6
+    }
+    if at != s.len() { fail .Time }
+    let day_minutes = hour.to_i64() * 60 + minute.to_i64() - offset
+    let days = std.time.days_from_civil(date)
+    if day_minutes < 0 { days -= 1; day_minutes += 1440 }
+    if day_minutes >= 1440 { days += 1; day_minutes -= 1440 }
+    if days < FIRST_DAY || days > LAST_DAY { fail .Time }
+    let utc = std.time.format_date(std.time.civil_from_days(days))
+    "${utc}T${two(day_minutes / 60)}:${two(day_minutes % 60)}:${two(second.to_i64())}Z"
+}
+
+const FIRST_DAY: i64 = -719162 // 0001-01-01
+const LAST_DAY: i64 = 2932896 // 9999-12-31
+
+fn two(n: i64) -> str { if n < 10 { "0$n" } else { "$n" } }
+
+pub fn custody(line: [u8]) -> Custody fails { Bad } {
+    let r = std.json.decode_bytes<CustodyIn>(line) catch {
+        e => fail match e.field ?? "" {
+            "action" => Bad.Action
+            "at" => Bad.Time
+            "target" | "handed_by" | "received_by" | "receipt_ref" | "note" => Bad.Text
+            _ => Bad.Unknown
+        }
+    }
+    Custody {
+        action: r.action, target: text(r.target, 300)?, at: utc_time(r.at)?,
+        handed_by: text(r.handed_by, 200)?, received_by: text(r.received_by, 200)?,
+        receipt_ref: optional_text(r.receipt_ref, 200)?, note: optional_text(r.note, 2000)?,
+    }
+}
+
+// --- mail ------------------------------------------------------------------------------------------
+
+@derive(std.Json)
+pub struct Folder { @std.Json(rename: "FolderItems") items: Option<Vec<std.json.Value>> }
+
+@derive(std.Json)
+pub struct MailIn {
+    @std.Json(rename: "Folders") folders: Option<Vec<Folder>>,
+    @std.Json(rename: "OperationCount") count: Option<u64>,
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "snake_case")
+pub enum Basis { Folders, OperationCount, Unknown }
+
+@derive(std.Json, Copy, Eq, Show)
+pub struct Mail { items: Option<u64>, basis: Basis }
+
+/// 폴더들의 항목 수. 하나라도 모르면 None이다. 모르는 것은 0이 아니다.
+fn folder_items(folders: Option<Vec<Folder>>) -> Option<u64> {
+    let .Some(list) = folders else { return .None }
+    if list.is_empty() { return .None }
+    let sum: u64 = 0
+    for f in list {
+        match f.items {
+            .Some(items) => sum += items.len()
+            .None => return .None
+        }
+    }
+    .Some(sum)
+}
+
+pub fn count_mail(m: MailIn) -> Mail {
+    match (folder_items(m.folders), m.count) {
+        (.Some(n), _) => Mail { items: .Some(n), basis: .Folders }
+        (.None, .Some(n)) => Mail { items: .Some(n), basis: .OperationCount }
+        (.None, .None) => Mail { items: .None, basis: .Unknown }
+    }
+}
+
+pub fn mail(line: [u8]) -> Mail fails { Bad } {
+    let m = std.json.decode_bytes<MailIn>(line) catch {
+        e => fail match e.field ?? "" {
+            "OperationCount" => Bad.Count
+            "FolderItems" => Bad.Items
+            _ => Bad.Folders
+        }
+    }
+    count_mail(m)
+}
+
+// --- absence ---------------------------------------------------------------------------------------
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "snake_case")
+pub enum Result { Absent, Found, Unverifiable }
+
+/// 호스트와 계정은 늘 한 짝이다. account가 None이면 모든 계정이다.
+@derive(std.Json, Eq, Show)
+pub struct Subject { host: str, account: Option<str> }
+
+@derive(Copy)
+pub struct Window { start: i64, end: i64 }
+
+pub struct Run { subject: Subject, window: Window, result: Result }
+
+@derive(std.Json)
+struct ClaimIn { pairs: Vec<Subject>, from: i64, to: i64 }
+
+@derive(std.Json)
+struct RunIn { host: str, account: Option<str>, from: i64, to: i64, result: Result }
+
+@derive(std.Json)
+struct AbsenceIn { claim: ClaimIn, runs: Vec<RunIn> }
+
+@derive(std.Json)
+pub struct Absence { covered: bool, uncovered: Vec<Subject> }
+
+pub fn Window.checked(start: i64, end: i64) -> Window fails { Bad } {
+    if start >= end { fail .Window }
+    Window { start, end }
+}
+
+fn Window.overlaps(a: Window, b: Window) -> bool { a.start < b.end && b.start < a.end }
+
+fn same(a: str, b: str) -> bool { std.text.eq_ignore_ascii_case(a, b) }
+
+fn Subject.includes(s: Subject, other: Subject) -> bool {
+    if !same(s.host, other.host) { return false }
+    match (s.account, other.account) {
+        (.None, _) => true
+        (.Some(a), .Some(b)) => same(a, b)
+        (.Some(_), .None) => false
+    }
+}
+
+fn Subject.touches(s: Subject, other: Subject) -> bool { s.includes(other) || other.includes(s) }
+
+pub fn is_covered(who: Subject, window: Window, runs: Vec<Run>) -> bool {
+    let spans: Vec<(i64, i64)> = []
+    for run in runs {
+        match run.result {
+            .Absent => if run.subject.includes(who) { spans.push((run.window.start, run.window.end)) }
+            .Found => if run.subject.touches(who) && run.window.overlaps(window) { return false }
+            .Unverifiable => {}
+        }
+    }
+    spans.sort_by { (a: (i64, i64), b: (i64, i64)) -> Ordering => a.0.cmp(b.0) }
+    let reached = window.start
+    for s in spans {
+        if s.0 > reached { break }
+        reached = std.num.max(reached, s.1)
+    }
+    reached >= window.end
+}
+
+/// derive한 읽기는 Option 칸이 빠진 것과 null을 같게 본다. 여기서 null은 "모든 계정"이라 둘을 갈라야 한다.
+fn names_account(v: Option<view std.json.Value>) -> bool {
+    let .Some(x) = v else { return true }
+    for i in 0..x.len() {
+        let .Some(one) = x.at_view(i) else { continue }
+        if one.is_object() && one.get_view("account") is .None { return false }
+    }
+    true
+}
+
+pub fn absence(line: [u8], v: std.json.Value) -> Absence fails { Bad } {
+    let r = std.json.decode_bytes<AbsenceIn>(line) catch {
+        e => fail if (e.field ?? "") == "result" && e.found is .Str { Bad.Result } else { Bad.Shape }
+    }
+    let .Some(claim) = v.get_view("claim") else { fail .Shape }
+    if !names_account(claim.get_view("pairs")) || !names_account(v.get_view("runs")) { fail .Shape }
+    let window = Window.checked(r.claim.from, r.claim.to)?
+    let runs: Vec<Run> = []
+    for x in r.runs {
+        runs.push(Run {
+            subject: Subject { host: x.host.clone(), account: x.account.clone() },
+            window: Window.checked(x.from, x.to)?, result: x.result,
+        })
+    }
+    if r.claim.pairs.is_empty() { fail .NoPairs }
+    let uncovered: Vec<Subject> = []
+    for who in r.claim.pairs { if !is_covered(who, window, runs) { uncovered.push(who.clone()) } }
+    Absence { covered: uncovered.is_empty(), uncovered }
+}
+
+// --- 줄 -------------------------------------------------------------------------------------------
+
+/// 통과한 줄의 결과(JSON 글).
+pub fn check_line(line: [u8]) -> str fails { Bad } {
+    let v = std.json.Value.parse_bytes(line) catch { _ => fail .Json }
+    if !v.is_object() { fail .Json }
+    if repeats(v) { fail .Duplicate }
+    let .Some(kind) = v.get_view("kind") else { fail .Kind }
+    match kind.as_str() ?? "" {
+        "custody" => std.json.encode(custody(line)?)
+        "mail" => std.json.encode(mail(line)?)
+        "absence" => std.json.encode(absence(line, v)?)
+        _ => fail .Kind
+    }
+}
+
+pub fn check_all(data: [u8]) -> str {
+    let out = ""
+    let passed: u64 = 0
+    let failed: u64 = 0
+    let number: u64 = 0
+    let from: u64 = 0
+    while from <= data.len {
+        let to = from
+        while to < data.len && data[to] != '\n' { to += 1 }
+        number += 1
+        let line = data[from..to]
+        from = to + 1
+        let empty = true
+        for b in line { if !blank(b) { empty = false } }
+        if empty { continue }
+        match try check_line(line) {
+            .Ok(row) => { passed += 1; out.push("{\"line\":$number,\"ok\":$row}\n") }
+            .Err(bad) => { failed += 1; out.push("{\"line\":$number,\"error\":\"${bad.name()}\"}\n") }
+        }
+    }
+    out.push("{\"read\":${passed + failed},\"ok\":$passed,\"error\":$failed}\n")
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(check_all(std.sys.Stdio.read_all_bytes(std.u64.MAX)?))?
+}
