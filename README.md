@@ -11,8 +11,8 @@ AI의 기초와 개발 도구, 새 언어, 팀 협업 방식을 공부하고 실
 | [![점에 직선을 맞추는 경사 하강](images/gradient.gif)](https://acvbbnm.github.io/ai-study/ai-basics/gradient/) | [![숫자를 읽는 신경망](images/neural.gif)](https://acvbbnm.github.io/ai-study/ai-basics/neural/) |
 | [K-means와 PCA](https://acvbbnm.github.io/ai-study/ai-basics/clusters/) | [트랜스포머와 LLM](https://acvbbnm.github.io/ai-study/ai-basics/transformer/) |
 | [![점이 묶음으로 나뉘는 K-means](images/clusters.gif)](https://acvbbnm.github.io/ai-study/ai-basics/clusters/) | [![다음 단어를 고르며 글을 쓰는 트랜스포머](images/transformer.gif)](https://acvbbnm.github.io/ai-study/ai-basics/transformer/) |
-| [GAN과 확산 모델](https://acvbbnm.github.io/ai-study/ai-basics/generative/) | |
-| [![노이즈에서 손글씨 숫자가 나오는 확산 모델](images/generative.gif)](https://acvbbnm.github.io/ai-study/ai-basics/generative/) | |
+| [GAN과 확산 모델](https://acvbbnm.github.io/ai-study/ai-basics/generative/) | [AI 보안](https://acvbbnm.github.io/ai-study/ai-basics/security/) |
+| [![노이즈에서 손글씨 숫자가 나오는 확산 모델](images/generative.gif)](https://acvbbnm.github.io/ai-study/ai-basics/generative/) | [![픽셀을 조금 바꿔 숫자 판독을 속이는 화면](images/security.gif)](https://acvbbnm.github.io/ai-study/ai-basics/security/) |
 
 AI가 데이터에서 배우는 과정을 계산이 보이는 화면으로 정리했다.
 
@@ -22,8 +22,9 @@ AI가 데이터에서 배우는 과정을 계산이 보이는 화면으로 정�
 - K-means로 점을 묶고, PCA로 784개 값을 2개로 줄여 숫자 400장을 지도에 배치
 - 매개변수 123,968개짜리 트랜스포머를 학습시켜 토큰, 어텐션, 다음 단어의 확률 확인
 - 두 신경망이 겨루는 GAN을 화면에서 학습시키고, 매개변수 210,161개짜리 확산 모델로 노이즈에서 숫자 생성
+- 적대적 예제, 백도어, 프롬프트 인젝션을 작은 모델에 실험하고 방어 학습의 효과 비교
 
-[회귀와 경사 하강](ai-basics/README.md#회귀와-경사-하강) · [신경망과 역전파](ai-basics/README.md#신경망과-역전파) · [K-means와 PCA](ai-basics/README.md#k-means와-pca) · [트랜스포머와 LLM](ai-basics/README.md#트랜스포머와-llm) · [GAN과 확산 모델](ai-basics/README.md#gan과-확산-모델) · 학습 코드: [신경망](ai-basics/neural/train.py), [트랜스포머](ai-basics/transformer/train.py), [확산 모델](ai-basics/generative/train.py)
+[회귀와 경사 하강](ai-basics/README.md#회귀와-경사-하강) · [신경망과 역전파](ai-basics/README.md#신경망과-역전파) · [K-means와 PCA](ai-basics/README.md#k-means와-pca) · [트랜스포머와 LLM](ai-basics/README.md#트랜스포머와-llm) · [GAN과 확산 모델](ai-basics/README.md#gan과-확산-모델) · [AI 보안](ai-basics/README.md#ai-보안) · 학습 코드: [신경망](ai-basics/neural/train.py), [트랜스포머](ai-basics/transformer/train.py), [확산 모델](ai-basics/generative/train.py), [적대적 예제와 백도어](ai-basics/security/digits.py), [프롬프트 인젝션](ai-basics/security/inject.py)
 
 ## AI 오케스트레이션
 
