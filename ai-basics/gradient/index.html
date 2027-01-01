@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회귀와 경사 하강</title>
+<meta name="claude:search" content="점을 직접 놓고 학습률을 바꾸면서 경사 하강이 직선을 맞추는 과정을 보는 화면. 노란 좌표에 직선과 오차 사각형이, 옆의 등고선 지도에 기울기와 절편이 내려가는 길이 함께 그려진다. 한 걸음 계산과 학습률 세 가지 비교도 있다.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#1a1330;--y:#ffcf33;--p:#d81e5b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}html,body{height:100%}
+body{background:var(--k);color:#fff;font:500 16px/1.4 "IBM Plex Sans KR",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","WenQuanYi Zen Hei",sans-serif;word-break:keep-all;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header{display:flex;align-items:center;gap:0 22px;padding:4px 24px;flex-wrap:wrap}h1{font-size:21px;font-weight:700;margin-right:auto;line-height:52px}nav{display:flex}nav button{min-height:52px;padding:0 16px;border-bottom:3px solid transparent;color:#cdc6e0}nav [aria-selected=true]{color:#fff;border-color:var(--y);font-weight:700}
+header a{color:#cdc6e0;font-size:15px;line-height:44px}main{flex:1;min-height:0;display:flex}section{flex:1;display:none;min-height:0}section.on{display:grid}
+svg,canvas{display:block;width:100%;height:100%}.bx{position:relative;overflow:hidden}.bx svg,.bx canvas{position:absolute;inset:0}.bx svg{touch-action:none}
+text{font-weight:700;font-family:inherit}.ye{background:var(--y);color:var(--k)}
+.bar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:12px 24px 16px;grid-column:1/-1}.bar button{border:2px solid #fff8;border-radius:24px;min-height:44px;padding:0 18px;font-weight:700}.bar .go{background:var(--y);border-color:var(--y);color:#1b1503;min-width:96px}
+label{display:flex;align-items:center;gap:12px;font-weight:700}label output{min-width:58px;font-size:22px;color:var(--y);font-variant-numeric:tabular-nums}input[type=range]{width:210px;height:44px;accent-color:var(--y);cursor:pointer}
+.hd{position:absolute;left:24px;top:16px;pointer-events:none;z-index:1}.hd b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.hd span{font-size:15px}
+#s1{grid-template:minmax(300px,1fr) 128px auto/1fr 1fr}#lo{grid-column:1/-1;background:#2a2148}#lo .hd{top:10px}#lo .hd b{font-size:24px}
+#pts g{cursor:grab}#pts g:focus-visible{outline:none}#pts g:focus-visible circle{stroke:#fff;stroke-width:4}
+#s2{grid-template:minmax(300px,1fr) auto auto/1fr 1.25fr}#cal{grid-column:1/-1;display:flex;gap:12px;align-items:center;justify-content:center;padding:16px 20px 2px;flex-wrap:wrap;font-variant-numeric:tabular-nums}#cal div{background:#2f2555;border-radius:10px;padding:8px 18px;text-align:center;font-size:15px}#cal div b{display:block;font-size:26px;line-height:1.2}#cal>i{font-style:normal;font-size:26px}#cal .r{background:var(--y);color:var(--k)}#cal .p{background:var(--p)}
+#s3{grid-template:minmax(260px,1fr) 150px auto/repeat(3,1fr)}#s3 .ls{background:#2a2148}#s3 .hd b{font-size:26px}
+@media(max-width:800px){body{height:auto;min-height:100%}header{padding:0 14px}h1{line-height:44px;font-size:19px;flex:1 0 100%}nav button{padding:0 12px;min-height:44px}.bar{padding:12px 14px 16px}.hd{left:14px;top:12px}.hd b{font-size:23px}label{flex:1 0 100%}input[type=range]{flex:1}
+#s1{grid-template:330px 300px 110px auto/1fr}#s2{grid-template:280px 320px auto auto/1fr}#cal{gap:6px;padding:12px 8px 0}#cal div{padding:6px 9px;font-size:13px}#cal div b{font-size:19px}#cal>i{font-size:18px}
+#s3{grid-template:repeat(3,210px 118px) auto/1fr}#s3 .ls{order:0}}
+</style></head><body>
+<header><h1>회귀와 경사 하강</h1><nav role="tablist"><button role="tab" id="t1">직선 맞추기</button><button role="tab" id="t2">한 걸음</button><button role="tab" id="t3">학습률</button></nav><a href="https://www.youtube.com/watch?v=sDv4f4s2SB8">참고 영상</a><a href="https://github.com/acvbbnm/ai-study/tree/main/ai-basics">코드와 글</a></header>
+<main>
+<section id="s1"><div class="bx ye"><div class="hd"><b id="eq"></b><span>빈 곳을 누르면 점 추가, 끌면 이동, 점을 누르면 삭제</span></div><svg id="sc" aria-label="공부 시간과 점수"></svg></div>
+<div class="bx"><canvas id="mc"></canvas><svg id="mp" aria-label="기울기와 절편에 따른 오차 지도"></svg><div class="hd"><b id="ms">오차 지도</b><span id="mn">누르면 그곳에서 시작</span></div></div>
+<div class="bx" id="lo"><div class="hd"><b id="lt"></b><span id="ln"></span></div><svg id="ls"></svg></div>
+<div class="bar"><button class="go" id="go">시작</button><button id="st">한 걸음</button><button id="re">처음으로</button><label for="lr">학습률<input type="range" id="lr" min="0" max="100" value="45"><output id="lv"></output></label><button id="ex">예시 점</button></div></section>
+<section id="s2"><div class="bx ye"><div class="hd"><b id="e2"></b><span>기울기는 고정, 절편만 이동</span></div><svg id="s2a"></svg></div><div class="bx" style="background:#2c49b8"><div class="hd"><b id="v2"></b><span>공을 끌어 시작 위치 변경</span></div><svg id="s2b"></svg></div><div id="cal" aria-live="polite"></div>
+<div class="bar"><button class="go" id="st2">한 걸음</button><button id="re2">처음으로</button><label for="lr2">학습률<input type="range" id="lr2" min="2" max="110" value="20"><output id="lv2"></output></label></div></section>
+<section id="s3"><div class="bar"><button class="go" id="go3">다시 보기</button></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,X=[0,4.4],Y=[0,11];
+const EX=[[.5,2.1],[1,3.9],[1.5,3.6],[2.2,6.2],[2.8,6.1],[3.3,8.4],[3.9,8.8]];
+let D=EX.map(d=>[...d]);
+// 계산: 평균 제곱 오차와 기울기
+const loss=(w,b)=>D.reduce((s,[x,y])=>s+(w*x+b-y)**2,0)/D.length;
+const grad=(w,b)=>{let gw=0,gb=0;for(const [x,y] of D){const e=w*x+b-y;gw+=2*e*x;gb+=2*e}return [gw/D.length,gb/D.length]};
+const mean=f=>D.reduce((s,d)=>s+f(d),0)/D.length;
+const best=()=>{const mx=mean(d=>d[0]),my=mean(d=>d[1]),v=mean(d=>(d[0]-mx)**2),w=v<1e-6?0:mean(d=>(d[0]-mx)*(d[1]-my))/v;return [w,my-w*mx]};
+const limit=()=>{const a=mean(d=>d[0]**2),m=mean(d=>d[0]);return 2/(a+1+Math.sqrt((a-1)**2+4*m*m))}; // 이보다 크면 발산
+const fx=(v,n=2)=>(Math.abs(v)<5*10**-n-1e-12&&Math.round(v*10**n)===0?0:v).toFixed(n).replace('-','−'),line=(w,b)=>`y = ${fx(w)}x ${b<-.005?'−':'+'} ${fx(Math.abs(b))}`;
+const size=e=>{const r=e.parentNode.getBoundingClientRect();return [Math.max(10,r.width),Math.max(10,r.height)]};
+const W=[-2,6],B=[-5,11],BAND=['#1f1a5c','#2b2c86','#2c49b8','#2777cf','#1fa3c4','#3fc79f','#a7e07a','#fff3a1'],cuts=[40,22,12,6,3,1.2,.35]; // 가장 낮은 곳보다 높은 정도
+const band=d=>{let i=0;while(i<cuts.length&&d<cuts[i])i++;return BAND[i]};
+// 직선과 점
+function axes(w,h){const l=40,r=18,t=92,b=42,px=x=>l+(x-X[0])/(X[1]-X[0])*(w-l-r),py=y=>h-b-(y-Y[0])/(Y[1]-Y[0])*(h-t-b);return {px,py,ix:p=>X[0]+(p-l)/(w-l-r)*(X[1]-X[0]),iy:p=>Y[0]+(h-b-p)/(h-t-b)*(Y[1]-Y[0]),l,r,t,b}}
+function plot(sv,wt,bi,pts){const [w,h]=size(sv),a=axes(w,h);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);let o=`<path d="M${a.l} ${a.t}V${h-a.b}H${w-a.r}" fill="none" stroke="#1a1330" stroke-width="3"/>`;
+  o+=[1,2,3,4].map(x=>`<text x="${a.px(x)}" y="${h-a.b+19}" font-size="14" text-anchor="middle" fill="#1a1330">${x}</text>`).join('')+[5,10].map(y=>`<text x="${a.l-9}" y="${a.py(y)+5}" font-size="14" text-anchor="end" fill="#1a1330">${y}</text>`).join('')+`<text x="${w-a.r}" y="${h-6}" font-size="14" text-anchor="end" fill="#1a1330">공부 시간 (예시)</text><text x="${a.l+8}" y="${a.t+4}" font-size="14" fill="#1a1330">점수</text>`;
+  const id='c'+sv.id;o+=`<clipPath id="${id}"><path d="M${a.l} ${a.t-8}H${w}V${h-a.b}H${a.l}z"/></clipPath><g clip-path="url(#${id})">`;
+  const Q=v=>Math.max(-1e4,Math.min(1e4,v));
+  o+=D.map(([x,y])=>{const p=a.px(x),q=a.py(y),e=Q(a.py(wt*x+bi)),s=Math.abs(e-q);return `<rect x="${e>q?p:p-s}" y="${Math.min(e,q)}" width="${s}" height="${s}" fill="#d81e5b" fill-opacity=".26" stroke="#d81e5b" stroke-width="2"/>`}).join('');
+  o+=`<path d="M${a.px(0)} ${Q(a.py(bi))}L${a.px(X[1])} ${Q(a.py(wt*X[1]+bi))}" stroke="#1a1330" stroke-width="7" stroke-linecap="round"/></g><g ${pts?'id="pts"':''}>`+D.map(([x,y],i)=>`<g data-i="${i}" ${pts?`tabindex="0" role="button" aria-label="점 ${fx(x,1)}, ${fx(y,1)}"`:''} transform="translate(${a.px(x)},${a.py(y)})"><circle r="22" fill="transparent"/><circle r="9" fill="#fff" stroke="#1a1330" stroke-width="4"/></g>`).join('')+'</g>';
+  const f=document.activeElement?.closest?.('#pts g')?.dataset.i;sv.innerHTML=o;if(pts&&f)sv.querySelector(`#pts g[data-i="${f}"]`)?.focus();return a}
+// 오차 지도
+const mx=(w,h)=>({px:v=>(v-W[0])/(W[1]-W[0])*w,py:v=>h-(v-B[0])/(B[1]-B[0])*h,ix:p=>W[0]+p/w*(W[1]-W[0]),iy:p=>B[0]+(h-p)/h*(B[1]-B[0])});
+function heat(cv){const [w,h]=size(cv),k=Math.min(2,devicePixelRatio||1),c=cv.getContext('2d'),m=mx(w,h),lo=loss(...best());cv.width=w*k;cv.height=h*k;c.scale(k,k);
+  // 오차는 두 값의 이차식이라 줄마다 계산이 가볍다
+  const a=mean(d=>d[0]**2),s=mean(d=>d[0]),xy=mean(d=>d[0]*d[1]),y1=mean(d=>d[1]),y2=mean(d=>d[1]**2);
+  for(let j=0;j<h;j+=2){const b=m.iy(j+1);let prev=null,from=0;for(let i=0;i<=w;i+=2){const v=m.ix(i+1),f=i>=w?null:band(a*v*v+2*s*v*b+b*b-2*xy*v-2*y1*b+y2-lo);if(f!==prev){if(prev){c.fillStyle=prev;c.fillRect(from,j,i-from,2)}prev=f;from=i}}if(prev){c.fillStyle=prev;c.fillRect(from,j,w-from,2)}}}
+function road(sv,path,r=13,sw=4){const [w,h]=size(sv),m=mx(w,h),[bw,bb]=best(),q=([a,b])=>[Math.max(-3e3,Math.min(3e3,m.px(a))).toFixed(1),Math.max(-3e3,Math.min(3e3,m.py(b))).toFixed(1)],e=q(path.at(-1));sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const t=`translate(${m.px(bw)},${m.py(bb)})`;
+  sv.innerHTML=`<path d="M-9-9L9 9M9-9L-9 9" transform="${t}" stroke="#1a1330" stroke-width="5" stroke-linecap="round"/><path d="M${path.map(p=>q(p).join(' ')).join('L')}" fill="none" stroke="#fff" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>${path.slice(-60).map(p=>`<circle cx="${q(p)[0]}" cy="${q(p)[1]}" r="${sw}" fill="#fff"/>`).join('')}<circle cx="${e[0]}" cy="${e[1]}" r="${r}" fill="#d81e5b" stroke="#fff" stroke-width="4"/><text x="${w-14}" y="${h-12}" font-size="14" text-anchor="end" fill="#fff" stroke="#1a1330" stroke-width="4" paint-order="stroke">기울기 →</text><text x="14" y="${h-12}" font-size="14" fill="#fff" stroke="#1a1330" stroke-width="4" paint-order="stroke">↑ 절편</text>`}
+function curve(sv,L,left,n,top,pad=20){const [w,h]=size(sv),x=i=>left+i/Math.max(n,L.length-1)*(w-left-24),y=v=>h-14-Math.min(1.1,v/top)*(h-14-pad);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);const d=L.map((v,i)=>`${x(i).toFixed(1)} ${y(v).toFixed(1)}`),e=d.at(-1).split(' ');
+  sv.innerHTML=`<path d="M${left} ${h-14}L${d.join('L')}L${e[0]} ${h-14}z" fill="#d81e5b" fill-opacity=".45"/><path d="M${d.join('L')}" fill="none" stroke="#ff5b8d" stroke-width="4" stroke-linejoin="round"/><circle cx="${e[0]}" cy="${e[1]}" r="7" fill="#fff"/>`}
+// 장면 1
+const START=[0,0];let start=[...START],P,LS,state='',run=0,lr;const MAX=1000,rate=()=>.002*10**($('lr').value/100*2.2);
+function reset(){P=[[...start]];LS=[loss(...start)];state='';run=0;show()}
+function step(){if(state==='발산')return;const [w,b]=P.at(-1),[gw,gb]=grad(w,b),n=[w-lr*gw,b-lr*gb],l=loss(...n);P.push(n);LS.push(l);state=l>LS[0]*50+1e3?'발산':Math.max(Math.abs(lr*gw),Math.abs(lr*gb))<.001?'도착':P.length>MAX?'1,000걸음':'';if(state)run=0}
+function show(all){const [w,b]=P.at(-1),l=LS.at(-1),n=P.length-1;plot($('sc'),w,b,1);if(all)heat($('mc'));road($('mp'),P);curve($('ls'),LS,innerWidth<=800?150:230,40,LS[0]||1);$('eq').textContent=line(w,b);$('lt').textContent=`오차 ${l>9999?'9,999 넘음':fx(l)}`;$('ln').textContent=`${n.toLocaleString()}걸음`;
+  $('ms').textContent=state==='발산'?'오차가 계속 커짐':state==='도착'?'가장 낮은 곳에 도착':state?'1,000걸음에서 멈춤':'오차 지도';$('mn').textContent=state==='발산'?'학습률을 낮추고 다시 시작':state==='도착'?'한 걸음이 0.001보다 짧아져 멈춤':state?'학습률이 작아 아직 내려가는 중':'누르면 그곳에서 시작';$('lv').textContent=lr.toFixed(3);$('go').textContent=run?'멈추기':'시작'}
+$('go').onclick=()=>{if(state)reset();run=!run;show()};$('st').onclick=()=>{if(state)reset();run=0;step();show()};$('re').onclick=()=>{start=[...START];reset()};$('lr').oninput=()=>{lr=rate();if(state)reset();else show()};
+function data(){if(state||run||P.length>1)reset();else LS=[loss(...start)];show(1)}
+$('ex').onclick=()=>{D=EX.map(d=>[...d]);data()};
+let drag=null,pend=0;const redraw=()=>{if(!pend){pend=1;requestAnimationFrame(()=>{pend=0;data()})}},spot=e=>{const r=$('sc').getBoundingClientRect(),a=axes(r.width,r.height),c=(v,[p,q])=>Math.max(p,Math.min(q,v));return [c(a.ix(e.clientX-r.left),[0,4.3]),c(a.iy(e.clientY-r.top),[0,10.8])]};
+$('sc').onpointerdown=e=>{const g=e.target.closest('#pts g');$('sc').setPointerCapture(e.pointerId);if(g)drag={i:+g.dataset.i,x:e.clientX,y:e.clientY,m:0};else if(D.length<30){D.push(spot(e));drag={i:D.length-1,x:e.clientX,y:e.clientY,m:1};redraw()}};
+$('sc').onpointermove=e=>{if(!drag)return;if(!drag.m&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;drag.m=1;D[drag.i]=spot(e);redraw()};
+$('sc').onpointerup=()=>{if(drag&&!drag.m&&D.length>2){D.splice(drag.i,1);redraw()}drag=null};$('sc').onpointercancel=()=>drag=null;
+$('sc').onkeydown=e=>{const g=e.target.closest('#pts g');if(!g)return;const i=+g.dataset.i,k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.2],ArrowDown:[0,-.2]}[e.key];if(k){e.preventDefault();D[i]=[Math.max(0,Math.min(4.3,D[i][0]+k[0])),Math.max(0,Math.min(10.8,D[i][1]+k[1]))];redraw()}else if((e.key==='Delete'||e.key==='Backspace')&&D.length>2){e.preventDefault();D.splice(i,1);redraw()}};
+$('mp').onclick=e=>{const r=$('mp').getBoundingClientRect(),m=mx(r.width,r.height);start=[m.ix(e.clientX-r.left),m.iy(e.clientY-r.top)];reset();run=1;show()};
+// 장면 2: 절편만
+let b2=0,w2,was=null,an=0;const g2=b=>grad(w2,b)[1],r2=()=>$('lr2').value/100;
+function two(shown=b2){const sv=$('s2b'),[w,h]=size(sv),c=best()[1],lo=loss(w2,c),span=9,bx=b=>w/2+(b-c)/span*(w/2-20),ly=v=>h-46-(v-lo)/(span*span)*(h-130),by=b=>ly(loss(w2,b));plot($('s2a'),w2,shown);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  let d='';for(let i=-span-2;i<=span+2;i+=.25)d+=`${d?'L':'M'}${bx(c+i)} ${ly(lo+i*i)}`;const s=g2(shown),x=bx(shown),y=by(shown),k=by(shown+.5)-by(shown-.5),dx=bx(1)-bx(0),t=Math.min(110,w*.2)/Math.hypot(dx,k);
+  const nb=b2-r2()*g2(b2),far=Math.max(6,Math.min(w-6,bx(nb)));
+  sv.innerHTML=`<path d="${d}L${w} ${h}L0 ${h}z" fill="#1f1a5c"/><path d="${d}" fill="none" stroke="#fff" stroke-width="5"/><path d="M${bx(c)} ${h-46}v14" stroke="#fff3a1" stroke-width="5"/><text x="${bx(c)}" y="${h-10}" text-anchor="middle" font-size="15" fill="#fff3a1">오차가 가장 작은 절편 ${fx(c)}</text>`+(was!==null?`<circle cx="${bx(was)}" cy="${by(was)}" r="9" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/>`:'')+`<path d="M${x-dx*t} ${y-k*t}L${x+dx*t} ${y+k*t}" stroke="#ffcf33" stroke-width="6" stroke-linecap="round"/>`+(Math.abs(far-x)>16&&shown===b2?`<path d="M${x} ${y-32}H${far}" stroke="#ff5b8d" stroke-width="6"/><path d="M${far} ${y-32}l${far>x?-14:14}-9v18z" fill="#ff5b8d"/>`:'')+`<circle cx="${x}" cy="${y}" r="26" fill="transparent"/><circle cx="${x}" cy="${y}" r="15" fill="#d81e5b" stroke="#fff" stroke-width="4"/>`;
+  $('e2').textContent=line(w2,shown);$('v2').textContent=`오차 ${fx(loss(w2,shown))}`;$('lv2').textContent=r2().toFixed(2);const gg=g2(b2);$('cal').innerHTML=`<div>절편<b>${fx(b2)}</b></div><i>−</i><div>학습률<b>${r2().toFixed(2)}</b></div><i>×</i><div class="p">곡선의 기울기<b>${fx(gg)}</b></div><i>=</i><div class="r">다음 절편<b>${fx(nb)}</b></div>`}
+$('st2').onclick=()=>{cancelAnimationFrame(an);const a=b2,n=b2-r2()*g2(b2),c=best()[1];if(Math.abs(n-c)>9){$('v2').textContent='곡선 밖으로 나감. 학습률을 낮추기';return}was=a;b2=n;if(calm)return two();const t0=performance.now(),f=t=>{const u=Math.min(1,(t-t0)/450);two(u<1?a+(n-a)*u*u*(3-2*u):n);if(u<1)an=requestAnimationFrame(f)};an=requestAnimationFrame(f)};
+const init2=()=>{cancelAnimationFrame(an);w2=best()[0];b2=best()[1]-7;was=null;two()};$('re2').onclick=init2;$('lr2').oninput=()=>two();
+let dg=0;const mv=e=>{const r=$('s2b').getBoundingClientRect(),c=best()[1];cancelAnimationFrame(an);was=null;b2=c+Math.max(-8.8,Math.min(8.8,(e.clientX-r.left-r.width/2)/(r.width/2-20)*9));two()};$('s2b').onpointerdown=e=>{dg=1;$('s2b').setPointerCapture(e.pointerId);mv(e)};$('s2b').onpointermove=e=>dg&&mv(e);$('s2b').onpointerup=$('s2b').onpointercancel=()=>dg=0;
+// 장면 3: 같은 점, 같은 시작, 학습률만 다름
+const N3=60,R3=[['너무 작음',.03],['알맞음',.65],['너무 큼',1.03]];let T3=[],n3=0;
+const nar=innerWidth<=800,m3=i=>`<div class="bx"><canvas id="c3${i}"></canvas><svg id="m3${i}"></svg><div class="hd"><b id="h3${i}"></b><span id="k3${i}"></span></div></div>`,l3=i=>`<div class="bx ls"><div class="hd"><b id="o3${i}"></b></div><svg id="l3${i}"></svg></div>`;
+$('s3').insertAdjacentHTML('afterbegin',(nar?[0,1,2].map(i=>m3(i)+l3(i)):[...[0,1,2].map(m3),...[0,1,2].map(l3)]).join(''));
+function init3(){const L=limit();n3=calm?N3:0;T3=R3.map(([n,k])=>{const r=+(k*L).toPrecision(2),p=[[0,0]];for(let i=0;i<N3;i++){const [w,b]=p.at(-1),g=grad(w,b);p.push([w-r*g[0],b-r*g[1]])}return {n,r,p,l:p.map(q=>loss(...q))}});T3.forEach((t,i)=>{heat($('c3'+i));$('h3'+i).textContent=`${t.r}`;$('k3'+i).textContent=t.n});three()}
+function three(){T3.forEach((t,i)=>{road($('m3'+i),t.p.slice(0,n3+1),10,i===2?1.5:4);curve($('l3'+i),t.l.slice(0,n3+1),24,N3,t.l[0]*1.25,54);$('o3'+i).textContent=`${n3}걸음, 오차 ${t.l[n3]>9999?'9,999 넘음':fx(t.l[n3])}`})}
+$('go3').onclick=init3;
+// 움직임: 처음에는 천천히, 길어지면 여러 걸음씩
+let last=0;function tick(t){if(t-last>(calm?400:90)){last=t;if($('s1').classList.contains('on')&&run){const n=P.length<25?1:P.length<120?3:12;for(let i=0;i<n&&run;i++)step();show()}if($('s3').classList.contains('on')&&n3<N3&&T3.length){n3++;three()}}requestAnimationFrame(tick)}
+const H=['fit','step','rate'];function tab(n,push){[1,2,3].forEach(i=>{$('s'+i).classList.toggle('on',i===n);$('t'+i).setAttribute('aria-selected',i===n)});if(push)history.replaceState(null,'','#'+H[n-1]);if(n===1)show(1);if(n===2)init2();if(n===3)init3()}
+[1,2,3].forEach(i=>$('t'+i).onclick=()=>tab(i,1));const go=()=>tab(Math.max(0,H.indexOf(location.hash.slice(1)))+1);addEventListener('hashchange',go);
+lr=rate();P=[[...start]];LS=[loss(...start)];if(calm){for(let i=0;i<20;i++)step()}else run=1;go();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('s1').classList.contains('on'))show(1);else if($('s2').classList.contains('on'))two();else{T3.forEach((_,i)=>heat($('c3'+i)));three()}},120)});requestAnimationFrame(tick);
+window.__t={loss,best,limit,get D(){return D},get P(){return P},get LS(){return LS},get state(){return state},get lr(){return lr},get T3(){return T3}};
+}</script></body></html>

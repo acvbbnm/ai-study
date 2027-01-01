@@ -1,8 +1,22 @@
 # AI 공부 기록
 
-AI 개발 도구와 새 언어, 팀 협업 방식을 공부하고 실험한 기록이다. 그림을 누르면 움직여 볼 수 있는 화면이 열린다.
+AI의 기초와 개발 도구, 새 언어, 팀 협업 방식을 공부하고 실험한 기록이다. 그림을 누르면 움직여 볼 수 있는 화면이 열린다.
 
 [전체 화면 열기](https://acvbbnm.github.io/ai-study/)
+
+## AI 기초
+
+| [회귀와 경사 하강](https://acvbbnm.github.io/ai-study/ai-basics/gradient/) | [신경망과 역전파](https://acvbbnm.github.io/ai-study/ai-basics/neural/) |
+|---|---|
+| [![점에 직선을 맞추는 경사 하강](images/gradient.gif)](https://acvbbnm.github.io/ai-study/ai-basics/gradient/) | [![숫자를 읽는 신경망](images/neural.gif)](https://acvbbnm.github.io/ai-study/ai-basics/neural/) |
+
+AI가 데이터에서 배우는 과정을 계산이 보이는 화면으로 정리했다.
+
+- 점을 놓고 학습률을 바꾸며 직선이 맞아 가는 과정 확인
+- 숫자를 그리면 신호가 신경망의 층을 지나 답이 나오는 과정 확인
+- 시험 숫자 10,000장에서 정확도 96.84%
+
+[회귀와 경사 하강](ai-basics/README.md#회귀와-경사-하강) · [신경망과 역전파](ai-basics/README.md#신경망과-역전파) · [학습 코드](ai-basics/neural/train.py)
 
 ## AI 오케스트레이션
 

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신경망과 역전파</title>
+<meta name="claude:search" content="숫자를 손으로 그리면 신경망의 층을 신호가 지나가며 0부터 9까지 확률이 나오는 화면. 학습 단계를 옮기면 정확도와 가중치 무늬, 시험 숫자 40개의 답이 바뀐다. 역전파 한 번에 가중치가 어떻게 고쳐지는지도 계산해 보여 준다.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#1d0a2c;--f:#4a1466;--y:#ffd23f;--c:#45d0e6;--r:#ff5d47;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}html,body{height:100%}
+body{background:var(--k);color:#fff;font:500 16px/1.4 "IBM Plex Sans KR",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","WenQuanYi Zen Hei",sans-serif;word-break:keep-all;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header{display:flex;align-items:center;gap:0 22px;padding:4px 24px;flex-wrap:wrap}h1{font-size:21px;font-weight:700;margin-right:auto;line-height:52px}nav{display:flex}nav button{min-height:52px;padding:0 16px;border-bottom:3px solid transparent;color:#d6c4e2}nav [aria-selected=true]{color:#fff;border-color:var(--y);font-weight:700}header a{color:#d6c4e2;font-size:15px;line-height:44px}
+main{flex:1;min-height:0;display:flex}section{flex:1;display:none;min-height:0}section.on{display:grid}
+svg{display:block;width:100%;height:100%}text{font-family:inherit;font-weight:700}.bx{position:relative;overflow:hidden}.bx>svg{position:absolute;inset:0}
+.bar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:12px 24px 16px;grid-column:1/-1}.bar button{border:2px solid #fff8;border-radius:24px;min-height:44px;padding:0 18px;font-weight:700}.bar .go{background:var(--y);border-color:var(--y);color:#1b1503;min-width:96px}.bar p{font-size:15px;color:#d6c4e2}
+.hd{position:absolute;left:22px;top:14px;pointer-events:none;z-index:1;font-size:15px}.hd b{display:block;font-size:24px;line-height:1.2}
+.out{background:var(--r);color:var(--k);padding:16px 22px;display:grid;grid-template-rows:auto repeat(10,1fr);gap:3px}.out .big{font-size:92px;line-height:1;font-weight:700;display:flex;align-items:center;gap:14px}.out .big small{font-size:17px;line-height:1.3}.out .row{display:grid;grid-template-columns:20px 1fr 48px;gap:8px;align-items:center;font-weight:700;min-height:22px}.out .row i{display:block;height:68%;background:#0002}.out .row i u{display:block;height:100%;background:var(--k);width:0;transition:width .2s}.out .row.top i u{background:#fff}.out .row span:last-child{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}.out .row.ans span:first-child{background:var(--k);color:#fff;border-radius:4px;text-align:center}
+#s1{grid-template:minmax(360px,1fr) auto/minmax(260px,1fr) minmax(0,2fr) minmax(220px,.8fr)}
+#padw{background:#000;display:grid;place-items:center;padding:74px 20px 20px}#pad{width:100%;max-width:400px;aspect-ratio:1;touch-action:none;cursor:crosshair;border:2px dashed #ffffff70;border-radius:12px;display:block}
+#net1,#net3{background:var(--f)}
+#s2{grid-template:minmax(0,1fr) auto/1fr 1fr}#dg{background:#000;padding:70px 22px 18px;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-content:center}#dg div{position:relative;border-radius:6px;overflow:hidden;border:4px solid var(--r)}#dg div.ok{border-color:#26b36b}#dg canvas,#wt canvas{width:100%;display:block;image-rendering:pixelated}#dg b{position:absolute;right:0;bottom:0;background:var(--r);color:var(--k);min-width:22px;text-align:center;font-size:16px;line-height:22px}#dg .ok b{background:#26b36b}
+#wt{background:var(--f);padding:70px 22px 18px;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-content:center}
+#acc{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:8px 20px;align-items:center;padding:14px 24px 16px}#acc b{font-size:44px;line-height:1;color:var(--y);font-variant-numeric:tabular-nums;min-width:170px}#acc svg{height:96px;touch-action:none;cursor:pointer}#acc button{background:var(--y);color:#1b1503;border-radius:24px;min-height:44px;padding:0 20px;font-weight:700}
+#s3{grid-template:minmax(360px,1fr) auto/minmax(0,2.6fr) minmax(220px,.8fr)}#ph{min-height:24px;font-size:18px;font-weight:700}
+@media(max-width:800px){body{height:auto;min-height:100%}header{padding:0 14px}h1{line-height:44px;font-size:19px;flex:1 0 100%}nav button{padding:0 11px;min-height:44px}.bar{padding:12px 14px 16px}.hd{left:14px;top:10px}.hd b{font-size:20px}
+#s1{grid-template:auto auto 380px auto/1fr}#dg div{border-width:3px}#dg b{font-size:12px;line-height:15px;min-width:14px}#padw{padding:62px 14px 14px}#pad{max-width:280px}#s1 .bar{order:-1}.out{padding:14px;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(5,28px);grid-auto-flow:column;column-gap:16px}.out .big{grid-column:1/-1;font-size:64px;grid-row:1}
+#s2{grid-template:auto auto auto/1fr}#dg,#wt{padding:62px 12px 14px}#acc{order:-1;grid-template-columns:1fr auto;padding:12px 14px}#acc b{font-size:34px}#acc svg{grid-column:1/-1;grid-row:2}#s3{grid-template:380px auto auto/1fr}#ph{flex:1 0 100%}}
+@media(prefers-reduced-motion:reduce){.out .row i u{transition:none}}
+</style></head><body>
+<header><h1>신경망과 역전파</h1><nav role="tablist"><button role="tab" id="t1">숫자 읽기</button><button role="tab" id="t2">학습 과정</button><button role="tab" id="t3">역전파</button></nav><a href="https://www.youtube.com/watch?v=aircAruvnKk">참고 영상</a><a href="https://github.com/acvbbnm/ai-study/tree/main/ai-basics">코드와 글</a></header>
+<main>
+<section id="s1"><div class="bx" id="padw"><div class="hd"><b>숫자 그리기</b>칸 안에 크게 한 글자</div><canvas id="pad" width="400" height="400" aria-label="숫자를 그리는 칸"></canvas></div><div class="bx" id="net1"><div class="hd"><b id="nh">신호</b><span id="ns">동그라미를 누르면 가중치 무늬</span></div><svg id="v1"></svg></div><div class="out" id="o1"></div>
+<div class="bar"><button class="go" id="cl">지우기</button><button id="nx">시험 숫자 넣기</button><p id="p1"></p></div></section>
+<section id="s2"><div class="bx" id="dg"></div><div class="bx" id="wt"></div><div id="acc"><b id="av"></b><svg id="ac" role="slider" tabindex="0" aria-label="학습 단계"></svg><button id="pl">다시 학습</button></div></section>
+<section id="s3"><div class="bx" id="net3"><div class="hd"><b id="n3h"></b><span id="n3s"></span></div><svg id="v3"></svg></div><div class="out" id="o3"></div>
+<div class="bar"><button class="go" id="lr">한 번 학습</button><button id="rs">학습 전으로</button><button id="n3">다른 숫자</button><p id="ph" aria-live="polite"></p></div></section>
+</main>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,SZ=[784,32,16,10];
+const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),IMG=raw(DATA.img),LAB=DATA.lab,LAST=DATA.steps.length-1;
+// 가중치 풀기: W는 [앞 뉴런 × 뒤 뉴런], B는 편향
+const unpack=s=>{const q=new Int8Array(raw(s.q).buffer),W=[],B=[];let o=0;for(let k=0;k<3;k++){const n=SZ[k]*SZ[k+1];W.push(Float32Array.from(q.subarray(o,o+n),v=>v*s.s[k]));o+=n}for(let k=0;k<3;k++){B.push(Float32Array.from(q.subarray(o,o+SZ[k+1]),v=>v*s.s[k+3]));o+=SZ[k+1]}return {W,B}};
+const NET=DATA.steps.map(unpack),pic=i=>Float32Array.from(IMG.subarray(i*784,i*784+784),v=>v/255);
+function forward({W,B},x){const A=[x];for(let k=0;k<3;k++){const n=SZ[k],m=SZ[k+1],z=Float32Array.from(B[k]);for(let i=0;i<n;i++){const a=A[k][i];if(a)for(let j=0;j<m;j++)z[j]+=a*W[k][i*m+j]}if(k<2)A.push(z.map(v=>Math.max(0,v)));else{const t=Math.max(...z),e=z.map(v=>Math.exp(v-t)),s=e.reduce((a,b)=>a+b);A.push(e.map(v=>v/s))}}return A}
+// 역전파: 출력의 오차를 뒤에서 앞으로 나눈다
+function backward({W},A,y){let d=A[3].map((v,i)=>v-(i===y));const G=[],E=[];for(let k=2;k>=0;k--){const n=SZ[k],m=SZ[k+1],g=new Float32Array(n*m),e=new Float32Array(n);for(let i=0;i<n;i++)for(let j=0;j<m;j++){g[i*m+j]=A[k][i]*d[j];e[i]+=W[k][i*m+j]*d[j]}G[k]=g;E[k+1]=d;d=e.map((v,i)=>A[k][i]>0?v:0)}return {G,E}}
+const big=a=>a.indexOf(Math.max(...a)),max=a=>a.reduce((m,v)=>Math.max(m,Math.abs(v)),1e-9);
+const paint=(cv,f)=>{cv.width=cv.height=28;const c=cv.getContext('2d'),d=c.createImageData(28,28);for(let i=0;i<784;i++){const [r,g,b]=f(i);d.data.set([r,g,b,255],i*4)}c.putImageData(d,0,0)};
+const mix=(v,m)=>{const t=Math.min(1,Math.abs(v)/m)**.8,a=v>0?[255,210,63]:[69,208,230];return a.map((q,i)=>[29,10,44][i]+(q-[29,10,44][i])*t)};
+const pattern=(net,j)=>{const w=i=>net.W[0][i*32+j];let m=1e-9;for(let i=0;i<784;i++)m=Math.max(m,Math.abs(w(i)));return i=>mix(w(i),m*.7)};
+const url=f=>{const c=document.createElement('canvas');paint(c,f);return c.toDataURL()};
+// 결과 막대
+function outs(el,p,ans){const t=p?big(p):-1;if(!el.firstChild)el.innerHTML='<div class="big"></div>'+Array.from({length:10},(_,i)=>`<div class="row"><span>${i}</span><i><u></u></i><span></span></div>`).join('');el.firstChild.innerHTML=p?`${t}<small>${(p[t]*100).toFixed(1)}%${ans===undefined?'':`<br>정답 ${ans}`}</small>`:'?<small></small>';
+  [...el.querySelectorAll('.row')].forEach((r,i)=>{r.classList.toggle('top',i===t);r.classList.toggle('ans',i===ans);r.querySelector('u').style.width=p?p[i]*100+'%':0;r.lastChild.textContent=p?`${(p[i]*100).toFixed(p[i]>.9995?0:1)}%`:''})}
+// 신경망 그림
+function net(id,N,x,A,o={}){const sv=$(id),r=sv.parentNode.getBoundingClientRect(),w=r.width,h=r.height,nr=w<520,t=70,bt=34,H=h-t-bt,im=nr?78:Math.min(170,w*.2),x0=nr?10:24,X=[x0+im,nr?w*.42:w*.47,nr?w*.69:w*.73,w-(nr?26:44)],hh=Math.min(H/16,38);
+  const P=[null,Array.from({length:32},(_,i)=>[X[1]+(i%2?hh*.55:-hh*.55),t+H/2+((i>>1)-7.5)*hh]),Array.from({length:16},(_,i)=>[X[2],t+H/2+(i-7.5)*hh]),Array.from({length:10},(_,i)=>[X[3],t+H/2+(i-4.5)*Math.min(H/10,54)])];
+  const iy=t+H/2,M=A?[0,max(A[1]),max(A[2]),1]:[1,1,1,1],E=[];
+  if(A){const V=o.G?(k,i,j)=>o.G[k][i*SZ[k+1]+j]:(k,i,j)=>A[k][i]*N.W[k][i*SZ[k+1]+j];
+    for(let j=0;j<32;j++){const s=o.G?max(Float32Array.from({length:784},(_,i)=>V(0,i,j))):A[1][j];if(s>0)E.push({k:0,a:[X[0],iy+(j>>1)*im/20-im*.38],b:P[1][j],v:o.G?o.E[1][j]:s})}
+    for(const k of [1,2]){const c=[];for(let i=0;i<SZ[k];i++)for(let j=0;j<SZ[k+1];j++){const v=V(k,i,j);if(v)c.push({k,a:P[k][i],b:P[k+1][j],v})}c.sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));E.push(...c.slice(0,k===1?70:44))}}
+  const mk=[0,1,2].map(k=>Math.max(1e-9,...E.filter(e=>e.k===k).map(e=>Math.abs(e.v)))),R=hh*.4;sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  let s=E.map(e=>{const q=Math.abs(e.v)/mk[e.k];return `<path d="M${e.a}L${e.b}" stroke="${e.v>0?'#ffd23f':'#45d0e6'}" stroke-width="${(.6+q*3.2).toFixed(2)}" opacity="${(.15+q*.75).toFixed(2)}"/>`}).join('');
+  s+=`<image href="${url(i=>{const v=x?x[i]*255:0;return [v,v,v]})}" x="${x0}" y="${iy-im/2}" width="${im}" height="${im}" style="image-rendering:pixelated"/><rect x="${x0}" y="${iy-im/2}" width="${im}" height="${im}" fill="none" stroke="#fff" stroke-width="3"/>`;
+  for(const k of [1,2])s+=P[k].map(([a,b],i)=>{const q=A?A[k][i]/M[k]:0;return `<g ${k===1?`data-n="${i}" role="button" tabindex="0" aria-label="첫째 층 ${i+1}번 가중치" style="cursor:pointer"`:''}><circle cx="${a}" cy="${b}" r="${R}" fill="${q>0?`color-mix(in srgb,#ffd23f ${Math.round(12+q*88)}%,#1d0a2c)`:'#1d0a2c'}" stroke="#fff" stroke-width="2"/></g>`}).join('');
+  s+=P[3].map(([a,b],i)=>{const q=A?A[3][i]:0,z=Math.min(nr?13:20,H/24);return `<circle cx="${a}" cy="${b}" r="${z}" fill="${A&&i===big(A[3])?'#ff5d47':'#1d0a2c'}" stroke="${o.y===i?'#ffd23f':'#fff'}" stroke-width="${o.y===i?5:2}"/><text x="${a}" y="${b+z*.36}" font-size="${z}" text-anchor="middle" fill="#fff" fill-opacity="${.55+q*.45}">${i}</text>`}).join('');
+  s+=[[x0+im/2,'픽셀 784'],[X[1],'32'],[X[2],'16'],[X[3],'10']].map(([a,b])=>`<text x="${a}" y="${h-11}" font-size="14" text-anchor="middle" fill="#fff">${b}</text>`).join('')+'<g class="pu"></g>';sv.innerHTML=s;return {E,mk}}
+const jobs={};function pulse(id,{E,mk},back,done){const g=$(id).querySelector('.pu'),S=420;cancelAnimationFrame(jobs[id]);if(calm||!E.length)return done&&done();const L=E.filter(e=>Math.abs(e.v)/mk[e.k]>.18);g.innerHTML=L.map(e=>`<circle r="4.5" fill="${back?'#ff5d47':e.v>0?'#fff3a1':'#b9f3fc'}" opacity="0"/>`).join('');const C=[...g.children],t0=performance.now(),f=t=>{const u=(t-t0)/S;L.forEach((e,i)=>{const q=u-(back?2-e.k:e.k),c=C[i];if(q<0||q>1)return c.setAttribute('opacity',0);const z=back?1-q:q;c.setAttribute('opacity',1);c.setAttribute('cx',e.a[0]+(e.b[0]-e.a[0])*z);c.setAttribute('cy',e.a[1]+(e.b[1]-e.a[1])*z)});if(u<3&&g.isConnected)jobs[id]=requestAnimationFrame(f);else if(g.isConnected){g.innerHTML='';done&&done()}};jobs[id]=requestAnimationFrame(f)}
+// 장면 1: 그림을 시험 숫자와 같은 크기와 위치로 맞춘다
+const pad=$('pad'),pc=pad.getContext('2d',{willReadFrequently:true});let X1=null,ti=-1,down=0,lp=null,wn=null;
+function wipe(){pc.fillStyle='#000';pc.fillRect(0,0,400,400)}
+function read(){const d=pc.getImageData(0,0,400,400).data;let a=400,b=400,c=-1,e=-1;for(let y=0;y<400;y++)for(let x=0;x<400;x++)if(d[(y*400+x)*4]>40){a=Math.min(a,x);c=Math.max(c,x);b=Math.min(b,y);e=Math.max(e,y)}if(c<0)return null;
+  const w=c-a+1,h=e-b+1,s=20/Math.max(w,h);let cv=document.createElement('canvas'),q=cv.getContext('2d');cv.width=cv.height=112;q.fillRect(0,0,112,112);q.imageSmoothingQuality='high';q.drawImage(pad,a,b,w,h,56-w*s*2,56-h*s*2,w*s*4,h*s*4);
+  const g=q.getImageData(0,0,112,112).data,o=new Float32Array(784);for(let y=0;y<112;y++)for(let x=0;x<112;x++)o[(y>>2)*28+(x>>2)]+=g[(y*112+x)*4]/4080;
+  let m=0,mx=0,my=0;o.forEach((v,i)=>{m+=v;mx+=v*(i%28);my+=v*(i/28|0)});const dx=Math.round(13.5-mx/m),dy=Math.round(13.5-my/m),r=new Float32Array(784);o.forEach((v,i)=>{const x=i%28+dx,y=(i/28|0)+dy;if(v&&x>=0&&x<28&&y>=0&&y<28)r[y*28+x]=Math.min(1,v)});return r}
+function one(go){const A=X1&&forward(NET[LAST],X1),n=net('v1',NET[LAST],X1,A);outs($('o1'),A&&A[3],ti<0?undefined:LAB[ti]);if(go&&A)pulse('v1',n);if(wn!==null)weight(wn)}
+const xy=e=>{const r=pad.getBoundingClientRect();return [(e.clientX-r.left)/r.width*400,(e.clientY-r.top)/r.height*400]};let rq=0;
+const ink=(a,b)=>{pc.strokeStyle='#fff';pc.lineWidth=30;pc.lineCap=pc.lineJoin='round';pc.beginPath();pc.moveTo(...a);pc.lineTo(...b);pc.stroke()};
+pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);if(ti>=0){wipe();ti=-1}down=1;lp=xy(e);ink(lp,lp);live()};pad.onpointermove=e=>{if(!down)return;const p=xy(e);ink(lp,p);lp=p;live()};pad.onpointerup=pad.onpointercancel=()=>{if(!down)return;down=0;X1=read();one(1)};
+function live(){if(!rq){rq=1;requestAnimationFrame(()=>{rq=0;X1=read();one()})}}
+function put(i){ti=i;X1=pic(i);const c=document.createElement('canvas');paint(c,k=>{const v=X1[k]*255;return [v,v,v]});wipe();pc.imageSmoothingEnabled=true;pc.drawImage(c,0,0,400,400);one(1)}
+$('cl').onclick=()=>{wipe();X1=null;ti=-1;one()};$('nx').onclick=()=>put((ti+1)%40);$('p1').textContent=`시험 숫자 10,000장에서 정확도 ${DATA.steps[LAST].acc}%`;
+function weight(j){wn=j;const sv=$('v1');sv.querySelector('.wp')?.remove();const c=sv.querySelector(`[data-n="${j}"] circle`),w=sv.viewBox.baseVal.width,z=Math.min(150,w*.36),x=Math.min(w-z-10,+c.getAttribute('cx')+16),y=Math.max(66,Math.min(sv.viewBox.baseVal.height-z-34,+c.getAttribute('cy')-z/2));sv.insertAdjacentHTML('beforeend',`<g class="wp" pointer-events="none"><rect x="${x-5}" y="${y-5}" width="${z+10}" height="${z+10}" rx="8" fill="#fff"/><image href="${url(pattern(NET[LAST],j))}" x="${x}" y="${y}" width="${z}" height="${z}" style="image-rendering:pixelated"/></g>`);$('ns').textContent='노랑은 더하는 자리, 하늘은 빼는 자리'}
+const off=()=>{wn=null;$('v1').querySelector('.wp')?.remove();$('ns').textContent='동그라미를 누르면 가중치 무늬'};$('v1').onclick=e=>{const g=e.target.closest('[data-n]');g&&+g.dataset.n!==wn?weight(+g.dataset.n):off()};$('v1').onkeydown=e=>{const g=e.target.closest('[data-n]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();weight(+g.dataset.n)}};
+// 장면 2
+let si=LAST,tm=0;const PICS=Array.from({length:40},(_,i)=>pic(i));
+$('dg').innerHTML='<div class="hd" style="position:absolute;border:0;border-radius:0;overflow:visible"><b style="position:static;background:none;color:#fff;text-align:left;font-size:24px" id="dh"></b></div>'+PICS.map((_,i)=>`<div class="q" id="q${i}"><canvas></canvas><b></b></div>`).join('');PICS.forEach((p,i)=>paint($('q'+i).firstChild,k=>{const v=p[k]*255;return [v,v,v]}));
+$('wt').innerHTML='<div class="hd"><b>첫째 층 가중치</b>노랑은 더하는 자리, 하늘은 빼는 자리</div>'+'<canvas></canvas>'.repeat(32);
+function two(){const s=DATA.steps[si],n=NET[si];let ok=0;PICS.forEach((p,i)=>{const a=big(forward(n,p)[3]),e=$('q'+i),g=a===LAB[i];ok+=g;e.classList.toggle('ok',g);e.lastChild.textContent=a});$('dh').textContent=`시험 숫자 40장 중 ${ok}장 정답`;[...$('wt').querySelectorAll('canvas')].forEach((c,j)=>paint(c,pattern(n,j)));$('av').textContent=s.acc.toFixed(1)+'%';
+  const sv=$('ac'),w=sv.getBoundingClientRect().width||600,h=96,x=i=>18+i/LAST*(w-36),y=v=>h-24-v/100*(h-36);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);const d=DATA.steps.map((q,i)=>`${x(i)} ${y(q.acc)}`),nar=w<520;
+  sv.innerHTML=`<path d="M${d.join('L')}" fill="none" stroke="#fff6" stroke-width="4"/><path d="M${d.slice(0,si+1).join('L')}" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linejoin="round"/>`+DATA.steps.map((q,i)=>`<circle cx="${x(i)}" cy="${y(q.acc)}" r="${i===si?10:5}" fill="${i<=si?'#ffd23f':'#fff'}"/>`+((nar?i%4===0:i!==LAST-1)||i===LAST?`<text x="${x(i)}" y="${h-3}" font-size="13" text-anchor="${i===LAST?'end':i?'middle':'start'}" fill="#fff">${q.step.toLocaleString()}${i===LAST?'번':''}</text>`:'')).join('');sv.setAttribute('aria-valuemin',0);sv.setAttribute('aria-valuemax',LAST);sv.setAttribute('aria-valuenow',si);sv.setAttribute('aria-valuetext',`${s.step}번 학습, 정확도 ${s.acc}%`)}
+const play=()=>{clearInterval(tm);si=0;two();tm=setInterval(()=>{if(si>=LAST||!$('s2').classList.contains('on'))return clearInterval(tm);si++;two()},calm?1200:750)};$('pl').onclick=play;
+const pick=e=>{const r=$('ac').getBoundingClientRect();clearInterval(tm);const n=Math.max(0,Math.min(LAST,Math.round((e.clientX-r.left-18)/(r.width-36)*LAST)));if(n!==si){si=n;two()}};$('ac').onpointerdown=e=>{$('ac').setPointerCapture(e.pointerId);pick(e)};$('ac').onpointermove=e=>e.buttons&&pick(e);$('ac').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();clearInterval(tm);si=Math.max(0,Math.min(LAST,si+d));two()}};
+// 장면 3: 숫자 한 장으로 가중치를 실제로 고친다
+let N3,k3=0,ct=0,busy=0;const LR=.1,copy=n=>({W:n.W.map(a=>a.slice()),B:n.B.map(a=>a.slice())});
+function three(msg,go){const A=forward(N3,PICS[k3]),n=net('v3',N3,PICS[k3],A,{y:LAB[k3]});outs($('o3'),A[3],LAB[k3]);$('n3h').textContent=`정답 ${LAB[k3]}의 확률 ${(A[3][LAB[k3]]*100).toFixed(1)}%`;$('n3s').textContent=`이 숫자로 ${ct}번 학습`;$('ph').textContent=msg;if(go)pulse('v3',n);return A}
+function fresh(){busy=0;cancelAnimationFrame(jobs.v3);N3=copy(NET[0]);ct=0;three('학습 전이라 답이 맞지 않음',1)}
+$('lr').onclick=()=>{if(busy)return;busy=1;const y=LAB[k3],A=forward(N3,PICS[k3]),{G,E}=backward(N3,A,y),p=A[3][y],me=N3,n=net('v3',N3,PICS[k3],A,{y,G,E});$('ph').textContent='오차를 출력에서 입력 쪽으로 전달';
+  pulse('v3',n,1,()=>{if(me!==N3)return;for(let k=0;k<3;k++){for(let i=0;i<G[k].length;i++)N3.W[k][i]-=LR*G[k][i];for(let j=0;j<SZ[k+1];j++)N3.B[k][j]-=LR*E[k+1][j]}ct++;const a=forward(N3,PICS[k3])[3][y];three(`가중치를 고친 뒤 정답 확률 ${(p*100).toFixed(1)}% → ${(a*100).toFixed(1)}%`,1);busy=0})};
+$('rs').onclick=fresh;$('n3').onclick=()=>{k3=(k3+1)%40;fresh()};
+const H=['read','train','backprop'];function tab(n,push){[1,2,3].forEach(i=>{$('s'+i).classList.toggle('on',i===n);$('t'+i).setAttribute('aria-selected',i===n)});if(push)history.replaceState(null,'','#'+H[n-1]);clearInterval(tm);if(n===1)one(1);if(n===2)calm?two():play();if(n===3)N3?three($('ph').textContent,1):fresh()}
+[1,2,3].forEach(i=>$('t'+i).onclick=()=>tab(i,1));const go=()=>tab(Math.max(0,H.indexOf(location.hash.slice(1)))+1);addEventListener('hashchange',go);wipe();put(0);go();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('s1').classList.contains('on'))one();else if($('s2').classList.contains('on'))two();else if(!busy)three($('ph').textContent)},120)});
+window.__t={forward,backward,NET,PICS,LAB,get p3(){return forward(N3,PICS[k3])[3][LAB[k3]]},get X1(){return X1}};
+}</script></body></html>
