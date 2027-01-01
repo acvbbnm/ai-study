@@ -7,6 +7,8 @@
 | [![점에 직선을 맞추는 경사 하강](../images/gradient.gif)](https://acvbbnm.github.io/ai-study/ai-basics/gradient/) | [![숫자를 읽는 신경망](../images/neural.gif)](https://acvbbnm.github.io/ai-study/ai-basics/neural/) |
 | [K-means와 PCA](https://acvbbnm.github.io/ai-study/ai-basics/clusters/) | [트랜스포머와 LLM](https://acvbbnm.github.io/ai-study/ai-basics/transformer/) |
 | [![점이 묶음으로 나뉘는 K-means](../images/clusters.gif)](https://acvbbnm.github.io/ai-study/ai-basics/clusters/) | [![다음 단어를 고르며 글을 쓰는 트랜스포머](../images/transformer.gif)](https://acvbbnm.github.io/ai-study/ai-basics/transformer/) |
+| [GAN과 확산 모델](https://acvbbnm.github.io/ai-study/ai-basics/generative/) | |
+| [![노이즈에서 손글씨 숫자가 나오는 확산 모델](../images/generative.gif)](https://acvbbnm.github.io/ai-study/ai-basics/generative/) | |
 
 ## 회귀와 경사 하강
 
@@ -151,6 +153,44 @@ print(weight.round(2))
 
 이야기는 [stories.py](transformer/stories.py), 토큰은 [bpe.py](transformer/bpe.py), 학습은 [train.py](transformer/train.py), 가중치 변환은 [pack.py](transformer/pack.py)에 있다.
 
+## GAN과 확산 모델
+
+GAN은 신경망 두 개를 함께 학습시킨다. 생성 신경망은 무작위 수로 가짜를 만들고, 구분 신경망은 진짜일 확률을 낸다. 생성 신경망은 구분 신경망의 기울기를 받아 가짜를 고친다.
+
+두 신경망의 학습 횟수가 한쪽으로 기울면 생성 신경망이 한 가지만 만들 수 있다. 여덟 자리에 모인 점을 흉내 내게 하고 2,000번 학습시킨 결과다.
+
+| 구분 : 생성 | 첫 번째 | 두 번째 | 세 번째 |
+|---|---|---|---|
+| 1 : 1 | 8곳 | 8곳 | 8곳 |
+| 1 : 5 | 8곳 | 1곳 | 1곳 |
+| 5 : 1 | 6곳 | 8곳 | 4곳 |
+
+확산 모델은 그림에 노이즈를 섞고, 섞인 노이즈를 걷어 내는 법을 배운다. 만들 때는 노이즈에서 시작해 조금씩 여러 번 걷어 낸다.
+
+```python
+def step(x, t, u, digit, strength):                 # 시각 t에서 더 이른 시각 u로
+    a, s = cos(t * pi / 2), sin(t * pi / 2)         # 원본과 노이즈의 비율
+    plain, guided = net(x, t, None), net(x, t, digit)
+    v = plain + strength * (guided - plain)         # 숫자 지시를 키움
+    image = clip(a * x - s * v, -1, 1)              # 예상한 결과
+    noise = (x - a * image) / s
+    return cos(u * pi / 2) * image + sin(u * pi / 2) * noise
+```
+
+MNIST 학습 숫자로 5,500번 학습했다. 설정마다 숫자 300장을 만들고, 위의 신경망이 지시한 숫자로 읽는지 확인했다. 다양함은 같은 숫자끼리 픽셀 값이 퍼진 정도이고, 실제 시험 숫자는 0.156이다.
+
+| 지시의 세기 | 나눠 걷는 횟수 | 맞게 읽힌 비율 | 다양함 |
+|---|---|---|---|
+| 1 | 16 | 91.7% | 0.135 |
+| 3 | 16 | 100% | 0.115 |
+| 9 | 16 | 100% | 0.118 |
+| 3 | 4 | 100% | 0.086 |
+| 3 | 1 | 100% | 0.016 |
+
+한 번에 걷으면 그 숫자의 평균에 가까운 흐린 그림이 나와 300장이 거의 같아진다.
+
+코드는 [train.py](generative/train.py), 가중치 변환은 [pack.py](generative/pack.py)에 있다.
+
 ## 참고 자료
 
 - [StatQuest, Gradient Descent, Step-by-Step](https://www.youtube.com/watch?v=sDv4f4s2SB8)
@@ -159,5 +199,8 @@ print(weight.round(2))
 - [StatQuest, Principal Component Analysis (PCA), Step-by-Step](https://www.youtube.com/watch?v=FgakZw6K1QQ)
 - [3Blue1Brown, Transformers, the tech behind LLMs](https://www.youtube.com/watch?v=wjZofJX0v4M)
 - [3Blue1Brown, Attention in transformers, step-by-step](https://www.youtube.com/watch?v=eMlx5fFNoYc)
+- [Computerphile, Generative Adversarial Networks (GANs)](https://www.youtube.com/watch?v=Sw9r8CL98N0)
+- [Computerphile, How AI Image Generators Work](https://www.youtube.com/watch?v=1CIpzeNxIhU)
+- [Welch Labs, But how do AI images and videos actually work?](https://www.youtube.com/watch?v=iv-5mZ_9CPY)
 - [구글 머신러닝 단기집중과정, 선형 회귀: 하이퍼파라미터](https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters?hl=ko)
 - [MNIST 손글씨 숫자](https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz)
