@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDA 데이터베이스
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+
+# 로그/임시
+*.log
+*.tmp
+
+# 예외: 문서의 증적으로 쓰는 실행 로그는 보관
+!AI오케스트레이션/assets/evidence/**/run.log
