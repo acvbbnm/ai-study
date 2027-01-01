@@ -1,0 +1,13 @@
+namespace grammar.option
+
+// 값 | Option | 값이 없을 수 있는 타입
+fn find(names: Vec<str>, who: str) -> Option<u64> {
+    for i in 0..names.len() {
+        if names[i] == who { return .Some(i) }
+    }
+    .None
+}
+test "값" {
+    assert find(["kim", "lee"], "lee") == .Some(1)
+    assert find(["kim", "lee"], "park") == .None
+}

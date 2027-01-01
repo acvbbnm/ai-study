@@ -1,0 +1,9 @@
+namespace grammar.comprehension
+
+// 함수 | 목록 내포 | 목록에서 새 목록을 만듦
+fn doubled(v: Vec<u64>) -> Vec<u64> { [e * 2 for e in v] }
+fn big(v: Vec<u64>) -> Vec<u64> { [e for e in v if e > 3] }
+test "값" {
+    assert doubled([1, 2, 3]) == [2, 4, 6]
+    assert big([1, 4, 9]) == [4, 9]
+}

@@ -1,0 +1,9 @@
+namespace grammar.method
+
+// 타입 | 메서드 | 타입 이름을 앞에 붙인 함수. 점으로 호출
+struct Line { price: u64, qty: u64 = 1 }
+
+fn Line.total(l: Line) -> u64 { l.price * l.qty }
+test "값" {
+    assert Line { price: 300, qty: 2 }.total() == 600
+}

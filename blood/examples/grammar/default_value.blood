@@ -1,0 +1,8 @@
+namespace grammar.default_value
+
+// 오류 | ?? | 오류나 None이면 기본값을 사용
+fn port(text: str) -> u64 { std.num.parse_u64(text) ?? 8080 }
+test "값" {
+    assert port("443") == 443
+    assert port("abc") == 8080
+}

@@ -1,0 +1,11 @@
+namespace grammar.visibility
+
+// 구성 | pub과 priv | 다른 파일에 공개할 것과 숨길 것
+pub struct Account { pub user: str, priv tries: u64 }
+
+pub fn Account.new(user: str) -> Account { Account { user: user.clone(), tries: 0 } }
+pub fn Account.tries_left(a: Account) -> u64 { limit() - a.tries }
+priv fn limit() -> u64 { 5 }
+test "값" {
+    assert Account.new("kim").tries_left() == 5
+}

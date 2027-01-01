@@ -1,0 +1,10 @@
+namespace grammar.question
+
+// 오류 | ? | 오류가 나면 호출한 쪽으로 넘김
+fn total(a: str, b: str) -> u64 fails { std.Malformed, std.Overflow } {
+    std.num.parse_u64(a)? + std.num.parse_u64(b)?
+}
+test "값" {
+    assert total("3", "4")? == 7
+    assert (total("3", "x") ?? 0) == 0
+}

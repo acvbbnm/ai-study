@@ -1,0 +1,14 @@
+namespace grammar.json_derive
+
+// 구성 | JSON | 타입에서 읽는 코드를 생성
+@derive(std.Json)
+struct Attempt { user: str, count: u64 }
+
+fn read(text: str) -> str {
+    let a = std.json.decode<Attempt>(text) catch { std.json.Bad { .. } => return "거절" }
+    "${a.user} ${a.count}"
+}
+test "값" {
+    assert read("{\"user\":\"kim\",\"count\":3}") == "kim 3"
+    assert read("{\"user\":\"kim\",\"count\":null}") == "거절"
+}

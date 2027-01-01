@@ -4,6 +4,12 @@
 
 AI가 짠 코드의 오류를 실행 전에 잡도록 만든 프로그래밍 언어. OpenCode를 만든 Anomaly가 2026년 12월에 공개했다. 0.0.30에서 예제를 돌리고, 침해사고 분석 도구 [CaseStrata](https://github.com/acvbbnm/casestrata-ai-dfir)의 세 부분을 옮겼다.
 
+## 화면으로 보기
+
+| [검사 흐름](https://acvbbnm.github.io/ai-study/blood/) | [문법 지도](https://acvbbnm.github.io/ai-study/blood/grammar.html) |
+|---|---|
+| [![Blood 검사 흐름](images/flow.png)](https://acvbbnm.github.io/ai-study/blood/) | [![Blood 문법 지도](images/grammar-map.png)](https://acvbbnm.github.io/ai-study/blood/grammar.html) |
+
 ## CaseStrata 적용 결과
 
 ![항목 목록이 null일 때 파이썬 원본은 0개, Blood로 옮긴 코드는 7개로 답한다](images/null-count.png)
@@ -33,9 +39,10 @@ AI가 짠 코드의 오류를 실행 전에 잡도록 만든 프로그래밍 언
 
 ## 문서
 
-- [문법](docs/문법.md): 설치, 명령어, 기본 문법, 오류 처리
+- [문법](docs/문법.md): 설치, 명령어, 기본 문법, 오류 처리, 44개 항목 목록
 - [파이썬 비교](docs/파이썬_비교.md): 같은 코드를 두 언어로 작성해 비교
 - [CaseStrata 적용](docs/CaseStrata_적용.md): 전후 코드, 측정 결과, 막힌 점
+- [문법 예제](examples/grammar/), [문법 오류 예제](examples/grammar_errors/)
 - [기본 예제 8개](examples/study/), [컴파일 오류 예제 9개](examples/broken/mistakes.blood), [실행 결과](examples/output.txt)
 
 ## 제약

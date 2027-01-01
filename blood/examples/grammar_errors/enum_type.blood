@@ -1,0 +1,10 @@
+namespace errors.enum_type
+
+enum Outcome { Ok, WrongPassword, Locked }
+
+fn say(o: Outcome) -> str {
+    match o {
+        .Ok => "성공"
+        .WrongPassword => "비밀번호 틀림"
+    }
+}

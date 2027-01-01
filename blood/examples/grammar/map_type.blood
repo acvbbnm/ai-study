@@ -1,0 +1,15 @@
+namespace grammar.map_type
+
+// 묶음 | Map | 이름으로 값을 찾는 표
+fn tally(users: Vec<str>) -> Map<str, u64> {
+    let m: Map<str, u64> = Map.new()
+    for u in users {
+        let n = m.get(u) ?? 0
+        m.insert(u.clone(), n + 1)
+    }
+    m
+}
+test "값" {
+    assert (tally(["kim", "lee", "kim"]).get("kim") ?? 0) == 2
+    assert tally(["kim", "lee", "kim"]).len() == 2
+}

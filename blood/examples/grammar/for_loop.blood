@@ -1,0 +1,13 @@
+namespace grammar.for_loop
+
+// 제어 | for | 목록이나 범위를 차례로 처리
+fn failures(log: Vec<str>) -> u64 {
+    let n: u64 = 0
+    for line in log {
+        if line == "fail" { n += 1 }
+    }
+    n
+}
+test "값" {
+    assert failures(["ok", "fail", "fail"]) == 2
+}

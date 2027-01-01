@@ -1,0 +1,13 @@
+namespace grammar.fail_decl
+
+// 오류 | fails와 fail | 일어날 수 있는 오류를 선언하고 발생시킴
+struct TooLong { limit: u64 }
+
+fn minutes(n: u64) -> u64 fails { TooLong } {
+    if n > 1440 { fail TooLong { limit: 1440 } }
+    n
+}
+test "값" {
+    assert minutes(90)? == 90
+    assert (minutes(2000) catch { TooLong { limit } => limit }) == 1440
+}

@@ -1,0 +1,8 @@
+namespace errors.linear_type
+
+linear struct Lock { id: u64 }
+
+fn leak() -> u64 {
+    let l = Lock { id: 7 }
+    l.id
+}

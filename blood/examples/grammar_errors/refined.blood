@@ -1,0 +1,5 @@
+namespace errors.refined
+
+type Hour = u8 where self <= 23
+
+fn closing() -> Hour { 25 }

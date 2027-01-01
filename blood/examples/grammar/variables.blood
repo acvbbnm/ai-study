@@ -1,0 +1,15 @@
+namespace grammar.variables
+
+// 값 | 변수와 숫자 | let은 바꿀 수 있는 변수. 타입이 다른 숫자는 직접 변환
+fn average(sum: u64, count: u64) -> f64 {
+    sum.to_f64() / count.to_f64()
+}
+fn count_up() -> u64 {
+    let n: u64 = 10
+    n += 5
+    n
+}
+test "값" {
+    assert count_up() == 15
+    assert average(7, 2) == 3.5
+}

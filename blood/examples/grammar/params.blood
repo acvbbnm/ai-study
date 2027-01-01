@@ -1,0 +1,17 @@
+namespace grammar.params
+
+// 함수 | 함수 인자 | 기본은 읽기, mut은 수정, move는 넘겨주기
+fn count(files: Vec<str>) -> u64 { files.len() }
+fn add(mut files: Vec<str>) { files.push("b.img") }
+fn seal(move files: Vec<str>) -> str { std.text.join(files, "+") }
+
+fn run() -> (u64, str) {
+    let files: Vec<str> = ["a.img"]
+    add(mut files)
+    let n = count(files)
+    (n, seal(move files))
+}
+test "값" {
+    assert run().0 == 2
+    assert run().1 == "a.img+b.img"
+}

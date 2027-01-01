@@ -1,0 +1,16 @@
+namespace grammar.defer_call
+
+// 소유권 | defer | 함수가 끝날 때 거꾸로 실행
+fn work(mut log: Vec<str>) {
+    defer log.push("닫기")
+    log.push("열기")
+    log.push("쓰기")
+}
+fn run() -> str {
+    let log: Vec<str> = []
+    work(mut log)
+    std.text.join(log, " → ")
+}
+test "값" {
+    assert run() == "열기 → 쓰기 → 닫기"
+}

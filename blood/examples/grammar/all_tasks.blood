@@ -1,0 +1,12 @@
+namespace grammar.all_tasks
+
+// 동시 실행 | all | 여러 작업을 동시에 하고 모두 기다림
+fn both(x: u64) -> u64 needs { std.tasks.Tasks } {
+    let (a, b) = all { x * 2, x + 3 }
+    a + b
+}
+test "값" {
+    provide { std.tasks.Tasks.Deterministic } {
+        assert both(10) == 33
+    }
+}

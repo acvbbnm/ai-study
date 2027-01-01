@@ -1,0 +1,11 @@
+namespace grammar.let_else
+
+// 제어 | let else | 패턴이 맞지 않으면 바로 빠져나감
+fn first_name(names: Vec<str>) -> str {
+    let .Some(name) = names.get_cloned(0) else { return "없음" }
+    name
+}
+test "값" {
+    assert first_name(["kim", "lee"]) == "kim"
+    assert first_name([]) == "없음"
+}

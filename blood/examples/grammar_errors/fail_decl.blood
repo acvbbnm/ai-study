@@ -1,0 +1,9 @@
+namespace errors.fail_decl
+
+struct TooLong { limit: u64 }
+fn minutes(n: u64) -> u64 fails { TooLong } {
+    if n > 1440 { fail TooLong { limit: 1440 } }
+    n
+}
+
+fn twice(n: u64) -> u64 { minutes(n) * 2 }

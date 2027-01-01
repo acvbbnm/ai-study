@@ -1,0 +1,15 @@
+namespace grammar.catch_error
+
+// 오류 | catch | 오류 종류마다 다르게 처리
+fn explain(text: str) -> str {
+    let n = std.num.parse_u64(text) catch {
+        std.Malformed { .. } => return "숫자가 아님"
+        std.Overflow { .. } => return "너무 큰 수"
+    }
+    "$n분"
+}
+test "값" {
+    assert explain("90") == "90분"
+    assert explain("abc") == "숫자가 아님"
+    assert explain("99999999999999999999999") == "너무 큰 수"
+}

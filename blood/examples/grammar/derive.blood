@@ -1,0 +1,9 @@
+namespace grammar.derive
+
+// 타입 | @derive | 비교, 정렬, 출력 코드를 자동으로 생성
+@derive(Eq, Ord, Show)
+enum Level { Low, Middle, High }
+test "값" {
+    assert (Level.High > Level.Low) == true
+    assert std.text.show(Level.High) == "Level.High"
+}

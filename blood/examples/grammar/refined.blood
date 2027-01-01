@@ -1,0 +1,10 @@
+namespace grammar.refined
+
+// 타입 | 타입 제약 | where로 허용하는 값의 범위를 지정
+type Hour = u8 where self <= 23
+
+fn to_hour(n: u8) -> Option<Hour> { Hour.check(n) }
+test "값" {
+    assert (to_hour(23) is .Some(_)) == true
+    assert (to_hour(25) is .None) == true
+}

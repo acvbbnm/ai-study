@@ -1,0 +1,13 @@
+namespace grammar.linear_type
+
+// 소유권 | linear | 반드시 한 번 사용하고 끝내야 하는 값
+linear struct Lock { id: u64 }
+
+fn open(id: u64) -> Lock { Lock { id } }
+fn close(move l: Lock) -> u64 {
+    let Lock { id } = l
+    id
+}
+test "값" {
+    assert close(open(7)) == 7
+}

@@ -1,0 +1,12 @@
+namespace grammar.filter_map
+
+// 묶음 | 목록 처리 | 조건에 맞는 것만 남기거나 검사
+fn keep_even(move v: Vec<u64>) -> Vec<u64> {
+    v.retain { x => x % 2 == 0 }
+    v
+}
+fn has_big(v: Vec<u64>) -> bool { v.any { x => x > 10 } }
+test "값" {
+    assert keep_even([1, 2, 3, 4]) == [2, 4]
+    assert has_big([3, 20]) == true
+}

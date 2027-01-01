@@ -1,0 +1,3 @@
+namespace errors.option
+
+fn first(names: Vec<str>) -> str { names.get_cloned(0) }

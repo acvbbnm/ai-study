@@ -1,0 +1,9 @@
+namespace grammar.closure
+
+// 함수 | 클로저 | { 인자 => 식 }으로 쓰는 이름 없는 함수
+fn apply(x: u64, f: u64 -> u64) -> u64 { f(f(x)) }
+
+fn add_twice(step: u64) -> u64 { apply(1) { x => x + step } }
+test "값" {
+    assert add_twice(10) == 21
+}

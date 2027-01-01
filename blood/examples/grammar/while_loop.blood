@@ -1,0 +1,15 @@
+namespace grammar.while_loop
+
+// 제어 | while | 조건이 참인 동안 반복
+fn halve(n: u64) -> u64 {
+    let left = n
+    let steps: u64 = 0
+    while left > 1 {
+        left = left / 2
+        steps += 1
+    }
+    steps
+}
+test "값" {
+    assert halve(16) == 4
+}

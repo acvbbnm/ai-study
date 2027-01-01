@@ -1,0 +1,16 @@
+namespace grammar.trait_impl
+
+// 타입 | trait와 impl | 여러 타입이 같은 이름의 기능을 갖게 함
+trait Risk { fn score(x: Self) -> u64; }
+
+struct Mail { links: u64 }
+struct File { signed: bool }
+
+impl Risk for Mail { fn score(x: Mail) -> u64 { x.links * 10 } }
+impl Risk for File { fn score(x: File) -> u64 { if x.signed { 0 } else { 50 } } }
+
+fn twice<T: Risk>(x: T) -> u64 { x.score() * 2 }
+test "값" {
+    assert twice(Mail { links: 3 }) == 60
+    assert twice(File { signed: false }) == 100
+}

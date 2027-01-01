@@ -1,0 +1,10 @@
+namespace grammar.view_value
+
+// 소유권 | view | 복사하지 않고 빌려서 보여 줌
+struct Case { name: str }
+
+fn Case.title(c: Case) -> view str { c.name }
+test "값" {
+    let c = Case { name: "case-01" }
+    assert c.title() == "case-01"
+}

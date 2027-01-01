@@ -1,0 +1,7 @@
+namespace errors.trait_impl
+
+trait Risk { fn score(x: Self) -> u64; }
+struct Mail { links: u64 }
+
+fn twice<T: Risk>(x: T) -> u64 { x.score() * 2 }
+fn run() -> u64 { twice(Mail { links: 3 }) }

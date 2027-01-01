@@ -1,0 +1,15 @@
+namespace grammar.service_layer
+
+// 자원 | service와 layer | 필요한 기능의 이름과 실제 구현을 분리
+service Lookup { fn country(ip: str) -> str; }
+
+layer Lookup.Fake: Lookup {
+    fn country(ip: str) -> str { if ip == "10.0.0.1" { "KR" } else { "??" } }
+}
+
+fn report(ip: str) -> str needs { Lookup } { "$ip ${Lookup.country(ip)}" }
+test "값" {
+    provide { Lookup.Fake } {
+        assert report("10.0.0.1") == "10.0.0.1 KR"
+    }
+}

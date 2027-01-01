@@ -1,0 +1,5 @@
+namespace errors.derive
+
+enum Level { Low, High }
+
+fn same(a: Level, b: Level) -> bool { a == b }

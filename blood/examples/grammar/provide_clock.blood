@@ -1,0 +1,12 @@
+namespace grammar.provide_clock
+
+// 자원 | provide | 사용할 구현을 골라 끼움
+fn expired(until: u64) -> bool needs { std.sys.Clock } {
+    std.sys.Clock.now() >= until
+}
+test "값" {
+    provide { std.sys.Clock.Fixed } {
+        assert expired(0) == true
+        assert expired(1) == false
+    }
+}

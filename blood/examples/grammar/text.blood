@@ -1,0 +1,11 @@
+namespace grammar.text
+
+// 값 | 문자열 | $이름과 ${식}으로 값을 끼워 넣음
+fn hello(name: str, tries: u64) -> str {
+    "$name 님, 남은 횟수 ${5 - tries}"
+}
+test "값" {
+    assert hello("kim", 2) == "kim 님, 남은 횟수 3"
+    assert " ok ".trim() == "ok"
+    assert std.text.join("a,b".split(","), "-") == "a-b"
+}

@@ -1,0 +1,14 @@
+namespace grammar.race_tasks
+
+// 동시 실행 | race | 먼저 끝난 결과를 쓰고 나머지는 취소
+fn fastest() -> str needs { std.tasks.Tasks } fails { std.tasks.Cancelled } {
+    race {
+        { std.tasks.sleep(std.time.millis(40))?; "느린 서버" },
+        { std.tasks.sleep(std.time.millis(10))?; "빠른 서버" },
+    }
+}
+test "값" {
+    provide { std.tasks.Tasks.Deterministic } {
+        assert fastest()? == "빠른 서버"
+    }
+}

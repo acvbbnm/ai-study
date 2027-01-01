@@ -1,0 +1,9 @@
+namespace grammar.test_block
+
+// 구성 | test | 코드와 같은 파일에 적는 시험
+fn locked(tries: u64) -> bool { tries >= 5 }
+
+test "다섯 번 틀리면 잠긴다" {
+    assert locked(4) == false
+    assert locked(5) == true
+}

@@ -1,0 +1,10 @@
+namespace grammar.const_value
+
+// 값 | const | 바뀌지 않는 값
+const MAX_TRIES: u64 = 5
+
+fn locked(tries: u64) -> bool { tries >= MAX_TRIES }
+test "값" {
+    assert locked(4) == false
+    assert locked(5) == true
+}

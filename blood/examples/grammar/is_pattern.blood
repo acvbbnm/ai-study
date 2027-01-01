@@ -1,0 +1,11 @@
+namespace grammar.is_pattern
+
+// 제어 | is | 패턴을 확인하면서 값을 꺼냄
+fn minutes(limit: Option<u64>) -> u64 {
+    if limit is .Some(m) && m < 60 { m } else { 60 }
+}
+test "값" {
+    assert minutes(.Some(10)) == 10
+    assert minutes(.Some(90)) == 60
+    assert minutes(.None) == 60
+}

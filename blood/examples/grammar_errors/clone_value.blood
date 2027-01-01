@@ -1,0 +1,8 @@
+namespace errors.clone_value
+
+fn backup_len() -> u64 {
+    let original: Vec<str> = ["disk.img"]
+    let backup = original
+    original.push("edited.txt")
+    backup.len()
+}

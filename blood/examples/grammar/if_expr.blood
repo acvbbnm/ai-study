@@ -1,0 +1,10 @@
+namespace grammar.if_expr
+
+// 제어 | if | 값을 돌려주는 식
+fn label(tries: u64) -> str {
+    if tries >= 5 { "잠금" } else if tries > 0 { "주의" } else { "정상" }
+}
+test "값" {
+    assert label(5) == "잠금"
+    assert label(2) == "주의"
+}

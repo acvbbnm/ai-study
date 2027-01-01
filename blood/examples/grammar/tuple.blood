@@ -1,0 +1,10 @@
+namespace grammar.tuple
+
+// 값 | 튜플 | 이름 없이 묶은 값. .0, .1로 꺼냄
+fn min_max(a: u64, b: u64) -> (u64, u64) {
+    if a < b { (a, b) } else { (b, a) }
+}
+test "값" {
+    assert min_max(9, 4).0 == 4
+    assert min_max(9, 4).1 == 9
+}

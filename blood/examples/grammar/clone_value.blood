@@ -1,0 +1,13 @@
+namespace grammar.clone_value
+
+// 소유권 | clone | 독립된 사본을 만듦
+fn backup_len() -> (u64, u64) {
+    let original: Vec<str> = ["disk.img"]
+    let backup = original.clone()
+    original.push("edited.txt")
+    (original.len(), backup.len())
+}
+test "값" {
+    assert backup_len().0 == 2
+    assert backup_len().1 == 1
+}

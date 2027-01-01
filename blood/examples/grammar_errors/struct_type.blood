@@ -1,0 +1,5 @@
+namespace errors.struct_type
+
+struct Login { user: str, hour: u64 = 9 }
+
+fn make() -> Login { Login { hour: 3 } }

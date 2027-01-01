@@ -1,0 +1,11 @@
+namespace grammar.set_type
+
+// 묶음 | Set | 겹치지 않는 값의 묶음
+fn unique(users: Vec<str>) -> u64 {
+    let s: Set<str> = Set.new()
+    for u in users { s.insert(u.clone()) }
+    s.len()
+}
+test "값" {
+    assert unique(["kim", "lee", "kim"]) == 2
+}

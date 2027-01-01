@@ -1,0 +1,16 @@
+namespace grammar.enum_type
+
+// 타입 | enum과 match | 여러 경우 중 하나. match는 모든 경우를 다뤄야 함
+enum Outcome { Ok, WrongPassword, Locked { minutes: u64 } }
+
+fn say(o: Outcome) -> str {
+    match o {
+        .Ok => "성공"
+        .WrongPassword => "비밀번호 틀림"
+        .Locked(m) => "$m분 잠김"
+    }
+}
+test "값" {
+    assert say(.Ok) == "성공"
+    assert say(.Locked(10)) == "10분 잠김"
+}

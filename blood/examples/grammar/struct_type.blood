@@ -1,0 +1,12 @@
+namespace grammar.struct_type
+
+// 타입 | struct | 기본값을 정하고 ..로 나머지를 복사
+struct Login { user: str, hour: u64 = 9, tries: u64 = 0 }
+
+fn retry(old: Login) -> Login {
+    Login { tries: old.tries + 1, ..old.clone() }
+}
+test "값" {
+    assert retry(Login { user: "kim" }).tries == 1
+    assert retry(Login { user: "kim" }).hour == 9
+}

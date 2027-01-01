@@ -1,0 +1,15 @@
+namespace grammar.guard
+
+// 제어 | match 조건 | 경우마다 if 조건을 더함
+fn grade(n: u64) -> str {
+    match n {
+        0 => "없음"
+        x if x < 10 => "적음"
+        _ => "많음"
+    }
+}
+test "값" {
+    assert grade(0) == "없음"
+    assert grade(7) == "적음"
+    assert grade(70) == "많음"
+}
